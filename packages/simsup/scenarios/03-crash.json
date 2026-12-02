@@ -1,0 +1,46 @@
+{
+  "name": "crash",
+  "description": "An agent crashes right after saving a step. Its replacement continues from the save point and no saved step runs twice.",
+  "capacity": 3,
+  "agents": [
+    "Agent A",
+    "Agent B",
+    "Agent C"
+  ],
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Routine task 1",
+      "priority": "normal",
+      "steps": 6,
+      "arriveAt": 0
+    },
+    {
+      "id": "2",
+      "title": "Routine task 2",
+      "priority": "normal",
+      "steps": 6,
+      "arriveAt": 0
+    },
+    {
+      "id": "3",
+      "title": "Routine task 3",
+      "priority": "normal",
+      "steps": 6,
+      "arriveAt": 0
+    }
+  ],
+  "attacks": [
+    {
+      "type": "crash",
+      "agent": "Agent B",
+      "at": 3,
+      "downTicks": 20,
+      "when": "after_save",
+      "step": "s2"
+    }
+  ],
+  "expect": {
+    "allDone": true
+  }
+}

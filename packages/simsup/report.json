@@ -1,0 +1,548 @@
+[
+  {
+    "name": "flood",
+    "on": {
+      "scenario": "flood",
+      "hamilton": "on",
+      "ticks": 53,
+      "allDone": true,
+      "criticalLatency": {},
+      "alarms": [],
+      "rejected": 0,
+      "repeatedSaved": 0,
+      "repeatedAny": 0,
+      "maxRunning": 3,
+      "unapplied": [],
+      "checks": [
+        {
+          "name": "Every task finishes",
+          "pass": true,
+          "detail": "all 36 done in 53 ticks"
+        },
+        {
+          "name": "A saved step never runs twice",
+          "pass": true,
+          "detail": "0 repeats"
+        },
+        {
+          "name": "Never more agents working than slots",
+          "pass": true,
+          "detail": "peak 3 of 3"
+        },
+        {
+          "name": "Every attack landed",
+          "pass": true,
+          "detail": "all applied"
+        }
+      ]
+    },
+    "off": {
+      "scenario": "flood",
+      "hamilton": "off",
+      "ticks": 53,
+      "allDone": true,
+      "criticalLatency": {},
+      "alarms": [],
+      "rejected": 0,
+      "repeatedSaved": 0,
+      "repeatedAny": 0,
+      "maxRunning": 3,
+      "unapplied": [],
+      "checks": []
+    }
+  },
+  {
+    "name": "urgent",
+    "on": {
+      "scenario": "urgent",
+      "hamilton": "on",
+      "ticks": 12,
+      "allDone": true,
+      "criticalLatency": {
+        "13": 4
+      },
+      "alarms": [
+        1202
+      ],
+      "rejected": 0,
+      "repeatedSaved": 0,
+      "repeatedAny": 0,
+      "maxRunning": 3,
+      "unapplied": [],
+      "checks": [
+        {
+          "name": "Every task finishes",
+          "pass": true,
+          "detail": "all 4 done in 12 ticks"
+        },
+        {
+          "name": "A saved step never runs twice",
+          "pass": true,
+          "detail": "0 repeats"
+        },
+        {
+          "name": "Never more agents working than slots",
+          "pass": true,
+          "detail": "peak 3 of 3"
+        },
+        {
+          "name": "Every attack landed",
+          "pass": true,
+          "detail": "all applied"
+        },
+        {
+          "name": "Alarm 1202 raised",
+          "pass": true,
+          "detail": "raised: 1202"
+        },
+        {
+          "name": "Critical work done within 10 ticks",
+          "pass": true,
+          "detail": "slowest took 4"
+        }
+      ]
+    },
+    "off": {
+      "scenario": "urgent",
+      "hamilton": "off",
+      "ticks": 12,
+      "allDone": true,
+      "criticalLatency": {
+        "13": 6
+      },
+      "alarms": [],
+      "rejected": 0,
+      "repeatedSaved": 0,
+      "repeatedAny": 0,
+      "maxRunning": 3,
+      "unapplied": [],
+      "checks": []
+    }
+  },
+  {
+    "name": "crash",
+    "on": {
+      "scenario": "crash",
+      "hamilton": "on",
+      "ticks": 21,
+      "allDone": true,
+      "criticalLatency": {},
+      "alarms": [],
+      "rejected": 0,
+      "repeatedSaved": 0,
+      "repeatedAny": 0,
+      "maxRunning": 3,
+      "unapplied": [],
+      "checks": [
+        {
+          "name": "Every task finishes",
+          "pass": true,
+          "detail": "all 3 done in 21 ticks"
+        },
+        {
+          "name": "A saved step never runs twice",
+          "pass": true,
+          "detail": "0 repeats"
+        },
+        {
+          "name": "Never more agents working than slots",
+          "pass": true,
+          "detail": "peak 3 of 3"
+        },
+        {
+          "name": "Every attack landed",
+          "pass": true,
+          "detail": "all applied"
+        }
+      ]
+    },
+    "off": {
+      "scenario": "crash",
+      "hamilton": "off",
+      "ticks": 24,
+      "allDone": true,
+      "criticalLatency": {},
+      "alarms": [],
+      "rejected": 0,
+      "repeatedSaved": 0,
+      "repeatedAny": 3,
+      "maxRunning": 3,
+      "unapplied": [],
+      "checks": []
+    }
+  },
+  {
+    "name": "bad_data",
+    "on": {
+      "scenario": "bad_data",
+      "hamilton": "on",
+      "ticks": 13,
+      "allDone": true,
+      "criticalLatency": {},
+      "alarms": [],
+      "rejected": 2,
+      "repeatedSaved": 0,
+      "repeatedAny": 0,
+      "maxRunning": 3,
+      "unapplied": [],
+      "checks": [
+        {
+          "name": "Every task finishes",
+          "pass": true,
+          "detail": "all 6 done in 13 ticks"
+        },
+        {
+          "name": "A saved step never runs twice",
+          "pass": true,
+          "detail": "0 repeats"
+        },
+        {
+          "name": "Never more agents working than slots",
+          "pass": true,
+          "detail": "peak 3 of 3"
+        },
+        {
+          "name": "Every attack landed",
+          "pass": true,
+          "detail": "all applied"
+        },
+        {
+          "name": "Garbled tasks refused",
+          "pass": true,
+          "detail": "2 of 2 refused"
+        }
+      ]
+    },
+    "off": {
+      "scenario": "bad_data",
+      "hamilton": "off",
+      "ticks": 13,
+      "allDone": true,
+      "criticalLatency": {},
+      "alarms": [],
+      "rejected": 2,
+      "repeatedSaved": 0,
+      "repeatedAny": 0,
+      "maxRunning": 3,
+      "unapplied": [],
+      "checks": []
+    }
+  },
+  {
+    "name": "bad_save",
+    "on": {
+      "scenario": "bad_save",
+      "hamilton": "on",
+      "ticks": 22,
+      "allDone": true,
+      "criticalLatency": {},
+      "alarms": [
+        1107
+      ],
+      "rejected": 0,
+      "repeatedSaved": 0,
+      "repeatedAny": 1,
+      "maxRunning": 2,
+      "unapplied": [],
+      "checks": [
+        {
+          "name": "Every task finishes",
+          "pass": true,
+          "detail": "all 2 done in 22 ticks"
+        },
+        {
+          "name": "A saved step never runs twice",
+          "pass": true,
+          "detail": "0 repeats"
+        },
+        {
+          "name": "Never more agents working than slots",
+          "pass": true,
+          "detail": "peak 2 of 2"
+        },
+        {
+          "name": "Every attack landed",
+          "pass": true,
+          "detail": "all applied"
+        },
+        {
+          "name": "Alarm 1107 raised",
+          "pass": true,
+          "detail": "raised: 1107"
+        }
+      ]
+    },
+    "off": {
+      "scenario": "bad_save",
+      "hamilton": "off",
+      "ticks": 25,
+      "allDone": true,
+      "criticalLatency": {},
+      "alarms": [],
+      "rejected": 0,
+      "repeatedSaved": 0,
+      "repeatedAny": 4,
+      "maxRunning": 2,
+      "unapplied": [
+        "bad_save"
+      ],
+      "checks": []
+    }
+  },
+  {
+    "name": "rate_limit",
+    "on": {
+      "scenario": "rate_limit",
+      "hamilton": "on",
+      "ticks": 13,
+      "allDone": true,
+      "criticalLatency": {},
+      "alarms": [
+        1105
+      ],
+      "rejected": 0,
+      "repeatedSaved": 0,
+      "repeatedAny": 0,
+      "maxRunning": 3,
+      "unapplied": [],
+      "checks": [
+        {
+          "name": "Every task finishes",
+          "pass": true,
+          "detail": "all 6 done in 13 ticks"
+        },
+        {
+          "name": "A saved step never runs twice",
+          "pass": true,
+          "detail": "0 repeats"
+        },
+        {
+          "name": "Never more agents working than slots",
+          "pass": true,
+          "detail": "peak 3 of 3"
+        },
+        {
+          "name": "Every attack landed",
+          "pass": true,
+          "detail": "all applied"
+        },
+        {
+          "name": "Alarm 1105 raised",
+          "pass": true,
+          "detail": "raised: 1105"
+        }
+      ]
+    },
+    "off": {
+      "scenario": "rate_limit",
+      "hamilton": "off",
+      "ticks": 13,
+      "allDone": true,
+      "criticalLatency": {},
+      "alarms": [
+        1105
+      ],
+      "rejected": 0,
+      "repeatedSaved": 0,
+      "repeatedAny": 0,
+      "maxRunning": 3,
+      "unapplied": [],
+      "checks": []
+    }
+  },
+  {
+    "name": "kill_hamilton",
+    "on": {
+      "scenario": "kill_hamilton",
+      "hamilton": "on",
+      "ticks": 13,
+      "allDone": true,
+      "criticalLatency": {},
+      "alarms": [],
+      "rejected": 0,
+      "repeatedSaved": 0,
+      "repeatedAny": 0,
+      "maxRunning": 3,
+      "unapplied": [],
+      "checks": [
+        {
+          "name": "Every task finishes",
+          "pass": true,
+          "detail": "all 6 done in 13 ticks"
+        },
+        {
+          "name": "A saved step never runs twice",
+          "pass": true,
+          "detail": "0 repeats"
+        },
+        {
+          "name": "Never more agents working than slots",
+          "pass": true,
+          "detail": "peak 3 of 3"
+        },
+        {
+          "name": "Every attack landed",
+          "pass": true,
+          "detail": "all applied"
+        }
+      ]
+    },
+    "off": {
+      "scenario": "kill_hamilton",
+      "hamilton": "off",
+      "ticks": 13,
+      "allDone": true,
+      "criticalLatency": {},
+      "alarms": [],
+      "rejected": 0,
+      "repeatedSaved": 0,
+      "repeatedAny": 0,
+      "maxRunning": 3,
+      "unapplied": [],
+      "checks": []
+    }
+  },
+  {
+    "name": "all_at_once",
+    "on": {
+      "scenario": "all_at_once",
+      "hamilton": "on",
+      "ticks": 39,
+      "allDone": true,
+      "criticalLatency": {
+        "all-urgent": 3
+      },
+      "alarms": [
+        1202,
+        1105,
+        1107
+      ],
+      "rejected": 1,
+      "repeatedSaved": 0,
+      "repeatedAny": 1,
+      "maxRunning": 3,
+      "unapplied": [],
+      "checks": [
+        {
+          "name": "Every task finishes",
+          "pass": true,
+          "detail": "all 17 done in 39 ticks"
+        },
+        {
+          "name": "A saved step never runs twice",
+          "pass": true,
+          "detail": "0 repeats"
+        },
+        {
+          "name": "Never more agents working than slots",
+          "pass": true,
+          "detail": "peak 3 of 3"
+        },
+        {
+          "name": "Every attack landed",
+          "pass": true,
+          "detail": "all applied"
+        },
+        {
+          "name": "Garbled tasks refused",
+          "pass": true,
+          "detail": "1 of 1 refused"
+        },
+        {
+          "name": "Critical work done within 40 ticks",
+          "pass": true,
+          "detail": "slowest took 3"
+        }
+      ]
+    },
+    "off": {
+      "scenario": "all_at_once",
+      "hamilton": "off",
+      "ticks": 38,
+      "allDone": true,
+      "criticalLatency": {
+        "all-urgent": 29
+      },
+      "alarms": [
+        1105
+      ],
+      "rejected": 1,
+      "repeatedSaved": 0,
+      "repeatedAny": 1,
+      "maxRunning": 3,
+      "unapplied": [
+        "bad_save"
+      ],
+      "checks": []
+    }
+  },
+  {
+    "name": "app2_demo",
+    "on": {
+      "scenario": "app2_demo",
+      "hamilton": "on",
+      "ticks": 64,
+      "allDone": true,
+      "criticalLatency": {
+        "13": 17
+      },
+      "alarms": [
+        1202,
+        1202
+      ],
+      "rejected": 0,
+      "repeatedSaved": 0,
+      "repeatedAny": 0,
+      "maxRunning": 3,
+      "unapplied": [],
+      "checks": [
+        {
+          "name": "Every task finishes",
+          "pass": true,
+          "detail": "all 36 done in 64 ticks"
+        },
+        {
+          "name": "A saved step never runs twice",
+          "pass": true,
+          "detail": "0 repeats"
+        },
+        {
+          "name": "Never more agents working than slots",
+          "pass": true,
+          "detail": "peak 3 of 3"
+        },
+        {
+          "name": "Every attack landed",
+          "pass": true,
+          "detail": "all applied"
+        },
+        {
+          "name": "Alarm 1202 raised",
+          "pass": true,
+          "detail": "raised: 1202, 1202"
+        },
+        {
+          "name": "Critical work done within 25 ticks",
+          "pass": true,
+          "detail": "slowest took 17"
+        }
+      ]
+    },
+    "off": {
+      "scenario": "app2_demo",
+      "hamilton": "off",
+      "ticks": 72,
+      "allDone": true,
+      "criticalLatency": {
+        "13": 65
+      },
+      "alarms": [],
+      "rejected": 0,
+      "repeatedSaved": 0,
+      "repeatedAny": 2,
+      "maxRunning": 3,
+      "unapplied": [],
+      "checks": []
+    }
+  }
+]

@@ -6,6 +6,11 @@
   "license": "MIT",
   "scripts": {
     "test": "vitest --run --passWithNoTests",
-    "typecheck": "tsc -p tsconfig.json"
-  }
+    "typecheck": "tsc -p tsconfig.json",
+    "report": "tsx src/cli.ts report"
+  },
+  "dependencies": {
+    "hamilton": "workspace:*"
+  },
+  "main": "src/index.ts"
 }

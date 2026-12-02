@@ -1,0 +1,67 @@
+{
+  "name": "rate_limit",
+  "description": "An agent is told 'too many requests'. HAMILTON raises 1105 and holds that agent's new work while the others carry on.",
+  "capacity": 3,
+  "agents": [
+    "Agent A",
+    "Agent B",
+    "Agent C"
+  ],
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Routine task 1",
+      "priority": "normal",
+      "steps": 4,
+      "arriveAt": 0
+    },
+    {
+      "id": "2",
+      "title": "Routine task 2",
+      "priority": "normal",
+      "steps": 4,
+      "arriveAt": 0
+    },
+    {
+      "id": "3",
+      "title": "Routine task 3",
+      "priority": "normal",
+      "steps": 4,
+      "arriveAt": 0
+    },
+    {
+      "id": "4",
+      "title": "Routine task 4",
+      "priority": "normal",
+      "steps": 4,
+      "arriveAt": 0
+    },
+    {
+      "id": "5",
+      "title": "Routine task 5",
+      "priority": "normal",
+      "steps": 4,
+      "arriveAt": 0
+    },
+    {
+      "id": "6",
+      "title": "Routine task 6",
+      "priority": "normal",
+      "steps": 4,
+      "arriveAt": 0
+    }
+  ],
+  "attacks": [
+    {
+      "type": "rate_limit",
+      "at": 4,
+      "agent": "Agent A"
+    }
+  ],
+  "expect": {
+    "alarms": [
+      1105
+    ],
+    "allDone": true
+  }
+}

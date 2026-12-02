@@ -1,0 +1,79 @@
+{
+  "name": "app2_demo",
+  "description": "The App 2 demo script: three agents on routine work, 30 more tasks flood in, the critical login fix arrives, the agent who takes it crashes right after saving 'tests written', and a new session carries on.",
+  "capacity": 3,
+  "agents": [
+    "Agent A",
+    "Agent B",
+    "Agent C"
+  ],
+  "tasks": [
+    {
+      "id": "10",
+      "title": "Fix sidebar layout",
+      "priority": "normal",
+      "steps": 8,
+      "arriveAt": 0
+    },
+    {
+      "id": "11",
+      "title": "Add settings tests",
+      "priority": "normal",
+      "steps": 8,
+      "arriveAt": 0
+    },
+    {
+      "id": "12",
+      "title": "Update the README",
+      "priority": "can_wait",
+      "steps": 8,
+      "arriveAt": 0
+    },
+    {
+      "id": "14",
+      "title": "Rename a button",
+      "priority": "normal",
+      "steps": 3,
+      "arriveAt": 3
+    },
+    {
+      "id": "15",
+      "title": "Tidy imports",
+      "priority": "normal",
+      "steps": 3,
+      "arriveAt": 3
+    }
+  ],
+  "attacks": [
+    {
+      "type": "flood",
+      "at": 3,
+      "count": 30,
+      "priority": "can_wait",
+      "steps": 2
+    },
+    {
+      "type": "urgent",
+      "at": 6,
+      "id": "13",
+      "title": "Fix: login accepts an empty password",
+      "steps": 4
+    },
+    {
+      "type": "crash",
+      "agent": "*",
+      "at": 6,
+      "taskId": "13",
+      "step": "s1",
+      "downTicks": 15,
+      "when": "after_save"
+    }
+  ],
+  "expect": {
+    "alarms": [
+      1202
+    ],
+    "allDone": true,
+    "criticalWithin": 25
+  }
+}

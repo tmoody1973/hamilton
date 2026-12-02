@@ -40,11 +40,18 @@ importers:
       hamilton:
         specifier: workspace:*
         version: link:../hamilton
+      simsup:
+        specifier: workspace:*
+        version: link:../simsup
       zod:
         specifier: ^4.6.7
         version: 4.6.7
 
-  packages/simsup: {}
+  packages/simsup:
+    dependencies:
+      hamilton:
+        specifier: workspace:*
+        version: link:../hamilton
 
 packages:
 

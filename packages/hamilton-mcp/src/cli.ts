@@ -1,4 +1,5 @@
 import { Hamilton } from "hamilton";
+import { simsupRoutes } from "simsup";
 import { startService } from "./service.js";
 
 const [cmd] = process.argv.slice(2);
@@ -10,7 +11,11 @@ const h = new Hamilton({
   path: process.env.HAMILTON_DB ?? "hamilton.db",
   capacity: Number(process.env.HAMILTON_CAPACITY ?? 3),
 });
-const svc = await startService({ hamilton: h, port: Number(process.env.PORT ?? 4141) });
+const svc = await startService({
+  hamilton: h,
+  port: Number(process.env.PORT ?? 4141),
+  extraRoutes: simsupRoutes(h, Date.now),
+});
 console.log(`HAMILTON is running. MCP: ${svc.url}/mcp   Board: ${svc.url}/board   Events: ${svc.url}/events`);
 const stop = async () => {
   await svc.close();

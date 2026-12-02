@@ -1,0 +1,45 @@
+{
+  "name": "bad_save",
+  "description": "An agent crashes, and then its newest save point is damaged. HAMILTON refuses to trust it, raises 1107 and restarts the task from the last good save point.",
+  "capacity": 2,
+  "agents": [
+    "Agent A",
+    "Agent B"
+  ],
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Routine task 1",
+      "priority": "normal",
+      "steps": 6,
+      "arriveAt": 0
+    },
+    {
+      "id": "2",
+      "title": "Routine task 2",
+      "priority": "normal",
+      "steps": 6,
+      "arriveAt": 0
+    }
+  ],
+  "attacks": [
+    {
+      "type": "crash",
+      "agent": "Agent A",
+      "at": 5,
+      "downTicks": 20,
+      "when": "after_save"
+    },
+    {
+      "type": "bad_save",
+      "at": 6,
+      "taskId": "1"
+    }
+  ],
+  "expect": {
+    "alarms": [
+      1107
+    ],
+    "allDone": true
+  }
+}

@@ -92,6 +92,7 @@ function checksum(taskId: string, idx: number, stepId: string, stepName: string,
 
 export class Hamilton {
   private db: Db;
+  private readonly path: string;
   private depth = 0;
   private pending: BoardEvent[] = [];
   private listeners = new Set<(e: BoardEvent) => void>();
@@ -100,14 +101,32 @@ export class Hamilton {
   readonly rateLimitHoldMs: number;
 
   constructor(opts: HamiltonOptions) {
-    this.db = new DatabaseSync(opts.path);
-    if (opts.path !== ":memory:") this.db.exec("PRAGMA journal_mode = WAL;");
-    this.db.exec(SCHEMA);
+    this.path = opts.path;
+    this.db = this.open();
     this.silenceMs = opts.silenceMs ?? 120_000;
     this.agingMs = opts.agingMs ?? 30_000;
     this.rateLimitHoldMs = opts.rateLimitHoldMs ?? 30_000;
     if (this.getMeta("capacity") === null) this.setMeta("capacity", String(opts.capacity ?? 3));
     if (this.getMeta("mode") === null) this.setMeta("mode", "on");
+  }
+
+  private open(): Db {
+    const db = new DatabaseSync(this.path);
+    if (this.path !== ":memory:") db.exec("PRAGMA journal_mode = WAL;");
+    db.exec(SCHEMA);
+    return db;
+  }
+
+  /**
+   * Close and reopen the database, as if HAMILTON itself had been killed and started again.
+   * For SimSup's kill_hamilton attack. Needs a file database.
+   */
+  restart(): void {
+    if (this.path === ":memory:") throw new Error("An in-memory board cannot survive a restart. Use a file.");
+    this.db.close();
+    this.depth = 0;
+    this.pending = [];
+    this.db = this.open();
   }
 
   close(): void {

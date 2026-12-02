@@ -12,6 +12,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "hamilton": "workspace:*",
+    "simsup": "workspace:*",
     "zod": "^4.6.7"
   },
   "main": "src/index.ts"

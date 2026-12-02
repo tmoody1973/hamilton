@@ -1,0 +1,48 @@
+{
+  "name": "urgent",
+  "description": "Every agent is busy and a critical fix arrives. HAMILTON pauses the least important task, raises 1202, and the fix finishes fast.",
+  "capacity": 3,
+  "agents": [
+    "Agent A",
+    "Agent B",
+    "Agent C"
+  ],
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Routine task 1",
+      "priority": "normal",
+      "steps": 4,
+      "arriveAt": 0
+    },
+    {
+      "id": "2",
+      "title": "Routine task 2",
+      "priority": "normal",
+      "steps": 4,
+      "arriveAt": 0
+    },
+    {
+      "id": "3",
+      "title": "Update the README",
+      "priority": "can_wait",
+      "steps": 6,
+      "arriveAt": 0
+    }
+  ],
+  "attacks": [
+    {
+      "type": "urgent",
+      "at": 5,
+      "id": "13",
+      "title": "Fix: login accepts an empty password",
+      "steps": 3
+    }
+  ],
+  "expect": {
+    "alarms": [
+      1202
+    ],
+    "criticalWithin": 10
+  }
+}

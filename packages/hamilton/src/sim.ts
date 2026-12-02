@@ -14,6 +14,7 @@ export interface SimTask {
 }
 
 export interface SimCrash {
+  /** Agent name, or "*" for whichever agent holds the matching task. */
   agent: string;
   /** The crash happens on the first work step at or after this tick. */
   tick: number;
@@ -21,6 +22,10 @@ export interface SimCrash {
   downTicks: number;
   /** "before_save": the work was done but never saved. "after_save": saved, then crashed. */
   when: "before_save" | "after_save";
+  /** With "after_save": crash only right after saving this step id. */
+  step?: string;
+  /** Only crash while holding this task. */
+  taskId?: string;
 }
 
 export interface SimOptions {
@@ -29,6 +34,8 @@ export interface SimOptions {
   crashes?: SimCrash[];
   tickMs?: number;
   maxTicks?: number;
+  /** Called at the start of each tick, before agents act. SimSup injects attacks here. */
+  beforeTick?: (tick: number, now: number) => void;
   /** Called after each tick, e.g. to check invariants. */
   onTick?: (tick: number, now: number) => void;
 }
@@ -73,12 +80,15 @@ export function runSim(h: Hamilton, opts: SimOptions): SimReport {
     started: boolean;
     cur: string | null;
     downUntil: number;
+    /** What this agent did in its own session. Lost in a crash, like a chat's memory. */
+    local: Set<string>;
   }
-  const agents: A[] = opts.agents.map((name) => ({ name, started: false, cur: null, downUntil: -1 }));
+  const agents: A[] = opts.agents.map((name) => ({ name, started: false, cur: null, downUntil: -1, local: new Set() }));
 
   let tick = 0;
   for (; tick < maxTicks; tick++) {
     const now = tick * tickMs;
+    opts.beforeTick?.(tick, now);
     for (const t of opts.tasks) {
       if (!added.has(t.id) && t.arriveAt <= tick) {
         const r = h.addTask({ id: t.id, title: t.title, priority: t.priority }, now);
@@ -118,7 +128,7 @@ export function runSim(h: Hamilton, opts: SimOptions): SimReport {
 
       const task = h.getTask(a.cur)!;
       const steps = stepsOf.get(task.id)!;
-      const next = steps.find((s) => !task.completedSteps.includes(s));
+      const next = steps.find((s) => !task.completedSteps.includes(s) && !a.local.has(`${task.id}/${s}`));
       if (next === undefined) {
         h.saveProgress(a.name, task.id, { stepId: "done", stepName: "done" }, now);
         doneAtTick[task.id] = tick;
@@ -136,13 +146,21 @@ export function runSim(h: Hamilton, opts: SimOptions): SimReport {
         repeat: ran.has(key),
       });
       ran.add(key);
+      a.local.add(key);
 
-      const crashIdx = crashes.findIndex((c) => c.agent === a.name && c.tick <= tick);
+      const crashIdx = crashes.findIndex(
+        (c) =>
+          (c.agent === a.name || c.agent === "*") &&
+          c.tick <= tick &&
+          (!c.taskId || c.taskId === task.id) &&
+          (c.when === "before_save" || !c.step || c.step === next),
+      );
       const crash = crashIdx >= 0 ? crashes[crashIdx]! : null;
       if (crash && crash.when === "before_save") {
         crashes.splice(crashIdx, 1);
         a.cur = null;
         a.started = false;
+        a.local.clear();
         a.downUntil = tick + crash.downTicks;
         continue;
       }
@@ -151,6 +169,7 @@ export function runSim(h: Hamilton, opts: SimOptions): SimReport {
         crashes.splice(crashIdx, 1);
         a.cur = null;
         a.started = false;
+        a.local.clear();
         a.downUntil = tick + crash.downTicks;
       }
     }

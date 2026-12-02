@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Rerun SimSup on scenario change",
+      "trigger": "PostFileSave",
+      "description": "When a SimSup scenario file is saved, run every scenario and refresh the report",
+      "matcher": "packages/simsup/scenarios/.*\\.json$",
+      "action": {
+        "type": "command",
+        "command": "pnpm --filter simsup report",
+        "timeout": 180
+      }
+    }
+  ]
+}
