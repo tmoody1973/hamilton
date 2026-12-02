@@ -1,0 +1,347 @@
+import { useState } from "react";
+import { fiveDigits, levelOf, referenceRow, rulebookDefinitions } from "../desk/alarms.js";
+import { clockSeconds, type DeskState } from "../desk/desk.js";
+import { evaluate, rulesInForce, secondsSinceSameCode } from "../desk/rules.js";
+import { CHECK_NAMES, FINDINGS, type CheckName, type Finding, type Shift, type ShiftRecord, type Verdict } from "../desk/types.js";
+import { fmtClock, fmtNumber, fmtSigned } from "./format.js";
+
+export const APOLLO_REPO = "https://github.com/chrislgarry/apollo-11";
+
+export function Logo() {
+  return (
+    <svg className="logo" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="5" y="5" width="38" height="38" rx="9" fill="none" stroke="currentColor" strokeWidth="2.5" />
+      <path d="M3 41 L45 7" stroke="currentColor" strokeWidth="2" />
+      <text x="24" y="31" textAnchor="middle" fontSize="20" fontWeight="800" fill="currentColor" fontFamily="ui-monospace, Menlo, monospace">H</text>
+    </svg>
+  );
+}
+
+export function Header({ status }: { status: string }) {
+  return (
+    <header className="head">
+      <div className="brand">
+        <Logo />
+        <div>
+          <h1>HAMILTON</h1>
+          <p className="sub">1202: GO / THE MISSION DESK</p>
+        </div>
+      </div>
+      <p className="head-status">
+        <span>APOLLO 11 · LUNAR DESCENT</span>
+        <span><i className={`dot ${status === "SHIFT IN PROGRESS" ? "dot-on" : ""}`} aria-hidden="true" /> {status}</span>
+        <span>CONSOLE 01</span>
+      </p>
+    </header>
+  );
+}
+
+export function TopStrip({ shift, state }: { shift: Shift; state: DeskState }) {
+  const record = shift.records[state.index]!;
+  const clock = clockSeconds(shift, state);
+  const [b1, b2] = shift.bingo;
+  const pct = Math.max(0, Math.min(100, (state.fuel / shift.fuelStart) * 100));
+  const bingo = state.fuel <= b2 ? "bingo-final" : state.fuel <= b1 ? "bingo-warn" : "";
+  return (
+    <section className="strip" aria-label="Mission status">
+      <div className="strip-prog">
+        <p className="label">ACTIVE GUIDANCE PROGRAM</p>
+        <p className="prog"><i className="dot dot-on" aria-hidden="true" /> P64 / APPROACH</p>
+        <p className="note">Illustrative mission telemetry</p>
+      </div>
+      <div className="lcd-box">
+        <p className="label">DESCENT / ELAPSED</p>
+        <p className="lcd" aria-label={`Descent elapsed ${fmtClock(clock)}`}>{fmtClock(clock)}</p>
+      </div>
+      <div className="lcd-box lcd-box-sm">
+        <p className="label">GUIDANCE</p>
+        <p className="lcd-text">{record.telemetry.guidanceLabel} <i className="dot dot-on" aria-hidden="true" /></p>
+      </div>
+      <div className={`lcd-box fuel ${bingo}`}>
+        <p className="label">PROPELLANT REMAINING</p>
+        <p className="lcd" role="timer" aria-label={`Propellant remaining ${Math.ceil(state.fuel)} seconds`}>
+          {Math.ceil(state.fuel)} <small>s</small>
+        </p>
+        <div className="bar" aria-hidden="true">
+          <div className="bar-fill" style={{ width: `${pct}%` }} />
+          <span className="bar-mark" style={{ left: `${(b1 / shift.fuelStart) * 100}%` }} />
+          <span className="bar-mark" style={{ left: `${(b2 / shift.fuelStart) * 100}%` }} />
+        </div>
+        <p className="bingo-note">BINGO MARKS · {b1} s / {b2} s{state.fuel <= b2 ? " · BINGO" : state.fuel <= b1 ? " · LOW" : ""}</p>
+      </div>
+    </section>
+  );
+}
+
+export function Instruments({ shift, state, sound, onSound }: { shift: Shift; state: DeskState; sound: boolean; onSound: () => void }) {
+  const record = shift.records[state.index]!;
+  const t = record.telemetry;
+  const prevIdx = (() => {
+    for (let i = state.index - 1; i >= 0; i--) if (shift.records[i]!.code === record.code) return i;
+    return -1;
+  })();
+  const prev = prevIdx >= 0 ? shift.records[prevIdx]! : null;
+  const prevFiled = prev ? state.filed.find((f) => f.recordId === prev.id) : null;
+  const gap = secondsSinceSameCode(shift, state.index);
+  return (
+    <aside className="panel instruments" aria-label="Instruments">
+      <h2 className="panel-title">01 / INSTRUMENTS</h2>
+      <dl className="gauges">
+        <div><dt>ALTITUDE</dt><dd>{fmtNumber(t.altitude)} <small>FT</small></dd></div>
+        <div><dt>DESCENT</dt><dd>{fmtSigned(t.descent)} <small>FT/S</small></dd></div>
+        <div><dt>VELOCITY</dt><dd>{t.velocity} <small>FT/S</small></dd></div>
+        <div className="gauge-row"><dt>RADAR</dt><dd>{t.radar} <i className="dot dot-on" aria-hidden="true" /></dd></div>
+      </dl>
+      <h3 className="label">PREVIOUS SAME-CODE RECORD</h3>
+      <div className="prev">
+        {prev ? (
+          <>
+            <p className="label">{fiveDigits(prev.code)} / FILED {prevFiled?.verdict ?? "—"}</p>
+            <p className="prev-time">{fmtClock(prev.arrivesAt)}</p>
+            <p>{gap !== null && gap <= 20 ? `Same code ${gap} seconds earlier.` : "Compare arrival times."}</p>
+            <p>{gap !== null && gap <= 20 ? "Authored continuity rule applies." : "No recommendation supplied."}</p>
+          </>
+        ) : (
+          <p>No earlier record with this code.</p>
+        )}
+      </div>
+      <h3 className="label voice-title">VOICE LOOP / CAPCOM</h3>
+      <blockquote className="radio">
+        &ldquo;{record.radio}&rdquo;
+        <footer>Authored radio text</footer>
+      </blockquote>
+      <div className="voice">
+        <button type="button" className="key key-sm" aria-pressed={sound} onClick={onSound} aria-label={sound ? "Sound is on. Turn sound off" : "Sound is off. Turn sound on"}>
+          {sound ? "◖)))" : "◖"}
+        </button>
+        <p className="label">VOICE LOOP<br /><span className="note">Audio {sound ? "on" : "optional"} · captions on</span></p>
+      </div>
+    </aside>
+  );
+}
+
+export function AlarmRecord({ shift, state }: { shift: Shift; state: DeskState }) {
+  const record = shift.records[state.index]!;
+  const gap = secondsSinceSameCode(shift, state.index);
+  const href = `${APOLLO_REPO}/blob/${shift.apolloCommit}/Luminary099/${record.source.file}#L${record.source.line}`;
+  return (
+    <article className="paper" aria-labelledby="alarm-code">
+      <span className="tape" aria-hidden="true" />
+      <p className="paper-head"><span>GUIDANCE COMPUTER / ALARM RECORD</span><span>LM · LUMINARY 099</span></p>
+      <p id="alarm-code" className="code">{fiveDigits(record.code)}</p>
+      <h2 className="alarm-name">{record.name}</h2>
+      <p className="meta">
+        <span>SET BY <b>{record.setBy}</b></span>
+        <span>SOURCE MARK <b>{record.mark || "none"}</b></span>
+        <span>ARRIVED <b>{fmtClock(record.arrivesAt)}</b></span>
+      </p>
+      <h3 className="label evidence-title">ATTACHED EVIDENCE / COMPARE BEFORE FILING</h3>
+      <ol className="evidence">
+        <li><span>01</span> {gap === null ? "FIRST ARRIVAL OF THIS CODE IN THIS SHIFT" : `REPEAT ${gap} SECONDS AFTER THE LAST ONE`}</li>
+        <li><span>02</span> GUIDANCE: {record.evidence.guidance === "FLYING" ? "STILL FLYING" : "LOST"}</li>
+      </ol>
+      <p className="paper-foot">
+        <span>
+          APOLLO-11 / {shift.apolloCommit}
+          <br />
+          Luminary099 · {record.source.file} · line {record.source.line}
+        </span>
+        <a href={href} target="_blank" rel="noreferrer">VIEW SOURCE ↗</a>
+      </p>
+    </article>
+  );
+}
+
+export function Checks({ record, state, onCheck, cost }: { record: ShiftRecord; state: DeskState; onCheck: (n: CheckName) => void; cost: number }) {
+  return (
+    <div className="checks" role="group" aria-label="Checks">
+      {CHECK_NAMES.map((name) => {
+        const avail = record.checks[name] !== null;
+        const result = state.revealed[name];
+        return (
+          <div key={name} className="check">
+            <button
+              type="button"
+              className="key"
+              disabled={!avail || !!result}
+              onClick={() => onCheck(name)}
+              aria-describedby={`check-${name}`}
+            >
+              <i className={`dot ${result ? (result.status === "AGREES" ? "dot-good" : "dot-bad") : ""}`} aria-hidden="true" /> {name}
+            </button>
+            <p id={`check-${name}`} className={`check-note ${result ? (result.status === "AGREES" ? "good" : "bad") : ""}`}>
+              {!avail ? "NOT AVAILABLE" : result ? `${result.status === "AGREES" ? "✓ AGREES" : "✗ DISAGREES"} · ${result.text}` : `RUN CHECK · −${cost} s`}
+            </p>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+const FINDING_LABEL: Record<Finding, string> = { CONSISTENT: "CONSISTENT", INCONSISTENT: "INCONSISTENT", UNSURE: "UNSURE" };
+
+export function FindingSelect({ value, onChange }: { value: Finding | null; onChange: (f: Finding | null) => void }) {
+  return (
+    <div className="finding">
+      <label htmlFor="finding">YOUR FINDING / PLAYER SELECTED<br /><span className="note">Recorded in your log. Not scored.</span></label>
+      <select id="finding" value={value ?? ""} onChange={(e) => onChange((e.target.value || null) as Finding | null)}>
+        <option value="">CHOOSE…</option>
+        {FINDINGS.map((f) => <option key={f} value={f}>{FINDING_LABEL[f]}</option>)}
+      </select>
+    </div>
+  );
+}
+
+export function Notes({ shift, state, onOpen }: { shift: Shift; state: DeskState; onOpen: () => void }) {
+  const record = shift.records[state.index]!;
+  const issued = shift.bulletins.filter((b) => b.effectiveAt <= record.arrivesAt);
+  const latest = issued[issued.length - 1];
+  return (
+    <aside className="panel notes" aria-label="Operating notes">
+      <h2 className="panel-title">03 / OPERATING NOTES</h2>
+      <div className="folder">
+        <p className="label">FLIGHT DIRECTOR / DESK COPY</p>
+        <h3>THE RULEBOOK</h3>
+        <p>Six alarm definitions.<br />Current mission rules.<br />Consult before you sign.</p>
+        <button type="button" className="key key-wide" onClick={onOpen} aria-keyshortcuts="L">OPEN RULEBOOK <kbd>[L]</kbd></button>
+        <p className="label">COVERS EVIDENCE WHILE OPEN</p>
+      </div>
+      {latest && (
+        <div className="bulletin">
+          <p className="label"><i className="dot dot-on" aria-hidden="true" /> BULLETIN {latest.id} <span className="right">{fmtClock(latest.effectiveAt)}</span></p>
+          <h3>{latest.title}</h3>
+          <p>New procedure received.<br />Compare repeat-alarm timing.</p>
+          <button type="button" className="key key-wide" onClick={onOpen}>READ BULLETIN <kbd>[B]</kbd></button>
+        </div>
+      )}
+      <p className="note foot">Facts come from the source.<br />Decisions follow authored rules.<br />Your signature owns the call.</p>
+    </aside>
+  );
+}
+
+export function Rulebook({ shift, state, onClose }: { shift: Shift; state: DeskState; onClose: () => void }) {
+  const record = shift.records[state.index]!;
+  const [tab, setTab] = useState<"sheet" | "bulletins">("sheet");
+  const inForce = rulesInForce(shift, record);
+  const issued = shift.bulletins.filter((b) => b.effectiveAt <= record.arrivesAt);
+  return (
+    <section className="book" role="dialog" aria-modal="false" aria-labelledby="book-title">
+      <div className="book-top">
+        <h2 id="book-title">OPERATING NOTES / MISSION RULES</h2>
+        <button type="button" className="key key-sm" onClick={onClose} aria-label="Close rulebook" autoFocus>×</button>
+      </div>
+      <p className="note">Consulting for case {String(state.index + 1).padStart(2, "0")} · alarm {fiveDigits(record.code)}. The evidence is covered while the book is open. The instruments and propellant stay visible and keep running.</p>
+      <div className="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected={tab === "sheet"} className={tab === "sheet" ? "tab on" : "tab"} onClick={() => setTab("sheet")}>SHEET</button>
+        <button type="button" role="tab" aria-selected={tab === "bulletins"} className={tab === "bulletins" ? "tab on" : "tab"} onClick={() => setTab("bulletins")}>BULLETINS</button>
+      </div>
+      {tab === "sheet" ? (
+        <div role="tabpanel">
+          <h3 className="label">ALARM DEFINITIONS</h3>
+          <p className="note">From the HAMILTON alarm reference. 1969 meanings are from the Luminary 099 alarm list.</p>
+          <table className="defs">
+            <thead>
+              <tr><th>CODE</th><th>1969 MEANING</th><th>IN PLAIN WORDS (FOR AI AGENTS)</th><th>LEVEL</th><th>WHAT TO DO</th></tr>
+            </thead>
+            <tbody>
+              {rulebookDefinitions(shift.rulebookCodes).map((d) => (
+                <tr key={d.code} className={d.code === record.code ? "here" : ""}>
+                  <td className="mono">{fiveDigits(d.code)}</td>
+                  <td>{d.meaning1969}</td>
+                  <td>{d.meaningHamilton}</td>
+                  <td><span className={`lvl lvl-${d.level}`}>{d.level}</span></td>
+                  <td>{d.whatToDo}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <h3 className="label">MISSION RULES IN FORCE</h3>
+          <ul className="rules">
+            {inForce.filter((r) => !shift.bulletins.some((b) => b.id === r.id)).map((r) => (
+              <li key={r.id}><b>{r.id} / {r.title}</b> {r.text}</li>
+            ))}
+          </ul>
+          <p className="note">Authored training rules. They are not Apollo flight rules.</p>
+        </div>
+      ) : (
+        <div role="tabpanel">
+          {issued.length === 0 ? (
+            <p>No bulletins have been issued yet.</p>
+          ) : (
+            issued.map((b) => (
+              <div key={b.id} className="bull">
+                <p className="tag">{b.id} / EFFECTIVE {fmtClock(b.effectiveAt)}</p>
+                <h3>{b.title}</h3>
+                <p>{b.text}</p>
+                <p className="note">Authored training rule. Its thresholds are not an AGC setting or a reconstructed Apollo flight rule.</p>
+              </div>
+            ))
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+export function Bottom({
+  shift, state, onSelect, onSign,
+}: { shift: Shift; state: DeskState; onSelect: (v: Verdict | null) => void; onSign: () => void }) {
+  const [log, setLog] = useState(false);
+  const total = shift.records.length;
+  const last = state.filed[state.filed.length - 1];
+  const lastCitation = state.citations[state.citations.length - 1];
+  return (
+    <footer className="bottom">
+      <div className="filed">
+        <p className="label">FILED RECORDS</p>
+        <p className="count" aria-live="polite">{String(state.filed.length).padStart(2, "0")} / {String(total).padStart(2, "0")}</p>
+        {last && (
+          <p className={`last ${last.supported ? "good" : "bad"}`} role="status">
+            {last.supported
+              ? `Filed ${last.verdict} on ${fiveDigits(last.code)}. The rules supported it.`
+              : `Procedure citation. ${lastCitation?.text ?? ""}`}
+          </p>
+        )}
+      </div>
+      <div className="verdict">
+        <p className="label" id="verdict-label">SELECT VERDICT / {state.selected ? `${state.selected} SELECTED` : "NOT YET FILED"}</p>
+        <div className="seg" role="group" aria-labelledby="verdict-label">
+          {(["GO", "ABORT"] as const).map((v) => (
+            <button key={v} type="button" className={`seg-btn ${state.selected === v ? "on" : ""}`} aria-pressed={state.selected === v} disabled={state.rulebookOpen} onClick={() => onSelect(state.selected === v ? null : v)}>
+              {v}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="sign">
+        <button type="button" className="sign-btn" disabled={state.selected === null || state.rulebookOpen} onClick={onSign}>SIGN &amp; FILE ↵</button>
+        <p className="note">Selection is reversible. Filing is not.</p>
+      </div>
+      <div className="cites">
+        <p className="label">PROCEDURE CITATIONS</p>
+        <p className="rings" aria-hidden="true">
+          {Array.from({ length: shift.maxCitations }, (_, i) => <i key={i} className={`ring ${i < state.citations.length ? "ring-on" : ""}`} />)}
+        </p>
+        <p className="label">
+          {state.citations.length} ISSUED ·{" "}
+          <button type="button" className="linkish" onClick={() => setLog(!log)} aria-expanded={log}>VIEW LOG ↗</button>
+        </p>
+      </div>
+      {log && (
+        <ul className="logbox" aria-label="Citation and filing log">
+          {state.filed.length === 0 && <li>Nothing filed yet.</li>}
+          {state.filed.map((f, i) => (
+            <li key={f.recordId}>
+              {String(i + 1).padStart(2, "0")} · {fiveDigits(f.code)} · {f.verdict} · {f.supported ? "supported" : "CITED"}
+              {f.finding ? ` · finding ${f.finding.toLowerCase()}` : ""}
+            </li>
+          ))}
+          {state.citations.map((c, i) => <li key={`c${i}`} className="bad">Citation {i + 1}: {c.text}</li>)}
+        </ul>
+      )}
+    </footer>
+  );
+}
+
+export { evaluate, levelOf, referenceRow };

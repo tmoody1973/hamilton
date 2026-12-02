@@ -1,0 +1,89 @@
+{
+  "id": "shift-01",
+  "title": "Training shift 01",
+  "apolloCommit": "e7576d5",
+  "fuelStart": 600,
+  "checkCost": 4,
+  "bingo": [
+    60,
+    30
+  ],
+  "maxCitations": 5,
+  "restartWindow": 6,
+  "rulebookCodes": [
+    1202,
+    1201,
+    1203,
+    1204,
+    1105,
+    1107
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "title": "GUIDANCE",
+      "kind": "guidance",
+      "effectiveAt": 0,
+      "text": "If guidance is not flying, the call is ABORT, whatever the code. If guidance is flying, a noted or recovered alarm is GO. Verify guidance before you decide."
+    },
+    {
+      "id": "R2",
+      "title": "STOPPED",
+      "kind": "stopped",
+      "effectiveAt": 0,
+      "text": "A stopped-level alarm means work has halted and needs a person. The call is ABORT."
+    },
+    {
+      "id": "R3",
+      "title": "CHECKS",
+      "kind": "checks",
+      "effectiveAt": 0,
+      "text": "If any available check disagrees, do not file GO. Checks you do not run still count against you."
+    }
+  ],
+  "bulletins": [
+    {
+      "id": "B1",
+      "title": "CONTINUITY",
+      "kind": "continuity",
+      "effectiveAt": 330,
+      "text": "After B1, compare the new alarm with the previous arrival of the same code. SAME CODE, GAP 20 s OR LESS: PREPARE FOR PROGRAM RE-ENTRY. A longer interval does not satisfy this rule. Verify guidance before you decide."
+    }
+  ],
+  "records": [
+    {
+      "id": "r01",
+      "code": 1202,
+      "name": "EXECUTIVE OVERFLOW - NO CORE SETS",
+      "setBy": "EXEC",
+      "mark": "*",
+      "source": {
+        "file": "ASSEMBLY_AND_OPERATION_INFORMATION.agc",
+        "line": 967
+      },
+      "arrivesAt": 102,
+      "evidence": {
+        "guidance": "FLYING"
+      },
+      "checks": {
+        "RADAR": {
+          "status": "AGREES",
+          "text": "Radar returns are noisy. Guidance is not using them."
+        },
+        "COMPUTER": {
+          "status": "AGREES",
+          "text": "Restart complete. Guidance jobs are running."
+        },
+        "CREW": null
+      },
+      "telemetry": {
+        "altitude": 31200,
+        "descent": -64,
+        "velocity": 296,
+        "radar": "TRACKING",
+        "guidanceLabel": "TRACKING"
+      },
+      "radio": "Eagle, Houston. We see the alarm. Stand by."
+    }
+  ]
+}
