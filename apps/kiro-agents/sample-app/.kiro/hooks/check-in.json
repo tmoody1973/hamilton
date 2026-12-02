@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "HAMILTON check-in",
+      "trigger": "SessionStart",
+      "description": "At session start, ask HAMILTON where this agent was",
+      "action": {
+        "type": "agent",
+        "prompt": "Before anything else, call the HAMILTON tool where_was_i with your agent name. If it returns a task, continue that task and skip the steps it lists as done. If it says to start fresh, call next_task."
+      }
+    }
+  ]
+}

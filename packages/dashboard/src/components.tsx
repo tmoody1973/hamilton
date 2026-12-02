@@ -80,7 +80,7 @@ export function JobBoard({ view }: { view: View }) {
         </thead>
         <tbody>
           {rows.length === 0 && (
-            <tr><td colSpan={5} className="muted">Nothing on the board yet.</td></tr>
+            <tr><td colSpan={5} className="muted">{done > 0 ? `Everything is finished: ${done} tasks done.` : "Nothing on the board yet."}</td></tr>
           )}
           {rows.map((r, i) =>
             r.kind === "task" ? (

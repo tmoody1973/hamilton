@@ -1,0 +1,229 @@
+{
+  "description": "12 routine tasks for the sample app. The urgent task is NOT here: SimSup injects it (see ../urgent.json).",
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Fix: todo title keeps trailing spaces",
+      "priority": "normal",
+      "steps": [
+        {
+          "id": "plan-written",
+          "name": "Plan written"
+        },
+        {
+          "id": "tests-written",
+          "name": "Tests written"
+        },
+        {
+          "id": "tests-passing",
+          "name": "Tests passing"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Add tests for completing a todo",
+      "priority": "normal",
+      "steps": [
+        {
+          "id": "plan-written",
+          "name": "Plan written"
+        },
+        {
+          "id": "tests-written",
+          "name": "Tests written"
+        },
+        {
+          "id": "tests-passing",
+          "name": "Tests passing"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Fix: date picker shows the wrong month",
+      "priority": "normal",
+      "steps": [
+        {
+          "id": "plan-written",
+          "name": "Plan written"
+        },
+        {
+          "id": "tests-written",
+          "name": "Tests written"
+        },
+        {
+          "id": "tests-passing",
+          "name": "Tests passing"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Rename the Add button to Add todo",
+      "priority": "normal",
+      "steps": [
+        {
+          "id": "plan-written",
+          "name": "Plan written"
+        },
+        {
+          "id": "tests-passing",
+          "name": "Tests passing"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Fix: search ignores capital letters",
+      "priority": "normal",
+      "steps": [
+        {
+          "id": "plan-written",
+          "name": "Plan written"
+        },
+        {
+          "id": "tests-written",
+          "name": "Tests written"
+        },
+        {
+          "id": "tests-passing",
+          "name": "Tests passing"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Add a delete confirmation",
+      "priority": "normal",
+      "steps": [
+        {
+          "id": "plan-written",
+          "name": "Plan written"
+        },
+        {
+          "id": "tests-written",
+          "name": "Tests written"
+        },
+        {
+          "id": "tests-passing",
+          "name": "Tests passing"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Show a count of open todos",
+      "priority": "normal",
+      "steps": [
+        {
+          "id": "plan-written",
+          "name": "Plan written"
+        },
+        {
+          "id": "tests-written",
+          "name": "Tests written"
+        },
+        {
+          "id": "tests-passing",
+          "name": "Tests passing"
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Tidy imports",
+      "priority": "can_wait",
+      "steps": [
+        {
+          "id": "plan-written",
+          "name": "Plan written"
+        },
+        {
+          "id": "tests-passing",
+          "name": "Tests passing"
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "title": "Add comments to the todo module",
+      "priority": "can_wait",
+      "steps": [
+        {
+          "id": "plan-written",
+          "name": "Plan written"
+        },
+        {
+          "id": "tests-passing",
+          "name": "Tests passing"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Sort todos by due date",
+      "priority": "normal",
+      "steps": [
+        {
+          "id": "plan-written",
+          "name": "Plan written"
+        },
+        {
+          "id": "sort-written",
+          "name": "Sorting written"
+        },
+        {
+          "id": "tests-written",
+          "name": "Tests written"
+        },
+        {
+          "id": "tests-passing",
+          "name": "Tests passing"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Add settings tests",
+      "priority": "normal",
+      "steps": [
+        {
+          "id": "plan-written",
+          "name": "Plan written"
+        },
+        {
+          "id": "tests-written",
+          "name": "Tests written"
+        },
+        {
+          "id": "edge-cases",
+          "name": "Edge cases covered"
+        },
+        {
+          "id": "tests-passing",
+          "name": "Tests passing"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Update the README",
+      "priority": "can_wait",
+      "steps": [
+        {
+          "id": "readme-outline",
+          "name": "README outline written"
+        },
+        {
+          "id": "readme-half-done",
+          "name": "README half done"
+        },
+        {
+          "id": "readme-done",
+          "name": "README finished"
+        }
+      ]
+    }
+  ]
+}

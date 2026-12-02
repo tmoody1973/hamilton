@@ -1,0 +1,19 @@
+{
+  "id": "13",
+  "title": "Fix: login accepts an empty password",
+  "priority": "critical",
+  "steps": [
+    {
+      "id": "plan-written",
+      "name": "Plan written"
+    },
+    {
+      "id": "tests-written",
+      "name": "Tests written"
+    },
+    {
+      "id": "tests-passing",
+      "name": "Tests passing"
+    }
+  ]
+}

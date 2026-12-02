@@ -1,0 +1,8 @@
+{
+  "name": "sample-todo-app",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A deliberately small to-do app with a login. HAMILTON's Kiro agents work on its backlog.",
+  "scripts": { "test": "node --test test/" }
+}

@@ -35,6 +35,12 @@ describe("screens", () => {
     expect(html).toMatch(/\+ (\d|<!-- -->)+.*more routine tasks/s);
   });
 
+  it("says everything is finished, not that the board is empty", () => {
+    const html = renderToString(<JobBoard view={{ ...base, tasks: [t("1", { status: "done" }), t("2", { status: "done" })] }} />);
+    expect(html).toContain("Everything is finished");
+    expect(html).not.toContain("Nothing on the board yet");
+  });
+
   it("lists all eight alarm codes and marks planned ones", () => {
     const html = renderToString(<AlarmReferencePage />);
     for (const code of ["1202", "1107", "1105", "1203", "1204", "1201", "1210", "0214"]) expect(html).toContain(code);

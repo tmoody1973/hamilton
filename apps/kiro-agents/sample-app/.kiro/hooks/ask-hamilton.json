@@ -1,0 +1,25 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Ask HAMILTON: anything urgent? (after each tool call)",
+      "trigger": "PostToolUse",
+      "description": "The interrupt line. Asks HAMILTON whether this agent should switch to urgent work.",
+      "action": {
+        "type": "command",
+        "command": "node scripts/ask-hamilton.mjs",
+        "timeout": 5
+      }
+    },
+    {
+      "name": "Ask HAMILTON: anything urgent? (before stopping)",
+      "trigger": "Stop",
+      "description": "Second route for the interrupt line, in case post-tool output does not reach the agent. Exit 1 keeps the agent working.",
+      "action": {
+        "type": "command",
+        "command": "node scripts/ask-hamilton.mjs --stop",
+        "timeout": 5
+      }
+    }
+  ]
+}

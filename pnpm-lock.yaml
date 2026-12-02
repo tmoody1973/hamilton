@@ -26,7 +26,20 @@ importers:
 
   apps/apollo: {}
 
-  apps/kiro-agents: {}
+  apps/kiro-agents:
+    dependencies:
+      '@modelcontextprotocol/sdk':
+        specifier: ^1.32.2
+        version: 1.32.2(zod@4.6.7)
+      hamilton:
+        specifier: workspace:*
+        version: link:../../packages/hamilton
+      hamilton-mcp:
+        specifier: workspace:*
+        version: link:../../packages/hamilton-mcp
+      simsup:
+        specifier: workspace:*
+        version: link:../../packages/simsup
 
   packages/dashboard:
     dependencies:

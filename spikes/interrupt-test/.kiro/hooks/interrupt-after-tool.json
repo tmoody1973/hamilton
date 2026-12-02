@@ -1,0 +1,11 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Interrupt line: after each tool call",
+      "trigger": "PostToolUse",
+      "description": "Test 1, route 1. Prints HAMILTON's message and logs what Kiro sends.",
+      "action": { "type": "command", "command": "node scripts/interrupt.mjs post-tool-use", "timeout": 5 }
+    }
+  ]
+}
