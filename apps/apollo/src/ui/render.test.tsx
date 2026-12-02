@@ -42,7 +42,7 @@ describe("the desk screen", () => {
     expect(html).toContain("INSTRUMENTS");
     expect(html).toContain("PROPELLANT REMAINING");
     // The book still says which case it is for.
-    expect(html).toContain("alarm 01202");
+    expect(html).toMatch(/alarm (<!-- -->)?01202/);
   });
 
   it("lists exactly the six alarm definitions from the engine's reference, with levels", () => {

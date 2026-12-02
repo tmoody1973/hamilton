@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Check Mission Desk citations",
+      "trigger": "PostFileSave",
+      "description": "When a shift file is saved, confirm every alarm code, name and source line exists in reference/apollo-11",
+      "matcher": "apps/apollo/shifts/.*\\.json$",
+      "action": {
+        "type": "command",
+        "command": "pnpm --filter apollo check-shift",
+        "timeout": 60
+      }
+    }
+  ]
+}
