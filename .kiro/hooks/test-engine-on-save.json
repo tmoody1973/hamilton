@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Test engine on save",
+      "trigger": "PostFileSave",
+      "description": "Run engine tests when an engine .ts file is saved",
+      "matcher": "packages/hamilton/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "pnpm --filter hamilton test",
+        "timeout": 120
+      }
+    }
+  ]
+}

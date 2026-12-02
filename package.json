@@ -1,0 +1,18 @@
+{
+  "name": "hamilton-monorepo",
+  "private": true,
+  "version": "0.0.0",
+  "license": "MIT",
+  "packageManager": "pnpm@10.19.0",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "fast-check": "^3.23.0",
+    "@types/node": "^22.0.0"
+  }
+}

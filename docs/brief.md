@@ -130,11 +130,13 @@ The 1969 meanings below come from the alarm list in `reference/apollo-11/Luminar
 | 1202 | Executive overflow, no core sets (job slots) | Every agent is busy and more important work arrived | Recovered | Nothing. Routine work is paused and saved. | Must ship |
 | 1107 | Phase table failure, assume memory destroyed | A save point can't be trusted | Recovered | Nothing. The task restarts from the last good save point. | Must ship |
 | 1105 | Downlink too fast (1106: uplink too fast) | An agent hit a rate limit ("too many requests") | Noted | Wait. HAMILTON holds that agent's new work. | Must ship |
-| 1203 | Waitlist overflow, too many tasks | The backlog is far longer than normal | Noted | Check whether something is flooding the queue. | Already covered by the backlog alarm |
+| 1203 | Waitlist overflow, too many tasks | The backlog is far longer than normal | Recovered | Check whether something is flooding the queue. | Already covered by the backlog alarm |
 | 1204 | Negative or zero waitlist call | A task arrived with garbled details | Stopped (that task only) | Fix the task's description. | Already covered by SimSup `bad_data` |
-| 1201 | Executive overflow, no VAC areas (scratch space) | The machine has no memory for another agent | Noted | Close other apps or lower the agent count. | Planned, reference page only |
+| 1201 | Executive overflow, no VAC areas (scratch space) | The machine has no memory for another agent | Recovered | Close other apps or lower the agent count. | Planned, reference page only |
 | 1210 | Two programs using one device at once | Two agents tried to hold the same task | Recovered | Nothing. One agent was sent elsewhere. | Planned, reference page only |
 | 0214 | Program using the IMU (navigation sensor) when it is turned off | An agent called a tool that is offline | Noted | Restart the tool. | Planned, reference page only |
+
+Checked Dec 2, 2026 against `ASSEMBLY_AND_OPERATION_INFORMATION.agc` lines 896-1022 ("ALARM CODES FOR LUMINARY"). All eight 1969 meanings match the list (1204's list text is "called with zero or negative delta-time"; 1210 and 0214 are confirmed). One change: the list marks 1201, 1202, 1203 and 1210 with `*`, meaning an abort that results in a software restart, so 1201 and 1203 are now "Recovered" like 1202 (they were "Noted"). 1204 is marked `**` (a more serious abort), which fits "Stopped." 1105, 1107 and 0214 are not abort codes. Source lines: 1202 `EXECUTIVE.agc:207-208`, 1201 `EXECUTIVE.agc:146-147`, 1107 `FRESH_START_AND_RESTART.agc:347-348`.
 
 Rules for the reference page: show all rows, mark the planned ones "planned," and never display a code HAMILTON can't actually raise as if it were live.
 
