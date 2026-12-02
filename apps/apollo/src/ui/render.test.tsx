@@ -139,3 +139,93 @@ describe("the desk screen", () => {
     expect(filed.restart).toBeNull();
   });
 });
+
+// ------------------------------------------------------------ end-of-shift bridge
+
+import { EndScreen } from "./End.js";
+
+function finished(overrides: { skipRestart?: boolean; allGo?: boolean } = {}) {
+  const actions: Action[] = [{ type: "START", at: 0 }];
+  let at = 0;
+  let st = play(SHIFT_01, actions);
+  const send = (a: Action) => (st = reduce(SHIFT_01, st, a));
+  SHIFT_01.records.forEach((_, i) => {
+    if (st.restart && !overrides.skipRestart) {
+      const t0 = st.now; // key times are measured from the same moment
+      ["VERB", "3", "7", "ENTR", "6", "5", "ENTR"].forEach((key, k) => send({ type: "KEY", key, at: t0 + 0.3 * (k + 1) } as Action));
+    }
+    if (st.restart) return; // cannot file while restarting
+    at = st.now + 5;
+    if (i === 0) send({ type: "OPEN_RULEBOOK", at });
+    if (i === 0) send({ type: "CLOSE_RULEBOOK", at: at + 1 });
+    send({ type: "SELECT", verdict: overrides.allGo ? "GO" : evaluate(SHIFT_01, i).supported, at: at + 2 });
+    send({ type: "SIGN", at: at + 3 });
+  });
+  return st;
+}
+
+// React puts invisible comment markers between text pieces; strip them before matching text.
+const end = (st: ReturnType<typeof finished>, url?: string) =>
+  renderToString(<EndScreen shift={SHIFT_01} state={st} replayUrl={url} onAgain={noop} />).replace(/<!-- -->/g, "");
+
+describe("end of shift", () => {
+  it("shows the player's numbers and the HAMILTON line", () => {
+    const st = finished();
+    expect(st.endedBy).toBe("complete");
+    const html = end(st);
+    expect(html).toContain("Shift complete.");
+    expect(html).toContain("<b>11</b> calls made (8 GO, 3 ABORT)");
+    expect(html).toContain("<b>0</b> procedure citations");
+    expect(html).toContain("HAMILTON makes these calls for AI agents without anyone at the desk.");
+  });
+
+  it("lines up what the player did with what HAMILTON does, in the five rows from the handoff", () => {
+    const html = end(finished());
+    expect(html).toContain("Looked up the alarm in the rulebook, 1 time");
+    expect(html).toContain("Every alarm carries its plain meaning and what to do.");
+    expect(html).toContain("Filed GO, safe to continue, 8 times");
+    expect(html).toContain("Alarm level \u201cnoted\u201d or \u201crecovered\u201d");
+    expect(html).toContain("Filed ABORT, stop and get help, 3 times");
+    expect(html).toContain("Alarm level \u201cstopped\u201d");
+    expect(html).toContain("Keyed the program back in after a restart, in ");
+    expect(html).toContain("A crashed agent asks \u201cwhere was I?\u201d and resumes from its save point.");
+    expect(html).toContain("Checked how soon the alarm repeated");
+  });
+
+  it("says plainly that the repeat row is a stretch HAMILTON does not do yet", () => {
+    const html = end(finished());
+    expect(html).toContain("Stretch, not built yet");
+    expect(html).toContain('class="stretch"');
+  });
+
+  it("has a real link to the replay, and uses the configured address", () => {
+    expect(end(finished())).toContain('href="http://localhost:5173/?replay=./recordings/app2-demo.json"');
+    expect(end(finished(), "https://example.test/hamilton/?replay=./r.json")).toContain('href="https://example.test/hamilton/?replay=./r.json"');
+    expect(end(finished())).toContain("NOW WATCH HAMILTON DO IT");
+  });
+
+  it("is honest when the player never finished the restart", () => {
+    const actions: Action[] = [{ type: "START", at: 0 }];
+    let at = 0;
+    SHIFT_01.records.slice(0, 8).forEach((_, i) => {
+      at += 5;
+      actions.push({ type: "SELECT", verdict: evaluate(SHIFT_01, i).supported, at }, { type: "SIGN", at: at + 1 });
+    });
+    // Run out the clock inside the restart.
+    actions.push({ type: "TICK", at: at + 700 });
+    const st = play(SHIFT_01, actions);
+    expect(st.endedBy).toBe("fuel");
+    const html = end(st);
+    expect(html).toContain("Out of propellant. Shift ended.");
+    expect(html).toContain("Reached a restart but did not finish re-entering the program");
+    expect(html).toContain("<b>8</b> calls made");
+  });
+
+  it("shows citations in the log when the player got calls wrong", () => {
+    const st = finished({ allGo: true });
+    const html = end(st);
+    expect(st.citations.length).toBeGreaterThan(0);
+    expect(html).toContain("Citation 1:");
+    expect(html).toContain("cited (the rules supported ABORT)");
+  });
+});

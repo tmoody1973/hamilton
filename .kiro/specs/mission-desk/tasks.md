@@ -10,5 +10,7 @@ Step 2 (after Tarik's go)
 - [x] 2.2 Bulletin B1 and the bulletins tab
 - [x] 2.3 Restart keypad
 Step 3
-- [ ] 3.1 End-of-shift screen and bridge to the replay
-- [ ] 3.2 Phone layout, sound switch, keyboard and screen-reader pass
+- [x] 3.1 End-of-shift screen and bridge to the replay
+- [x] 3.2 Phone layout, sound switch, keyboard and screen-reader pass
+
+Open items: SPEC-01 controls trial not run (plain buttons used). Hosted deployment of the game and dashboard together. The 'finding' dropdown is recorded-only pending Tarik's decision.

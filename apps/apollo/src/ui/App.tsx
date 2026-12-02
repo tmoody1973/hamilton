@@ -1,12 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fromKeyboard } from "../desk/keypad.js";
 import shiftJson from "../../shifts/shift-01.json";
 import { fiveDigits } from "../desk/alarms.js";
-import { summarize } from "../desk/desk.js";
+import { EndScreen } from "./End.js";
 import { parseShift } from "../desk/shift.js";
 import { Grid } from "./Grid.js";
 import { Bottom, Header, TopStrip } from "./Panels.js";
-import { fmtClock } from "./format.js";
 import { beep } from "./sound.js";
 import { useDesk } from "./useDesk.js";
 
@@ -31,7 +30,11 @@ export function App() {
   };
   const close = () => {
     send({ type: "CLOSE_RULEBOOK" });
-    setTimeout(() => openBtn.current?.focus(), 0);
+    // Return focus to what opened the book. If that element left the page, use the review desk.
+    setTimeout(() => {
+      const opener = openBtn.current;
+      (opener?.isConnected ? opener : document.getElementById("review-desk"))?.focus();
+    }, 0);
   };
 
   // Keyboard shortcuts. They never fire while typing in a field.
@@ -66,12 +69,34 @@ export function App() {
     return () => window.removeEventListener("keydown", on);
   });
 
+  const record = shift.records[Math.min(state.index, shift.records.length - 1)]!;
+
+  // What a screen reader hears when a record arrives or a restart begins. The countdown is not announced every second.
+  const bulletinNow = shift.bulletins.find((b) => b.effectiveAt <= record.arrivesAt && (state.index === 0 || shift.records[state.index - 1]!.arrivesAt < b.effectiveAt));
+  const announcement =
+    state.phase !== "review"
+      ? ""
+      : `Case ${state.index + 1} of ${shift.records.length}. Alarm ${fiveDigits(record.code)}, ${record.name}.` +
+        (bulletinNow ? ` Bulletin ${bulletinNow.id}, ${bulletinNow.title}, is now in force.` : "") +
+        (state.restart ? ` Restart. Re-enter the program within ${shift.restartWindow} seconds: verb 3 7 enter, 6 5 enter. The keyboard works: press V, then the digits, then Enter.` : "");
+
+  // Move focus to the new record so keyboard users start at its top.
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    if (state.phase === "review") document.getElementById("review-desk")?.focus();
+  }, [state.index, state.phase]);
+
   const status = state.phase === "review" ? "SHIFT IN PROGRESS" : state.phase === "intro" ? "BRIEFING" : "SHIFT ENDED";
-  const summary = useMemo(() => summarize(state), [state]);
 
   return (
     <div className="desk">
+      <p className="sr-only" role="status" aria-live="polite">{announcement}</p>
       <Header status={status} />
+      <main id="main" tabIndex={-1}>
 
       {state.phase === "intro" && (
         <section className="card intro" aria-labelledby="intro-title">
@@ -111,30 +136,10 @@ export function App() {
         </>
       )}
 
-      {state.phase === "ended" && (
-        <section className="card end" aria-labelledby="end-title">
-          <h2 id="end-title">
-            {state.endedBy === "fuel" ? "Out of propellant." : state.endedBy === "citations" ? "Fifth procedure citation. Shift ended." : "Shift complete."}
-          </h2>
-          <ul className="stats">
-            <li><b>{summary.calls}</b> calls made ({summary.goCalls} GO, {summary.abortCalls} ABORT)</li>
-            <li><b>{summary.supported}</b> supported by the rules in force</li>
-            <li><b>{summary.citations}</b> procedure citations</li>
-            <li><b>{fmtClock(summary.seconds)}</b> at the desk</li>
-            <li><b>{summary.fuelLeft} s</b> propellant left</li>
-          </ul>
-          <ol className="end-log">
-            {state.filed.map((f, i) => (
-              <li key={f.recordId}>
-                {String(i + 1).padStart(2, "0")} · {fiveDigits(f.code)} · filed {f.verdict} · {f.supported ? "supported" : `cited (rules supported ${f.expected})`}
-              </li>
-            ))}
-          </ol>
-          <button type="button" className="sign-btn start" onClick={() => location.reload()}>PLAY AGAIN</button>
-        </section>
-      )}
+      {state.phase === "ended" && <EndScreen shift={shift} state={state} onAgain={() => location.reload()} />}
 
-      <p className="legal">AUTHORED SCENARIO · ILLUSTRATIVE TELEMETRY · NOT AFFILIATED WITH NASA</p>
+      </main>
+      <footer className="legal">AUTHORED SCENARIO · ILLUSTRATIVE TELEMETRY · NOT AFFILIATED WITH NASA</footer>
     </div>
   );
 }

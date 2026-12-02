@@ -29,7 +29,7 @@ export function Grid(p: GridProps) {
         <div className="book-wrap"><Rulebook shift={shift} state={state} onClose={p.onClose} initialTab={p.bookTab} /></div>
       ) : (
         <>
-          <section className="desk-center" aria-label="Review desk">
+          <section className="desk-center" id="review-desk" tabIndex={-1} aria-label="Review desk">
             <p className="panel-title row"><span>02 / REVIEW DESK</span><span>CASE {String(state.index + 1).padStart(2, "0")} · ONE DECISION AT A TIME</span></p>
             {state.restart ? (
               <RestartScreen shift={shift} state={state} onKey={p.onKey ?? (() => {})} />

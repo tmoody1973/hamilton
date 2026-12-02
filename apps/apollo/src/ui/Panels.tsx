@@ -21,6 +21,16 @@ export function Logo() {
 export function Header({ status }: { status: string }) {
   return (
     <header className="head">
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          (document.getElementById("review-desk") ?? document.getElementById("main"))?.focus();
+        }}
+      >
+        Skip to the main content
+      </a>
       <div className="brand">
         <Logo />
         <div>
@@ -171,7 +181,7 @@ export function Checks({ record, state, onCheck, cost }: { record: ShiftRecord; 
             >
               <i className={`dot ${result ? (result.status === "AGREES" ? "dot-good" : "dot-bad") : ""}`} aria-hidden="true" /> {name}
             </button>
-            <p id={`check-${name}`} className={`check-note ${result ? (result.status === "AGREES" ? "good" : "bad") : ""}`}>
+            <p id={`check-${name}`} aria-live="polite" className={`check-note ${result ? (result.status === "AGREES" ? "good" : "bad") : ""}`}>
               {!avail ? "NOT AVAILABLE" : result ? `${result.status === "AGREES" ? "✓ AGREES" : "✗ DISAGREES"} · ${result.text}` : `RUN CHECK · −${cost} s`}
             </p>
           </div>
