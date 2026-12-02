@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App 1: Apollo 11 mission control</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=VT323&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1116}
+a{color:#8AB4FF}a:hover{color:#B9D0FF}
+</style>
+</helmet>
+<div style="background: #0E1116; color: #E8EAED; font-family: 'IBM Plex Sans', system-ui, sans-serif; min-height: 1260px">
+<div style="max-width: 1360px; margin: 0 auto; padding: 32px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid #2A303A; padding-bottom: 20px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; color: #9AA3AF">MISSION CONTROL · APP 1 · 1969 CONSOLE</span>
+      <h1 style="margin: 0; font-size: 30px; font-weight: 700">Apollo 11 · Powered descent to the Moon</h1>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid #F5B544; color: #F5B544">SimSup scenario: computer overload</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid #3A414D; color: #C3C9D2">You are: Flight Director</span>
+    </div>
+  </header>
+
+  <section role="alert" style="position: relative; overflow: hidden; background: #070A08; border: 2px solid #FFB547; border-radius: 14px; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px">
+    <span style="font-family: 'VT323', monospace; font-size: 40px; line-height: 1; color: #FFC266; text-shadow: 0 0 8px rgba(255, 181, 71, 0.55)">PROG ALARM 1202 · EXECUTIVE OVERFLOW</span>
+    <span style="font-size: 18px; line-height: 1.4; color: #FFFFFF">The computer is out of job slots. HAMILTON is setting aside low-priority work so landing guidance keeps running.</span>
+    <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.18) 0px, rgba(0, 0, 0, 0.18) 1px, transparent 1px, transparent 3px)"></div>
+  </section>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: start">
+
+    <section aria-label="Spacecraft computer display" style="position: relative; overflow: hidden; background: #2B2E33; border: 1px solid #454A52; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 15px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.08em; color: #C9CDD3">THE SPACECRAFT COMPUTER (DSKY)</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; text-align: center; padding: 10px 4px; border-radius: 4px; background: #3A3E45; color: #9EA4AD">UPLINK</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; text-align: center; padding: 10px 4px; border-radius: 4px; background: #3A3E45; color: #9EA4AD">TEMP</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; text-align: center; padding: 10px 4px; border-radius: 4px; background: #FFB547; color: #2A1D00; box-shadow: 0 0 14px rgba(255, 181, 71, 0.6)">PROG</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; text-align: center; padding: 10px 4px; border-radius: 4px; background: #3A3E45; color: #9EA4AD">RESTART</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; text-align: center; padding: 10px 4px; border-radius: 4px; background: #3A3E45; color: #9EA4AD">ALT</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; text-align: center; padding: 10px 4px; border-radius: 4px; background: #3A3E45; color: #9EA4AD">VEL</span>
+      </div>
+      <div style="position: relative; overflow: hidden; background: #050806; border-radius: 6px; padding: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: center">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.08em; padding: 2px 6px; background: #3DBA6E; color: #04140A; border-radius: 2px">PROG</span>
+          <svg role="img" aria-label="Program 63" width="56" height="44" viewBox="0 0 56 44" style="filter: drop-shadow(0 0 4px rgba(124, 240, 168, 0.55))"><g><rect x="5" y="1" width="14" height="4" rx="2" fill="#7CF0A8"></rect><rect x="19" y="5" width="4" height="15" rx="2" fill="#12301F"></rect><rect x="19" y="24" width="4" height="15" rx="2" fill="#7CF0A8"></rect><rect x="5" y="39" width="14" height="4" rx="2" fill="#7CF0A8"></rect><rect x="1" y="24" width="4" height="15" rx="2" fill="#7CF0A8"></rect><rect x="1" y="5" width="4" height="15" rx="2" fill="#7CF0A8"></rect><rect x="5" y="20" width="14" height="4" rx="2" fill="#7CF0A8"></rect></g><g transform="translate(30 0)"><rect x="5" y="1" width="14" height="4" rx="2" fill="#7CF0A8"></rect><rect x="19" y="5" width="4" height="15" rx="2" fill="#7CF0A8"></rect><rect x="19" y="24" width="4" height="15" rx="2" fill="#7CF0A8"></rect><rect x="5" y="39" width="14" height="4" rx="2" fill="#7CF0A8"></rect><rect x="1" y="24" width="4" height="15" rx="2" fill="#12301F"></rect><rect x="1" y="5" width="4" height="15" rx="2" fill="#12301F"></rect><rect x="5" y="20" width="14" height="4" rx="2" fill="#7CF0A8"></rect></g></svg>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.08em; padding: 2px 6px; background: #3DBA6E; color: #04140A; border-radius: 2px">VERB</span>
+          <svg role="img" aria-label="Verb 16" width="56" height="44" viewBox="0 0 56 44" style="filter: drop-shadow(0 0 4px rgba(124, 240, 168, 0.55))"><g><rect x="5" y="1" width="14" height="4" rx="2" fill="#12301F"></rect><rect x="19" y="5" width="4" height="15" rx="2" fill="#7CF0A8"></rect><rect x="19" y="24" width="4" height="15" rx="2" fill="#7CF0A8"></rect><rect x="5" y="39" width="14" height="4" rx="2" fill="#12301F"></rect><rect x="1" y="24" width="4" height="15" rx="2" fill="#12301F"></rect><rect x="1" y="5" width="4" height="15" rx="2" fill="#12301F"></rect><rect x="5" y="20" width="14" height="4" rx="2" fill="#12301F"></rect></g><g transform="translate(30 0)"><rect x="5" y="1" width="14" height="4" rx="2" fill="#7CF0A8"></rect><rect x="19" y="5" width="4" height="15" rx="2" fill="#12301F"></rect><rect x="19" y="24" width="4" height="15" rx="2" fill="#7CF0A8"></rect><rect x="5" y="39" width="14" height="4" rx="2" fill="#7CF0A8"></rect><rect x="1" y="24" width="4" height="15" rx="2" fill="#7CF0A8"></rect><rect x="1" y="5" width="4" height="15" rx="2" fill="#7CF0A8"></rect><rect x="5" y="20" width="14" height="4" rx="2" fill="#7CF0A8"></rect></g></svg>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.08em; padding: 2px 6px; background: #3DBA6E; color: #04140A; border-radius: 2px">NOUN</span>
+          <svg role="img" aria-label="Noun 68" width="56" height="44" viewBox="0 0 56 44" style="filter: drop-shadow(0 0 4px rgba(124, 240, 168, 0.55))"><g><rect x="5" y="1" width="14" height="4" rx="2" fill="#7CF0A8"></rect><rect x="19" y="5" width="4" height="15" rx="2" fill="#12301F"></rect><rect x="19" y="24" width="4" height="15" rx="2" fill="#7CF0A8"></rect><rect x="5" y="39" width="14" height="4" rx="2" fill="#7CF0A8"></rect><rect x="1" y="24" width="4" height="15" rx="2" fill="#7CF0A8"></rect><rect x="1" y="5" width="4" height="15" rx="2" fill="#7CF0A8"></rect><rect x="5" y="20" width="14" height="4" rx="2" fill="#7CF0A8"></rect></g><g transform="translate(30 0)"><rect x="5" y="1" width="14" height="4" rx="2" fill="#7CF0A8"></rect><rect x="19" y="5" width="4" height="15" rx="2" fill="#7CF0A8"></rect><rect x="19" y="24" width="4" height="15" rx="2" fill="#7CF0A8"></rect><rect x="5" y="39" width="14" height="4" rx="2" fill="#7CF0A8"></rect><rect x="1" y="24" width="4" height="15" rx="2" fill="#7CF0A8"></rect><rect x="1" y="5" width="4" height="15" rx="2" fill="#7CF0A8"></rect><rect x="5" y="20" width="14" height="4" rx="2" fill="#7CF0A8"></rect></g></svg>
+        </div>
+        <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0px, rgba(0, 0, 0, 0.2) 1px, transparent 1px, transparent 3px)"></div>
+      </div>
+      <dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; font-size: 17px">
+        <dt style="color: #C9CDD3">Altitude</dt><dd style="margin: 0; font-family: 'IBM Plex Mono', monospace">33,500 ft</dd>
+        <dt style="color: #C9CDD3">Landing guidance</dt><dd style="margin: 0; color: #9EC2FF; font-weight: 600">Running, protected</dd>
+      </dl>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #DDE1E6">The 1202 code is the computer saying: "I'm out of room for new jobs. I'm dropping the least important ones and restarting."</p>
+    </section>
+
+    <section aria-label="Your decision" style="background: #171B22; border: 1px solid #F5B544; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 18px; align-items: stretch">
+      <h2 style="margin: 0; font-size: 15px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.08em; color: #F5B544">YOUR CALL</h2>
+      <div style="text-align: center; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-family: 'VT323', monospace; font-size: 104px; line-height: 0.9; color: #FFFFFF">0:14</span>
+        <span style="font-size: 16px; color: #C3C9D2">seconds left to decide</span>
+      </div>
+      <p style="margin: 0; font-size: 22px; font-weight: 600; text-align: center">Keep landing, or abort?</p>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <button type="button" style="font: inherit; font-size: 22px; font-weight: 700; padding: 18px; border-radius: 12px; border: none; background: #2F6BFF; color: #FFFFFF; cursor: pointer">GO</button>
+        <button type="button" style="font: inherit; font-size: 22px; font-weight: 700; padding: 18px; border-radius: 12px; border: 2px solid #9AA3AF; background: transparent; color: #E8EAED; cursor: pointer">NO-GO</button>
+      </div>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C3C9D2">After you choose, you hear what Mission Control really said in 1969, and see how your call compares.</p>
+    </section>
+
+    <section aria-label="Advice from AI controller agents" style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 15px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.08em; color: #9AA3AF">YOUR AI CONTROLLERS</h2>
+      <article style="background: #171B22; border: 1px solid #2A303A; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-weight: 700; font-size: 17px">Guidance agent</span><span style="font-size: 14px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #1E3A8A; color: #DCE6FF">Recommends GO</span></div>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #D5DAE1">This alarm means the computer is dropping low-priority work on purpose. Landing guidance is still running.</p>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8AB4FF">Evidence: Luminary099/EXECUTIVE.agc, line 207</span>
+      </article>
+      <article style="background: #171B22; border: 1px solid #2A303A; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-weight: 700; font-size: 17px">Systems agent</span><span style="font-size: 14px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #1E3A8A; color: #DCE6FF">Recommends GO</span></div>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #D5DAE1">Engine and fuel look normal. No other faults reported.</p>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8AB4FF">Evidence: live telemetry</span>
+      </article>
+      <article style="background: #1F1A10; border: 1px dashed #F5B544; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-weight: 700; font-size: 17px; color: #F5B544">SimSup, the troublemaker</span>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #E8DCC4">Next attack in 0:40: flooding the computer with radar data.</p>
+      </article>
+    </section>
+  </div>
+
+  <section aria-label="HAMILTON job board, 1969 console" style="position: relative; overflow: hidden; background: #050806; border: 1px solid #1E3B2A; border-radius: 16px; padding: 24px 28px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
+      <h2 style="margin: 0; font-family: 'VT323', monospace; font-size: 34px; font-weight: 400; color: #9CFFC0; text-shadow: 0 0 8px rgba(124, 240, 168, 0.5)">HAMILTON JOB BOARD · EXECUTIVE</h2>
+      <span style="font-size: 15px; color: #B9D9C4">What the computer is working on right now, most important first</span>
+    </div>
+    <div style="overflow-x: auto">
+      <table style="width: 100%; border-collapse: collapse; font-family: 'VT323', monospace; font-size: 28px; min-width: 560px; color: #8CF5B0; text-shadow: 0 0 6px rgba(124, 240, 168, 0.45)">
+        <thead>
+          <tr style="text-align: left; color: #5FBF85; font-size: 22px">
+            <th scope="col" style="padding: 6px 12px; border-bottom: 1px solid #1E3B2A; font-weight: 400">JOB</th>
+            <th scope="col" style="padding: 6px 12px; border-bottom: 1px solid #1E3B2A; font-weight: 400">PRIORITY</th>
+            <th scope="col" style="padding: 6px 12px; border-bottom: 1px solid #1E3B2A; font-weight: 400">STATUS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding: 6px 12px">LANDING GUIDANCE</td><td style="padding: 6px 12px">CRITICAL</td><td style="padding: 6px 12px">RUNNING</td></tr>
+          <tr><td style="padding: 6px 12px">ENGINE THROTTLE</td><td style="padding: 6px 12px">CRITICAL</td><td style="padding: 6px 12px">RUNNING</td></tr>
+          <tr><td style="padding: 6px 12px">CREW DISPLAY</td><td style="padding: 6px 12px">NORMAL</td><td style="padding: 6px 12px">SLOWED</td></tr>
+          <tr style="color: #FFC266; text-shadow: 0 0 6px rgba(255, 181, 71, 0.5)"><td style="padding: 6px 12px">EXTRA RADAR DATA</td><td style="padding: 6px 12px">LOW</td><td style="padding: 6px 12px">SET ASIDE</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.18) 0px, rgba(0, 0, 0, 0.18) 1px, transparent 1px, transparent 3px)"></div>
+  </section>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px">
+    <section aria-label="The 1969 code behind this moment" style="position: relative; overflow: hidden; background: #050806; border: 1px solid #1E3B2A; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 700; color: #E8EAED">The real 1969 code behind this moment</h2>
+      <pre style="margin: 0; font-family: 'VT323', monospace; font-size: 24px; line-height: 1.35; color: #8CF5B0; text-shadow: 0 0 6px rgba(124, 240, 168, 0.4); white-space: pre; overflow-x: auto">205   LXCH  EXECTEM1
+206   CA    Q
+<span style="color: #FFC266; text-shadow: 0 0 6px rgba(255, 181, 71, 0.5)">207   TC    BAILOUT1   # NO CORE SETS AVAILABLE.
+208   OCT   1202</span></pre>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C3C9D2">In plain English: "No free job slots. Raise alarm 1202 and restart." From Luminary099/EXECUTIVE.agc in the public Apollo 11 source.</p>
+      <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.16) 0px, rgba(0, 0, 0, 0.16) 1px, transparent 1px, transparent 3px)"></div>
+    </section>
+    <section aria-label="Archival audio" style="background: #171B22; border: 1px solid #2A303A; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 700">What they said in 1969</h2>
+      <div style="display: flex; align-items: center; gap: 16px">
+        <button type="button" aria-label="Play archival audio" style="width: 52px; height: 52px; border-radius: 26px; border: none; background: #E8EAED; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4 L16 10 L6 16 Z" fill="#0E1116"></path></svg></button>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 18px">"It's a 1202."</span>
+          <span style="font-size: 14px; color: #9AA3AF">Neil Armstrong · NASA archival recording</span>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C3C9D2">Mission Control's answer, seconds later: "We're go on that alarm."</p>
+    </section>
+  </div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

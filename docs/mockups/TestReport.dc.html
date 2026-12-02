@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SimSup test report</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="background: #F6F4EF; color: #16181D; font-family: 'IBM Plex Sans', system-ui, sans-serif; min-height: 1000px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 40px 40px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+
+  <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: #8A3F06">SIMSUP TEST REPORT</span>
+      <h1 style="margin: 0; font-size: 36px; font-weight: 700">Critical work finished in all 4 attacks</h1>
+      <p style="margin: 0; font-size: 19px; line-height: 1.5; color: #3D4250">SimSup threw its worst at the Kiro coding agents, once with HAMILTON plugged in and once without.</p>
+    </div>
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid #8A8F99; color: #3D4250">Sample results for the demo</span>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+    <div style="background: #FFFFFF; border: 1px solid #DAD6CC; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; color: #5B606B">Attacks run</span><span style="font-size: 36px; font-weight: 700">4</span></div>
+    <div style="background: #EEF3FF; border: 1px solid #1D4ED8; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; color: #1E3A8A">With HAMILTON: passed</span><span style="font-size: 36px; font-weight: 700; color: #1D4ED8">4 of 4</span></div>
+    <div style="background: #FBF1E6; border: 1px solid #B45309; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; color: #8A3F06">Without HAMILTON: passed</span><span style="font-size: 36px; font-weight: 700; color: #B45309">0 of 4</span></div>
+  </div>
+
+  <section aria-label="Results by attack" style="background: #FFFFFF; border: 1px solid #DAD6CC; border-radius: 18px; padding: 8px 8px 0; overflow-x: auto">
+    <table style="width: 100%; border-collapse: collapse; font-size: 17px; min-width: 760px">
+      <thead>
+        <tr style="text-align: left; font-size: 15px; color: #5B606B">
+          <th scope="col" style="padding: 16px; border-bottom: 1px solid #DAD6CC; font-weight: 600">Attack</th>
+          <th scope="col" style="padding: 16px; border-bottom: 1px solid #DAD6CC; font-weight: 600">What SimSup did</th>
+          <th scope="col" style="padding: 16px; border-bottom: 1px solid #DAD6CC; font-weight: 600; color: #1E3A8A">With HAMILTON</th>
+          <th scope="col" style="padding: 16px; border-bottom: 1px solid #DAD6CC; font-weight: 600; color: #8A3F06">Without HAMILTON</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" style="padding: 16px; border-bottom: 1px solid #ECE9E2; text-align: left; font-weight: 700">Flood, then urgent</th>
+          <td style="padding: 16px; border-bottom: 1px solid #ECE9E2">30 extra tasks, then a critical fix while every agent is busy</td>
+          <td style="padding: 16px; border-bottom: 1px solid #ECE9E2">An agent saved its routine task and took the fix</td>
+          <td style="padding: 16px; border-bottom: 1px solid #ECE9E2">Security fix stuck 43rd in line</td>
+        </tr>
+        <tr>
+          <th scope="row" style="padding: 16px; border-bottom: 1px solid #ECE9E2; text-align: left; font-weight: 700">Agent crash</th>
+          <td style="padding: 16px; border-bottom: 1px solid #ECE9E2">Shut down an agent mid-task</td>
+          <td style="padding: 16px; border-bottom: 1px solid #ECE9E2">Resumed from "tests written"</td>
+          <td style="padding: 16px; border-bottom: 1px solid #ECE9E2">Rewrote its tests from scratch</td>
+        </tr>
+        <tr>
+          <th scope="row" style="padding: 16px; border-bottom: 1px solid #ECE9E2; text-align: left; font-weight: 700">Bad data</th>
+          <td style="padding: 16px; border-bottom: 1px solid #ECE9E2">Fed in a task with a garbled description</td>
+          <td style="padding: 16px; border-bottom: 1px solid #ECE9E2">Flagged and held for the developer to check</td>
+          <td style="padding: 16px; border-bottom: 1px solid #ECE9E2">Agent guessed and changed the wrong file</td>
+        </tr>
+        <tr>
+          <th scope="row" style="padding: 16px; text-align: left; font-weight: 700">All at once</th>
+          <td style="padding: 16px">Flood, crash and bad data together</td>
+          <td style="padding: 16px">Urgent work finished; alarm sent</td>
+          <td style="padding: 16px">The whole backlog stalled</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-label="The promise, tested" style="background: #16181D; color: #FFFFFF; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+    <h2 style="margin: 0; font-size: 22px; font-weight: 700">The promise, tested a thousand different ways</h2>
+    <p style="margin: 0; font-size: 18px; line-height: 1.5; color: #D5DAE1">Beyond these four attacks, Kiro's automatic testing throws a thousand random mixes of load and crashes at HAMILTON. In every one, the most important job has to finish and no saved progress can be lost.</p>
+  </section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

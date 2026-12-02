@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The referee: the real 1969 code vs HAMILTON</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=VT323&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="background: #F6F4EF; color: #16181D; font-family: 'IBM Plex Sans', system-ui, sans-serif; min-height: 1760px">
+<div style="max-width: 1360px; margin: 0 auto; padding: 40px 40px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+
+  <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 8px; max-width: 920px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: #5B606B">THE REFEREE · THE REAL 1969 CODE CHECKS OUR WORK</span>
+      <h1 style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700">Same overload. Same decisions. 57 years apart.</h1>
+      <p style="margin: 0; font-size: 19px; line-height: 1.5; color: #3D4250">On the left, the actual Apollo 11 lunar module software runs inside a pretend 1969 computer in your browser. On the right, HAMILTON gets the same overload, translated into AI agent tasks. The scoreboard shows whether they make the same calls.</p>
+    </div>
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid #8A8F99; color: #3D4250">Sample results</span>
+  </header>
+
+  <section aria-label="Radar interference control" style="background: #FFF4E0; border: 1px solid #B45309; border-radius: 14px; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+    <label for="steal" style="font-size: 18px; font-weight: 700; color: #8A3F06">Radar interference (computer time stolen)</label>
+    <input id="steal" type="range" min="0" max="20" defaultValue="13" style="flex: 1 1 280px; min-width: 200px; height: 44px; accent-color: #B45309">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 600; color: #3D2A10">13%</span>
+    <span style="font-size: 16px; color: #3D2A10">About what Apollo 11 lost. Slide it up to cause the overload.</span>
+  </section>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 24px; align-items: start">
+
+    <section aria-label="The real 1969 software" style="background: #050806; border: 1px solid #1E3B2A; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+      <span style="font-size: 15px; font-weight: 600; color: #B9D9C4">THE REFEREE · Real Apollo 11 software (Luminary 099), running in an emulator</span>
+
+      <div style="display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 20px; align-items: start">
+        <div role="img" aria-label="The astronauts' display and keyboard. The PROG warning light is lit. The display reads program 63, verb 05, noun 09, and alarm code 01202." style="background: linear-gradient(180deg, #A9ADA8, #8E928D); border: 1px solid #5C605B; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35)">
+          <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px">
+            <div style="background: #17191A; border-radius: 6px; padding: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; align-content: start">
+            <span style="background: #2B2E2C; color: #8E948F; border-radius: 3px; height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5px; line-height: 1.1; letter-spacing: 0.04em">UPLINK ACTY</span>
+            <span style="background: #2B2E2C; color: #8E948F; border-radius: 3px; height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5px; line-height: 1.1; letter-spacing: 0.04em">TEMP</span>
+            <span style="background: #2B2E2C; color: #8E948F; border-radius: 3px; height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5px; line-height: 1.1; letter-spacing: 0.04em">NO ATT</span>
+            <span style="background: #2B2E2C; color: #8E948F; border-radius: 3px; height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5px; line-height: 1.1; letter-spacing: 0.04em">GIMBAL LOCK</span>
+            <span style="background: #2B2E2C; color: #8E948F; border-radius: 3px; height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5px; line-height: 1.1; letter-spacing: 0.04em">STBY</span>
+            <span style="background: #FFC233; color: #2A1D00; box-shadow: 0 0 14px rgba(255, 194, 51, 0.75); font-weight: 700; border-radius: 3px; height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5px; line-height: 1.1; letter-spacing: 0.04em">PROG</span>
+            <span style="background: #2B2E2C; color: #8E948F; border-radius: 3px; height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5px; line-height: 1.1; letter-spacing: 0.04em">KEY REL</span>
+            <span style="background: #2B2E2C; color: #8E948F; border-radius: 3px; height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5px; line-height: 1.1; letter-spacing: 0.04em">RESTART</span>
+            <span style="background: #2B2E2C; color: #8E948F; border-radius: 3px; height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5px; line-height: 1.1; letter-spacing: 0.04em">OPR ERR</span>
+            <span style="background: #2B2E2C; color: #8E948F; border-radius: 3px; height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5px; line-height: 1.1; letter-spacing: 0.04em">TRACKER</span>
+            <span style="background: #2B2E2C; color: #8E948F; border-radius: 3px; height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5px; line-height: 1.1; letter-spacing: 0.04em"></span>
+            <span style="background: #2B2E2C; color: #8E948F; border-radius: 3px; height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5px; line-height: 1.1; letter-spacing: 0.04em">ALT</span>
+            <span style="background: #2B2E2C; color: #8E948F; border-radius: 3px; height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5px; line-height: 1.1; letter-spacing: 0.04em"></span>
+            <span style="background: #2B2E2C; color: #8E948F; border-radius: 3px; height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5px; line-height: 1.1; letter-spacing: 0.04em">VEL</span>
+            </div>
+            <div style="background: #060A07; border: 2px solid #17191A; border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+                <div style="display: flex; flex-direction: column; gap: 2px"><span style="background: #1F7A45; color: #EAFBF0; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; padding: 1px 6px; border-radius: 2px; align-self: flex-start">COMP ACTY</span><span style="font-family: 'VT323', monospace; color: #7CF0A8; text-shadow: 0 0 8px rgba(124, 240, 168, 0.6); line-height: 1; font-size: 34px; opacity: 0.25">88</span></div>
+                <div style="display: flex; flex-direction: column; gap: 2px"><span style="background: #1F7A45; color: #EAFBF0; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; padding: 1px 6px; border-radius: 2px; align-self: flex-start">PROG</span><span style="font-family: 'VT323', monospace; color: #7CF0A8; text-shadow: 0 0 8px rgba(124, 240, 168, 0.6); line-height: 1; font-size: 34px">63</span></div>
+                <div style="display: flex; flex-direction: column; gap: 2px"><span style="background: #1F7A45; color: #EAFBF0; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; padding: 1px 6px; border-radius: 2px; align-self: flex-start">VERB</span><span style="font-family: 'VT323', monospace; color: #7CF0A8; text-shadow: 0 0 8px rgba(124, 240, 168, 0.6); line-height: 1; font-size: 34px">05</span></div>
+                <div style="display: flex; flex-direction: column; gap: 2px"><span style="background: #1F7A45; color: #EAFBF0; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; padding: 1px 6px; border-radius: 2px; align-self: flex-start">NOUN</span><span style="font-family: 'VT323', monospace; color: #7CF0A8; text-shadow: 0 0 8px rgba(124, 240, 168, 0.6); line-height: 1; font-size: 34px">09</span></div>
+              </div>
+              <div style="border-top: 2px solid #1F7A45; padding-top: 6px; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-family: 'VT323', monospace; color: #7CF0A8; text-shadow: 0 0 8px rgba(124, 240, 168, 0.6); line-height: 1; font-size: 40px; letter-spacing: 0.12em">01202</span>
+                <span style="font-family: 'VT323', monospace; color: #7CF0A8; text-shadow: 0 0 8px rgba(124, 240, 168, 0.6); line-height: 1; font-size: 40px; letter-spacing: 0.12em">00000</span>
+                <span style="font-family: 'VT323', monospace; color: #7CF0A8; text-shadow: 0 0 8px rgba(124, 240, 168, 0.6); line-height: 1; font-size: 40px; letter-spacing: 0.12em">00000</span>
+              </div>
+            </div>
+          </div>
+          <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px">
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; font-weight: 700; line-height: 1.05">VERB</span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.05">+</span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.05">7</span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.05">8</span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.05">9</span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; font-weight: 700; line-height: 1.05">CLR</span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; font-weight: 700; line-height: 1.05">ENTR</span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; font-weight: 700; line-height: 1.05">NOUN</span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.05">−</span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.05">4</span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.05">5</span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.05">6</span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; font-weight: 700; line-height: 1.05">PRO</span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; font-weight: 700; line-height: 1.05">RSET</span>
+            <span></span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.05">0</span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.05">1</span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.05">2</span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.05">3</span>
+            <span style="background: #1B1D1F; color: #F2F2EE; border: 1px solid #000; border-bottom-width: 3px; border-radius: 4px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; font-weight: 700; line-height: 1.05">KEY REL</span>
+            <span></span>
+          </div>
+        </div>
+
+        <dl style="margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.45; color: #D7E8DC">
+          <div><dt style="font-weight: 700; color: #FFC266">PROG light</dt><dd style="margin: 0">The computer is saying "I have a problem."</dd></div>
+          <div><dt style="font-weight: 700; color: #8CF5B0">VERB 05 · NOUN 09</dt><dd style="margin: 0">The crew's question: "Show me the alarm code."</dd></div>
+          <div><dt style="font-weight: 700; color: #8CF5B0">01202</dt><dd style="margin: 0">The answer: "All seven job slots are full."</dd></div>
+          <div><dt style="font-weight: 700; color: #8CF5B0">PROG 63</dt><dd style="margin: 0">The landing program it was running.</dd></div>
+          <div style="border-top: 1px solid #1E3B2A; padding-top: 10px; color: #B9D9C4">Every light and digit here is driven by the emulator. Nothing is drawn by hand.</div>
+        </dl>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+        <span style="font-size: 16px; font-weight: 700; color: #E6F4EA">Inside the computer: the seven job slots</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #FFC266">7 OF 7 FULL → RESTART</span>
+      </div>
+      <table style="width: 100%; border-collapse: collapse; font-family: 'IBM Plex Mono', monospace; font-size: 15px">
+        <thead><tr style="text-align: left; color: #5FBF85; font-size: 12px; letter-spacing: 0.06em"><th scope="col" style="padding: 5px 8px; border-bottom: 1px solid #1E3B2A; font-weight: 600">SLOT</th><th scope="col" style="padding: 5px 8px; border-bottom: 1px solid #1E3B2A; font-weight: 600">PRIORITY</th><th scope="col" style="padding: 5px 8px; border-bottom: 1px solid #1E3B2A; font-weight: 600">WHAT IT IS, IN PLAIN ENGLISH</th><th scope="col" style="padding: 5px 8px; border-bottom: 1px solid #1E3B2A; font-weight: 600">AFTER RESTART</th></tr></thead>
+        <tbody>
+          <tr style="color: #8CF5B0"><td style="padding: 5px 8px">1</td><td style="padding: 5px 8px">HIGH</td><td style="padding: 5px 8px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; color: #E6F4EA">Landing guidance</td><td style="padding: 5px 8px">KEPT</td></tr>
+          <tr style="color: #8CF5B0"><td style="padding: 5px 8px">2</td><td style="padding: 5px 8px">HIGH</td><td style="padding: 5px 8px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; color: #E6F4EA">Engine steering</td><td style="padding: 5px 8px">KEPT</td></tr>
+          <tr style="color: #8CF5B0"><td style="padding: 5px 8px">3</td><td style="padding: 5px 8px">MED</td><td style="padding: 5px 8px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; color: #E6F4EA">Crew display</td><td style="padding: 5px 8px">KEPT</td></tr>
+          <tr style="color: #FFC266"><td style="padding: 5px 8px">4</td><td style="padding: 5px 8px">LOW</td><td style="padding: 5px 8px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; color: #E6F4EA">Leftover pass that never finished</td><td style="padding: 5px 8px">CLEARED</td></tr>
+          <tr style="color: #FFC266"><td style="padding: 5px 8px">5</td><td style="padding: 5px 8px">LOW</td><td style="padding: 5px 8px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; color: #E6F4EA">Leftover pass that never finished</td><td style="padding: 5px 8px">CLEARED</td></tr>
+          <tr style="color: #FFC266"><td style="padding: 5px 8px">6</td><td style="padding: 5px 8px">LOW</td><td style="padding: 5px 8px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; color: #E6F4EA">Leftover pass that never finished</td><td style="padding: 5px 8px">CLEARED</td></tr>
+          <tr style="color: #FFC266"><td style="padding: 5px 8px">7</td><td style="padding: 5px 8px">LOW</td><td style="padding: 5px 8px; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; color: #E6F4EA">Leftover pass that never finished</td><td style="padding: 5px 8px">CLEARED</td></tr>
+        </tbody>
+      </table>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #B9D9C4">Sample values. In the build, a recorder reads the slots and their priority numbers straight from the emulator's memory, and we add the plain-English label.</p>
+    </section>
+
+    <section aria-label="HAMILTON with the same overload" style="background: #FFFFFF; border: 2px solid #1D4ED8; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+      <span style="font-size: 15px; font-weight: 600; color: #1E3A8A">HAMILTON · New code, same overload, as AI agent tasks</span>
+      <span role="status" style="background: #FFF4E0; border: 1px solid #B45309; border-radius: 10px; padding: 10px 14px; font-size: 20px; font-weight: 700; color: #8A3F06">All agents busy. Routine work set aside.</span>
+      <span style="font-size: 16px; color: #3D4250">Agent slots 7 of 7 full · restarted from save points</span>
+      <table style="width: 100%; border-collapse: collapse; font-size: 18px">
+        <thead><tr style="text-align: left; color: #5B606B; font-size: 14px"><th scope="col" style="padding: 10px 8px; border-bottom: 1px solid #DAD6CC; font-weight: 600">Agent task (stands in for)</th><th scope="col" style="padding: 10px 8px; border-bottom: 1px solid #DAD6CC; font-weight: 600">After restart</th></tr></thead>
+        <tbody>
+          <tr><td style="padding: 10px 8px; border-bottom: 1px solid #ECE9E2; font-weight: 600">Security fix (landing guidance)</td><td style="padding: 10px 8px; border-bottom: 1px solid #ECE9E2">Resumed</td></tr>
+          <tr><td style="padding: 10px 8px; border-bottom: 1px solid #ECE9E2">Deploy check (engine steering)</td><td style="padding: 10px 8px; border-bottom: 1px solid #ECE9E2">Resumed</td></tr>
+          <tr><td style="padding: 10px 8px; border-bottom: 1px solid #ECE9E2">Status update (crew display)</td><td style="padding: 10px 8px; border-bottom: 1px solid #ECE9E2">Resumed</td></tr>
+          <tr><td style="padding: 10px 8px; color: #8A3F06">Routine cleanup (leftover unfinished work)</td><td style="padding: 10px 8px; color: #8A3F06; font-weight: 600">Set aside</td></tr>
+        </tbody>
+      </table>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B606B">Each 1969 job is swapped for an agent task with the same priority, arriving at the same moment.</p>
+    </section>
+  </div>
+
+  <section aria-label="Scoreboard" style="background: #FFFFFF; border: 1px solid #DAD6CC; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+      <h2 style="margin: 0; font-size: 26px; font-weight: 700">Scoreboard: did HAMILTON make the same call?</h2>
+      <span style="font-size: 20px; font-weight: 700; padding: 8px 18px; border-radius: 999px; background: #1D4ED8; color: #FFFFFF">4 of 4 decisions match</span>
+    </div>
+    <div style="overflow-x: auto">
+      <table style="width: 100%; border-collapse: collapse; font-size: 17px; min-width: 760px">
+        <thead><tr style="text-align: left; color: #5B606B; font-size: 14px">
+          <th scope="col" style="padding: 12px; border-bottom: 2px solid #DAD6CC">Decision</th>
+          <th scope="col" style="padding: 12px; border-bottom: 2px solid #DAD6CC">Real 1969 code</th>
+          <th scope="col" style="padding: 12px; border-bottom: 2px solid #DAD6CC">HAMILTON</th>
+          <th scope="col" style="padding: 12px; border-bottom: 2px solid #DAD6CC">Result</th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row" style="padding: 12px; border-bottom: 1px solid #ECE9E2; text-align: left">Noticed it was out of room</th><td style="padding: 12px; border-bottom: 1px solid #ECE9E2">Alarm 1202</td><td style="padding: 12px; border-bottom: 1px solid #ECE9E2">Overload alarm</td><td style="padding: 12px; border-bottom: 1px solid #ECE9E2; font-weight: 700; color: #1E3A8A">Match</td></tr>
+          <tr><th scope="row" style="padding: 12px; border-bottom: 1px solid #ECE9E2; text-align: left">Kept the most important work</th><td style="padding: 12px; border-bottom: 1px solid #ECE9E2">Landing guidance</td><td style="padding: 12px; border-bottom: 1px solid #ECE9E2">Security fix</td><td style="padding: 12px; border-bottom: 1px solid #ECE9E2; font-weight: 700; color: #1E3A8A">Match</td></tr>
+          <tr><th scope="row" style="padding: 12px; border-bottom: 1px solid #ECE9E2; text-align: left">Set aside the least important work</th><td style="padding: 12px; border-bottom: 1px solid #ECE9E2">Leftover unfinished work</td><td style="padding: 12px; border-bottom: 1px solid #ECE9E2">Routine cleanup</td><td style="padding: 12px; border-bottom: 1px solid #ECE9E2; font-weight: 700; color: #1E3A8A">Match</td></tr>
+          <tr><th scope="row" style="padding: 12px; text-align: left">Picked up from saved progress</th><td style="padding: 12px">3 jobs resumed</td><td style="padding: 12px">3 tasks resumed</td><td style="padding: 12px; font-weight: 700; color: #1E3A8A">Match</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B606B">The claim, stated honestly: HAMILTON matches the flight software on the Apollo 11 landing overload. One planned difference: Apollo cleared its leftover unfinished work for good; HAMILTON pauses routine work so it can finish later.</p>
+  </section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
