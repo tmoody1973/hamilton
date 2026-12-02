@@ -1,0 +1,52 @@
+import { renderToString } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { AgentCards, AlarmBanner, AlarmReferencePage, Compare, JobBoard } from "./components.js";
+import type { View, ViewTask } from "./model.js";
+
+const t = (id: string, o: Partial<ViewTask> = {}): ViewTask => ({
+  id, title: `Task ${id} title`, priority: "normal", status: "waiting", owner: null, lastOwner: null, reservedFor: null, saved: null, ...o,
+});
+const base: View = { mode: "on", capacity: 3, now: 0, tasks: [], agents: [], alarms: [], log: [] };
+
+describe("screens", () => {
+  it("shows the alarm sentence, level and what to do", () => {
+    const v: View = { ...base, alarms: [{ id: 1, time: 0, code: 1202, display: "1202", level: "recovered", sentence: "All agents busy.", whatToDo: "Nothing.", taskId: null, agent: null }] };
+    const html = renderToString(<AlarmBanner view={v} />);
+    expect(html).toContain("ALARM 1202");
+    expect(html).toContain("recovered");
+    expect(html).toContain("All agents busy.");
+  });
+
+  it("shows a quiet banner when there are no alarms", () => {
+    expect(renderToString(<AlarmBanner view={base} />)).toContain("empty");
+  });
+
+  it("renders a ghost card for a crashed agent", () => {
+    const v: View = { ...base, tasks: [t("13", { status: "held", lastOwner: "Agent C", saved: "tests written" })] };
+    const html = renderToString(<AgentCards view={v} />);
+    expect(html).toContain("agent-ghost");
+    expect(html).toContain("Waiting to resume");
+  });
+
+  it("renders the job board with a folded tail", () => {
+    const tasks = [t("13", { priority: "critical", status: "running", owner: "Agent C" }), ...Array.from({ length: 30 }, (_, i) => t(`f${i}`, { priority: "can_wait", status: "paused" }))];
+    const html = renderToString(<JobBoard view={{ ...base, tasks }} />);
+    expect(html).toContain("Task 13");
+    expect(html).toMatch(/\+ (\d|<!-- -->)+.*more routine tasks/s);
+  });
+
+  it("lists all eight alarm codes and marks planned ones", () => {
+    const html = renderToString(<AlarmReferencePage />);
+    for (const code of ["1202", "1107", "1105", "1203", "1204", "1201", "1210", "0214"]) expect(html).toContain(code);
+    expect((html.match(/pill-planned/g) ?? []).length).toBe(5);
+  });
+
+  it("compares without and with HAMILTON", () => {
+    const waiting: View = { ...base, tasks: [t("13", { priority: "critical" }), t("1"), t("2")] };
+    const done: View = { ...base, tasks: [t("13", { priority: "critical", status: "done" })] };
+    const html = renderToString(<Compare on={done} off={waiting} />);
+    expect(html).toContain("Without HAMILTON");
+    expect(html).toContain("still waiting, behind 2 other tasks");
+    expect(html).toContain("Task 13 is done.");
+  });
+});

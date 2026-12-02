@@ -2,6 +2,14 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Hamilton, runSim, type SimCrash, type SimTask, type TaskInput } from "hamilton";
+
+export interface RunHooks {
+  /** Called after every tick with the live engine, e.g. to record frames. */
+  onTick?: (h: Hamilton, tick: number, now: number) => void;
+  /** Called once at the end, before the engine closes. */
+  onFinish?: (h: Hamilton, ticks: number, now: number) => void;
+}
+
 import { expandAttacks } from "./scenario.js";
 import type { Attack, Check, RunResult, Scenario } from "./types.js";
 
@@ -10,7 +18,7 @@ const stepIds = (n: number) => Array.from({ length: n }, (_, i) => `s${i}`);
 /** The garbled task bad_data sends. The board must refuse it. */
 export const GARBLED = { id: "", title: "\u0000\u0000", priority: "urgent" } as unknown as TaskInput;
 
-export function runScenario(scenario: Scenario, hamiltonOn: boolean): RunResult {
+export function runScenario(scenario: Scenario, hamiltonOn: boolean, hooks: RunHooks = {}): RunResult {
   const dir = mkdtempSync(join(tmpdir(), "simsup-"));
   const h = new Hamilton({ path: join(dir, "board.db"), capacity: scenario.capacity });
   try {
@@ -63,6 +71,7 @@ export function runScenario(scenario: Scenario, hamiltonOn: boolean): RunResult 
       tasks,
       crashes,
       maxTicks: 4000,
+      onTick: (tick, now) => hooks.onTick?.(h, tick, now),
       beforeTick: (tick, now) => {
         for (const a of [...pending]) {
           if (tick < a.at) continue;
@@ -86,6 +95,7 @@ export function runScenario(scenario: Scenario, hamiltonOn: boolean): RunResult 
       },
     });
 
+    hooks.onFinish?.(h, report.ticks, report.ticks * 10_000);
     const alarms = h.getBoard(report.ticks * 10_000).alarms.map((x) => x.code);
     const criticalLatency: Record<string, number> = {};
     for (const t of tasks.filter((t) => t.priority === "critical")) {

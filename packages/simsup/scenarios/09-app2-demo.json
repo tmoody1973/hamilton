@@ -28,20 +28,6 @@
       "priority": "can_wait",
       "steps": 8,
       "arriveAt": 0
-    },
-    {
-      "id": "14",
-      "title": "Rename a button",
-      "priority": "normal",
-      "steps": 3,
-      "arriveAt": 3
-    },
-    {
-      "id": "15",
-      "title": "Tidy imports",
-      "priority": "normal",
-      "steps": 3,
-      "arriveAt": 3
     }
   ],
   "attacks": [
