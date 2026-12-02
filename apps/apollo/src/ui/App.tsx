@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { fromKeyboard } from "../desk/keypad.js";
 import shiftJson from "../../shifts/shift-01.json";
 import { fiveDigits } from "../desk/alarms.js";
 import { summarize } from "../desk/desk.js";
@@ -15,6 +16,7 @@ export function App() {
   const { state, send } = useDesk(shift);
   const [sound, setSound] = useState(false);
   const openBtn = useRef<HTMLElement | null>(null);
+  const [bookTab, setBookTab] = useState<"sheet" | "bulletins">("sheet");
   const play = (k: "key" | "alarm" | "file") => sound && beep(k);
 
   // A new record arriving is announced and (if sound is on) beeped.
@@ -22,8 +24,9 @@ export function App() {
     if (state.phase === "review" && sound) beep("alarm");
   }, [state.index, state.phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const open = () => {
+  const open = (tab: "sheet" | "bulletins" = "sheet") => {
     openBtn.current = document.activeElement as HTMLElement;
+    setBookTab(tab);
     send({ type: "OPEN_RULEBOOK" });
   };
   const close = () => {
@@ -37,10 +40,20 @@ export function App() {
       const el = e.target as HTMLElement;
       if (el.tagName === "SELECT" || el.tagName === "INPUT" || e.metaKey || e.ctrlKey || e.altKey) return;
       if (state.phase !== "review") return;
+      if (state.restart) {
+        // During a restart the physical keyboard drives the keypad.
+        const key = fromKeyboard(e);
+        if (key && el.tagName !== "BUTTON") {
+          e.preventDefault();
+          play("key");
+          send({ type: "KEY", key });
+        }
+        return;
+      }
       const k = e.key.toLowerCase();
       if (k === "escape" && state.rulebookOpen) return close();
-      if (k === "l") return state.rulebookOpen ? close() : open();
-      if (k === "b") return open();
+      if (k === "l") return state.rulebookOpen ? close() : open("sheet");
+      if (k === "b") return open("bulletins");
       if (state.rulebookOpen) return;
       if (k === "g") send({ type: "SELECT", verdict: state.selected === "GO" ? null : "GO" });
       if (k === "a") send({ type: "SELECT", verdict: state.selected === "ABORT" ? null : "ABORT" });
@@ -88,6 +101,8 @@ export function App() {
             sound={sound}
             onSound={() => setSound(!sound)}
             onOpen={open}
+            bookTab={bookTab}
+            onKey={(key) => { play("key"); send({ type: "KEY", key }); }}
             onClose={close}
             onCheck={(name) => { play("key"); send({ type: "CHECK", name }); }}
             onFinding={(finding) => send({ type: "FINDING", finding })}

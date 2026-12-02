@@ -47,7 +47,13 @@
       "title": "CONTINUITY",
       "kind": "continuity",
       "effectiveAt": 330,
-      "text": "After B1, compare the new alarm with the previous arrival of the same code. SAME CODE, GAP 20 s OR LESS: PREPARE FOR PROGRAM RE-ENTRY. A longer interval does not satisfy this rule. Verify guidance before you decide."
+      "text": "After B1, compare the new alarm with the previous arrival of the same code. SAME CODE, GAP 20 s OR LESS: PREPARE FOR PROGRAM RE-ENTRY. A longer interval does not satisfy this rule. Verify guidance before you decide.",
+      "lead": "After B1, compare the new alarm with the previous arrival of the same code.",
+      "box": [
+        "SAME CODE · GAP ≤ 20 s",
+        "PREPARE FOR PROGRAM RE-ENTRY"
+      ],
+      "tail": "A longer interval does not satisfy this rule. Verify guidance before you decide."
     }
   ],
   "records": [
@@ -84,6 +90,337 @@
         "guidanceLabel": "TRACKING"
       },
       "radio": "Eagle, Houston. We see the alarm. Stand by."
+    },
+    {
+      "id": "r02",
+      "code": 1202,
+      "name": "EXECUTIVE OVERFLOW - NO CORE SETS",
+      "setBy": "EXEC",
+      "mark": "*",
+      "source": {
+        "file": "ASSEMBLY_AND_OPERATION_INFORMATION.agc",
+        "line": 967
+      },
+      "arrivesAt": 181,
+      "evidence": {
+        "guidance": "FLYING"
+      },
+      "checks": {
+        "RADAR": null,
+        "COMPUTER": {
+          "status": "AGREES",
+          "text": "Restart complete. Guidance jobs are running."
+        },
+        "CREW": {
+          "status": "AGREES",
+          "text": "Crew reports normal displays."
+        }
+      },
+      "telemetry": {
+        "altitude": 27800,
+        "descent": -58,
+        "velocity": 271,
+        "radar": "TRACKING",
+        "guidanceLabel": "TRACKING"
+      },
+      "radio": "Same code again. We are checking the computer."
+    },
+    {
+      "id": "r03",
+      "code": 1105,
+      "name": "DOWNLINK TOO FAST",
+      "setBy": "T4RUPT",
+      "mark": "",
+      "source": {
+        "file": "ASSEMBLY_AND_OPERATION_INFORMATION.agc",
+        "line": 962
+      },
+      "arrivesAt": 228,
+      "evidence": {
+        "guidance": "FLYING"
+      },
+      "checks": {
+        "RADAR": null,
+        "COMPUTER": {
+          "status": "AGREES",
+          "text": "Telemetry rate is high. No effect on guidance."
+        },
+        "CREW": null
+      },
+      "telemetry": {
+        "altitude": 24900,
+        "descent": -55,
+        "velocity": 250,
+        "radar": "TRACKING",
+        "guidanceLabel": "TRACKING"
+      },
+      "radio": "A telemetry rate alarm. It looks like housekeeping."
+    },
+    {
+      "id": "r04",
+      "code": 1203,
+      "name": "WAITLIST OVERFLOW - TOO MANY TASKS",
+      "setBy": "WAITLIST",
+      "mark": "*",
+      "source": {
+        "file": "ASSEMBLY_AND_OPERATION_INFORMATION.agc",
+        "line": 968
+      },
+      "arrivesAt": 270,
+      "evidence": {
+        "guidance": "FLYING"
+      },
+      "checks": {
+        "RADAR": {
+          "status": "AGREES",
+          "text": "Radar returns are normal."
+        },
+        "COMPUTER": {
+          "status": "AGREES",
+          "text": "Task list is long but guidance jobs are running."
+        },
+        "CREW": {
+          "status": "DISAGREES",
+          "text": "Crew reports the display flickering and data missing."
+        }
+      },
+      "telemetry": {
+        "altitude": 21400,
+        "descent": -53,
+        "velocity": 236,
+        "radar": "TRACKING",
+        "guidanceLabel": "TRACKING"
+      },
+      "radio": "Eagle, say again your display status."
+    },
+    {
+      "id": "r05",
+      "code": 1204,
+      "name": "WAITLIST, VARDELAY, FIXDELAY, OR LONGCALL CALLED WITH ZERO OR NEGATIVE DELTA-TIME",
+      "setBy": "WAITLIST ROUTINES",
+      "mark": "**",
+      "source": {
+        "file": "ASSEMBLY_AND_OPERATION_INFORMATION.agc",
+        "line": 969
+      },
+      "arrivesAt": 312,
+      "evidence": {
+        "guidance": "FLYING"
+      },
+      "checks": {
+        "RADAR": null,
+        "COMPUTER": {
+          "status": "DISAGREES",
+          "text": "A job was refused. Work on it has halted."
+        },
+        "CREW": null
+      },
+      "telemetry": {
+        "altitude": 17900,
+        "descent": -50,
+        "velocity": 214,
+        "radar": "TRACKING",
+        "guidanceLabel": "TRACKING"
+      },
+      "radio": "Houston, a job was refused. Verify before you call it."
+    },
+    {
+      "id": "r06",
+      "code": 1201,
+      "name": "EXECUTIVE OVERFLOW - NO VAC AREAS",
+      "setBy": "EXEC",
+      "mark": "*",
+      "source": {
+        "file": "ASSEMBLY_AND_OPERATION_INFORMATION.agc",
+        "line": 966
+      },
+      "arrivesAt": 365,
+      "evidence": {
+        "guidance": "FLYING"
+      },
+      "checks": {
+        "RADAR": {
+          "status": "AGREES",
+          "text": "Radar returns are normal."
+        },
+        "COMPUTER": {
+          "status": "AGREES",
+          "text": "Scratch areas recovered. Guidance jobs are running."
+        },
+        "CREW": {
+          "status": "AGREES",
+          "text": "Crew reports normal displays."
+        }
+      },
+      "telemetry": {
+        "altitude": 12100,
+        "descent": -47,
+        "velocity": 175,
+        "radar": "TRACKING",
+        "guidanceLabel": "TRACKING"
+      },
+      "radio": "A new type of overflow. Guidance first, then the book."
+    },
+    {
+      "id": "r07",
+      "code": 1202,
+      "name": "EXECUTIVE OVERFLOW - NO CORE SETS",
+      "setBy": "EXEC",
+      "mark": "*",
+      "source": {
+        "file": "ASSEMBLY_AND_OPERATION_INFORMATION.agc",
+        "line": 967
+      },
+      "arrivesAt": 430,
+      "evidence": {
+        "guidance": "FLYING"
+      },
+      "checks": {
+        "RADAR": null,
+        "COMPUTER": {
+          "status": "AGREES",
+          "text": "Restart complete. Guidance jobs are running."
+        },
+        "CREW": null
+      },
+      "telemetry": {
+        "altitude": 6400,
+        "descent": -42,
+        "velocity": 118,
+        "radar": "TRACKING",
+        "guidanceLabel": "TRACKING"
+      },
+      "radio": "Eagle, we're receiving you. Stand by for your call."
+    },
+    {
+      "id": "r08",
+      "code": 1202,
+      "name": "EXECUTIVE OVERFLOW - NO CORE SETS",
+      "setBy": "EXEC",
+      "mark": "*",
+      "source": {
+        "file": "ASSEMBLY_AND_OPERATION_INFORMATION.agc",
+        "line": 967
+      },
+      "arrivesAt": 481,
+      "evidence": {
+        "guidance": "FLYING"
+      },
+      "checks": {
+        "RADAR": {
+          "status": "AGREES",
+          "text": "Radar returns are normal."
+        },
+        "COMPUTER": {
+          "status": "AGREES",
+          "text": "Restart complete. Guidance jobs are running."
+        },
+        "CREW": null
+      },
+      "telemetry": {
+        "altitude": 5200,
+        "descent": -40,
+        "velocity": 110,
+        "radar": "TRACKING",
+        "guidanceLabel": "TRACKING"
+      },
+      "radio": "Another one. Same code, longer gap this time."
+    },
+    {
+      "id": "r09",
+      "code": 1202,
+      "name": "EXECUTIVE OVERFLOW - NO CORE SETS",
+      "setBy": "EXEC",
+      "mark": "*",
+      "source": {
+        "file": "ASSEMBLY_AND_OPERATION_INFORMATION.agc",
+        "line": 967
+      },
+      "arrivesAt": 499,
+      "evidence": {
+        "guidance": "FLYING"
+      },
+      "checks": {
+        "RADAR": null,
+        "COMPUTER": {
+          "status": "AGREES",
+          "text": "Restart complete. Guidance jobs are running."
+        },
+        "CREW": null
+      },
+      "telemetry": {
+        "altitude": 4300,
+        "descent": -38,
+        "velocity": 104,
+        "radar": "TRACKING",
+        "guidanceLabel": "TRACKING"
+      },
+      "radio": "Houston, the computer restarted. Re-enter the program."
+    },
+    {
+      "id": "r10",
+      "code": 1107,
+      "name": "PHASE TABLE FAILURE. ASSUME ERASABLE MEMORY IS SUSPECT.",
+      "setBy": "RESTART",
+      "mark": "",
+      "source": {
+        "file": "ASSEMBLY_AND_OPERATION_INFORMATION.agc",
+        "line": 964
+      },
+      "arrivesAt": 542,
+      "evidence": {
+        "guidance": "LOST"
+      },
+      "checks": {
+        "RADAR": {
+          "status": "AGREES",
+          "text": "Radar returns are normal."
+        },
+        "COMPUTER": {
+          "status": "DISAGREES",
+          "text": "Phase tables disagree. Guidance jobs are not running."
+        },
+        "CREW": null
+      },
+      "telemetry": {
+        "altitude": 2700,
+        "descent": -34,
+        "velocity": 88,
+        "radar": "TRACKING",
+        "guidanceLabel": "NOT FLYING"
+      },
+      "radio": "We have lost the phase tables. Say your guidance status."
+    },
+    {
+      "id": "r11",
+      "code": 1105,
+      "name": "DOWNLINK TOO FAST",
+      "setBy": "T4RUPT",
+      "mark": "",
+      "source": {
+        "file": "ASSEMBLY_AND_OPERATION_INFORMATION.agc",
+        "line": 962
+      },
+      "arrivesAt": 580,
+      "evidence": {
+        "guidance": "FLYING"
+      },
+      "checks": {
+        "RADAR": null,
+        "COMPUTER": {
+          "status": "AGREES",
+          "text": "Telemetry rate is high. No effect on guidance."
+        },
+        "CREW": null
+      },
+      "telemetry": {
+        "altitude": 1500,
+        "descent": -29,
+        "velocity": 61,
+        "radar": "TRACKING",
+        "guidanceLabel": "TRACKING"
+      },
+      "radio": "Last one in the stack. Take your time, but not too long."
     }
   ]
 }

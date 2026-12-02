@@ -4,6 +4,7 @@ import { clockSeconds, type DeskState } from "../desk/desk.js";
 import { evaluate, rulesInForce, secondsSinceSameCode } from "../desk/rules.js";
 import { CHECK_NAMES, FINDINGS, type CheckName, type Finding, type Shift, type ShiftRecord, type Verdict } from "../desk/types.js";
 import { fmtClock, fmtNumber, fmtSigned } from "./format.js";
+import { RestartNote } from "./Restart.js";
 
 export const APOLLO_REPO = "https://github.com/chrislgarry/apollo-11";
 
@@ -55,7 +56,7 @@ export function TopStrip({ shift, state }: { shift: Shift; state: DeskState }) {
       </div>
       <div className="lcd-box lcd-box-sm">
         <p className="label">GUIDANCE</p>
-        <p className="lcd-text">{record.telemetry.guidanceLabel} <i className="dot dot-on" aria-hidden="true" /></p>
+        <p className="lcd-text">{state.restart ? "RE-ENTRY" : record.telemetry.guidanceLabel} <i className={`dot ${record.evidence.guidance === "LOST" && !state.restart ? "dot-bad" : "dot-on"}`} aria-hidden="true" /></p>
       </div>
       <div className={`lcd-box fuel ${bingo}`}>
         <p className="label">PROPELLANT REMAINING</p>
@@ -83,6 +84,7 @@ export function Instruments({ shift, state, sound, onSound }: { shift: Shift; st
   const prev = prevIdx >= 0 ? shift.records[prevIdx]! : null;
   const prevFiled = prev ? state.filed.find((f) => f.recordId === prev.id) : null;
   const gap = secondsSinceSameCode(shift, state.index);
+  const continuity = evaluate(shift, state.index).needsReentry;
   return (
     <aside className="panel instruments" aria-label="Instruments">
       <h2 className="panel-title">01 / INSTRUMENTS</h2>
@@ -99,7 +101,7 @@ export function Instruments({ shift, state, sound, onSound }: { shift: Shift; st
             <p className="label">{fiveDigits(prev.code)} / FILED {prevFiled?.verdict ?? "—"}</p>
             <p className="prev-time">{fmtClock(prev.arrivesAt)}</p>
             <p>{gap !== null && gap <= 20 ? `Same code ${gap} seconds earlier.` : "Compare arrival times."}</p>
-            <p>{gap !== null && gap <= 20 ? "Authored continuity rule applies." : "No recommendation supplied."}</p>
+            <p>{continuity ? "Authored continuity rule applies." : "No recommendation supplied."}</p>
           </>
         ) : (
           <p>No earlier record with this code.</p>
@@ -193,10 +195,13 @@ export function FindingSelect({ value, onChange }: { value: Finding | null; onCh
   );
 }
 
-export function Notes({ shift, state, onOpen }: { shift: Shift; state: DeskState; onOpen: () => void }) {
+export function Notes({ shift, state, onOpen }: { shift: Shift; state: DeskState; onOpen: (tab?: "sheet" | "bulletins") => void }) {
   const record = shift.records[state.index]!;
   const issued = shift.bulletins.filter((b) => b.effectiveAt <= record.arrivesAt);
   const latest = issued[issued.length - 1];
+  const prevArrival = state.index > 0 ? shift.records[state.index - 1]!.arrivesAt : -1;
+  const isNew = !!latest && prevArrival < latest.effectiveAt;
+  const locked = !!state.restart;
   return (
     <aside className="panel notes" aria-label="Operating notes">
       <h2 className="panel-title">03 / OPERATING NOTES</h2>
@@ -204,15 +209,16 @@ export function Notes({ shift, state, onOpen }: { shift: Shift; state: DeskState
         <p className="label">FLIGHT DIRECTOR / DESK COPY</p>
         <h3>THE RULEBOOK</h3>
         <p>Six alarm definitions.<br />Current mission rules.<br />Consult before you sign.</p>
-        <button type="button" className="key key-wide" onClick={onOpen} aria-keyshortcuts="L">OPEN RULEBOOK <kbd>[L]</kbd></button>
-        <p className="label">COVERS EVIDENCE WHILE OPEN</p>
+        <button type="button" className="key key-wide" onClick={() => onOpen("sheet")} disabled={locked} aria-keyshortcuts="L">OPEN RULEBOOK <kbd>[L]</kbd></button>
+        <p className="label">{locked ? "CLOSED DURING RE-ENTRY" : "COVERS EVIDENCE WHILE OPEN"}</p>
       </div>
-      {latest && (
+      {locked && <RestartNote shift={shift} state={state} />}
+      {!locked && latest && (
         <div className="bulletin">
-          <p className="label"><i className="dot dot-on" aria-hidden="true" /> BULLETIN {latest.id} <span className="right">{fmtClock(latest.effectiveAt)}</span></p>
+          <p className="label"><i className="dot dot-on" aria-hidden="true" /> BULLETIN {latest.id} {isNew && <b className="new">NEW</b>} <span className="right">{fmtClock(latest.effectiveAt)}</span></p>
           <h3>{latest.title}</h3>
           <p>New procedure received.<br />Compare repeat-alarm timing.</p>
-          <button type="button" className="key key-wide" onClick={onOpen}>READ BULLETIN <kbd>[B]</kbd></button>
+          <button type="button" className="key key-wide" onClick={() => onOpen("bulletins")} aria-keyshortcuts="B">READ BULLETIN <kbd>[B]</kbd></button>
         </div>
       )}
       <p className="note foot">Facts come from the source.<br />Decisions follow authored rules.<br />Your signature owns the call.</p>
@@ -220,9 +226,9 @@ export function Notes({ shift, state, onOpen }: { shift: Shift; state: DeskState
   );
 }
 
-export function Rulebook({ shift, state, onClose }: { shift: Shift; state: DeskState; onClose: () => void }) {
+export function Rulebook({ shift, state, onClose, initialTab = "sheet" }: { shift: Shift; state: DeskState; onClose: () => void; initialTab?: "sheet" | "bulletins" }) {
   const record = shift.records[state.index]!;
-  const [tab, setTab] = useState<"sheet" | "bulletins">("sheet");
+  const [tab, setTab] = useState<"sheet" | "bulletins">(initialTab);
   const inForce = rulesInForce(shift, record);
   const issued = shift.bulletins.filter((b) => b.effectiveAt <= record.arrivesAt);
   return (
@@ -273,7 +279,9 @@ export function Rulebook({ shift, state, onClose }: { shift: Shift; state: DeskS
               <div key={b.id} className="bull">
                 <p className="tag">{b.id} / EFFECTIVE {fmtClock(b.effectiveAt)}</p>
                 <h3>{b.title}</h3>
-                <p>{b.text}</p>
+                {b.lead ? <p>{b.lead}</p> : <p>{b.text}</p>}
+                {b.box && <p className="bull-box">{b.box.map((l) => <span key={l}>{l}</span>)}</p>}
+                {b.tail && <p>{b.tail}</p>}
                 <p className="note">Authored training rule. Its thresholds are not an AGC setting or a reconstructed Apollo flight rule.</p>
               </div>
             ))
@@ -296,7 +304,10 @@ export function Bottom({
       <div className="filed">
         <p className="label">FILED RECORDS</p>
         <p className="count" aria-live="polite">{String(state.filed.length).padStart(2, "0")} / {String(total).padStart(2, "0")}</p>
-        {last && (
+        {state.restart && (
+          <p className="last restart-flag" role="status">PROGRAM RE-ENTRY ACTIVE<br />Verdict controls disabled.</p>
+        )}
+        {!state.restart && last && (
           <p className={`last ${last.supported ? "good" : "bad"}`} role="status">
             {last.supported
               ? `Filed ${last.verdict} on ${fiveDigits(last.code)}. The rules supported it.`
@@ -308,14 +319,14 @@ export function Bottom({
         <p className="label" id="verdict-label">SELECT VERDICT / {state.selected ? `${state.selected} SELECTED` : "NOT YET FILED"}</p>
         <div className="seg" role="group" aria-labelledby="verdict-label">
           {(["GO", "ABORT"] as const).map((v) => (
-            <button key={v} type="button" className={`seg-btn ${state.selected === v ? "on" : ""}`} aria-pressed={state.selected === v} disabled={state.rulebookOpen} onClick={() => onSelect(state.selected === v ? null : v)}>
+            <button key={v} type="button" className={`seg-btn ${state.selected === v ? "on" : ""}`} aria-pressed={state.selected === v} disabled={state.rulebookOpen || !!state.restart} onClick={() => onSelect(state.selected === v ? null : v)}>
               {v}
             </button>
           ))}
         </div>
       </div>
       <div className="sign">
-        <button type="button" className="sign-btn" disabled={state.selected === null || state.rulebookOpen} onClick={onSign}>SIGN &amp; FILE ↵</button>
+        <button type="button" className="sign-btn" disabled={state.selected === null || state.rulebookOpen || !!state.restart} onClick={onSign}>SIGN &amp; FILE ↵</button>
         <p className="note">Selection is reversible. Filing is not.</p>
       </div>
       <div className="cites">

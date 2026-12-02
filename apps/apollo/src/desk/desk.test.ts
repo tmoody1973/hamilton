@@ -111,7 +111,7 @@ describe("the desk, one record at a time", () => {
     expect(s.filed).toHaveLength(5);
   });
 
-  it("plays shift-01's first record end to end", () => {
+  it("plays shift-01's first record end to end, then the second arrives", () => {
     const s = play(SHIFT_01, [
       { type: "START", at: 0 },
       { type: "CHECK", name: "COMPUTER", at: 3 },
@@ -121,7 +121,8 @@ describe("the desk, one record at a time", () => {
       { type: "SIGN", at: 15 },
     ]);
     expect(s.filed[0]).toMatchObject({ code: 1202, verdict: "GO", supported: true, checksRun: ["COMPUTER"] });
-    expect(s.phase).toBe("ended");
+    expect(s).toMatchObject({ phase: "review", index: 1 });
+    expect(clockSeconds(SHIFT_01, s)).toBe(181);
   });
 });
 
@@ -254,5 +255,207 @@ describe("properties", () => {
       expect(SHIFT_01.rulebookCodes).toContain(r.code);
     }
     expect(SHIFT_01.rulebookCodes).toHaveLength(6);
+  });
+});
+
+// -------------------------------------------------------------- bulletin and restart
+
+import { SHIFT_01 as FULL } from "./test-helpers.js";
+import type { Key } from "./keypad.js";
+
+const SEQ: Key[] = ["VERB", "3", "7", "ENTR", "6", "5", "ENTR"];
+const keys = (start: number, dt = 0.5): Action[] => SEQ.map((key, i) => ({ type: "KEY", key, at: start + i * dt }));
+
+/** Play shift-01 up to the arrival of the restart record (r09), filing the supported verdict each time. */
+function toRestart(): { state: DeskState; at: number } {
+  const verdicts = FULL.records.slice(0, 8).map((_, i) => evaluate(FULL, i).supported);
+  const actions: Action[] = [{ type: "START", at: 0 }];
+  let at = 0;
+  verdicts.forEach((v) => {
+    at += 5;
+    actions.push({ type: "SELECT", verdict: v, at }, { type: "SIGN", at: at + 1 });
+    at += 1;
+  });
+  return { state: play(FULL, actions), at };
+}
+
+describe("shift-01 as authored", () => {
+  it("has 11 records, six codes, and the expected supported verdicts", () => {
+    expect(FULL.records).toHaveLength(11);
+    expect(new Set(FULL.records.map((r) => r.code)).size).toBe(6);
+    expect(FULL.records.map((_, i) => evaluate(FULL, i).supported)).toEqual(["GO", "GO", "GO", "ABORT", "ABORT", "GO", "GO", "GO", "GO", "ABORT", "GO"]);
+  });
+
+  it("repeats 1202 249 seconds after the last one at 07:10, and 18 seconds after at 08:19 (as in the mockups)", () => {
+    expect(FULL.records[6]).toMatchObject({ code: 1202, arrivesAt: 430 });
+    expect(FULL.records[8]).toMatchObject({ code: 1202, arrivesAt: 499 });
+    expect(499 - FULL.records[7]!.arrivesAt).toBe(18);
+    expect(430 - FULL.records[1]!.arrivesAt).toBe(249);
+  });
+
+  it("calls for re-entry only on r09, the one fast repeat that arrives after B1", () => {
+    expect(FULL.records.map((_, i) => evaluate(FULL, i).needsReentry).map((b, i) => (b ? i : -1)).filter((i) => i >= 0)).toEqual([8]);
+  });
+
+  it("every record's alarm code is defined in the rulebook and in the alarm reference", () => {
+    for (const r of FULL.records) {
+      expect(FULL.rulebookCodes).toContain(r.code);
+      expect(referenceRow(r.code)).toBeDefined();
+    }
+  });
+
+  it("a player who files every supported verdict gets no citations", () => {
+    const actions: Action[] = [{ type: "START", at: 0 }];
+    let at = 0;
+    FULL.records.forEach((_, i) => {
+      if (evaluate(FULL, i).needsReentry) {
+        actions.push(...keys(at + 1));
+        at += 5;
+      }
+      at += 5;
+      actions.push({ type: "SELECT", verdict: evaluate(FULL, i).supported, at }, { type: "SIGN", at: at + 1 });
+      at += 1;
+    });
+    const s = play(FULL, actions);
+    expect(s).toMatchObject({ phase: "ended", endedBy: "complete" });
+    expect(s.citations).toEqual([]);
+    expect(summarize(s)).toMatchObject({ calls: 11, supported: 11, goCalls: 8, abortCalls: 3, reentries: 1, reentriesLate: 0 });
+  });
+});
+
+describe("restart", () => {
+  it("starts when the fast repeat arrives after B1, and turns off GO, ABORT and SIGN & FILE", () => {
+    const { state, at } = toRestart();
+    expect(state.index).toBe(8);
+    expect(state.restart).toMatchObject({ recordId: "r09", late: false });
+    expect(state.restart!.deadline).toBe(state.arrivedNow + 6);
+    let s = reduce(FULL, state, { type: "SELECT", verdict: "GO", at: at + 1 });
+    expect(s.selected).toBeNull();
+    s = reduce(FULL, state, { type: "SIGN", at: at + 1 });
+    expect(s.filed).toHaveLength(state.filed.length);
+    expect(reduce(FULL, state, { type: "CHECK", name: "COMPUTER", at: at + 1 }).revealed).toEqual({});
+    expect(reduce(FULL, state, { type: "OPEN_RULEBOOK", at: at + 1 }).rulebookOpen).toBe(false);
+  });
+
+  it("keeps propellant draining during the restart", () => {
+    const { state, at } = toRestart();
+    expect(reduce(FULL, state, { type: "TICK", at: at + 3 }).fuel).toBe(state.fuel - 3);
+  });
+
+  it("accepts the sequence inside the window with no citation, then lets the player decide", () => {
+    const { state, at } = toRestart();
+    const s = keys(at + 1).reduce((st, a) => reduce(FULL, st, a), state);
+    expect(s.restart).toBeNull();
+    expect(s.reentries).toEqual([{ recordId: "r09", seconds: expect.any(Number), late: false }]);
+    expect(s.citations).toEqual([]);
+    const filed = reduce(FULL, reduce(FULL, s, { type: "SELECT", verdict: "GO", at: at + 6 }), { type: "SIGN", at: at + 7 });
+    expect(filed.filed.at(-1)).toMatchObject({ recordId: "r09", supported: true });
+  });
+
+  it("issues exactly one citation when the window is missed, keeps the keypad open, and still lets the player finish", () => {
+    const { state, at } = toRestart();
+    let s = reduce(FULL, state, { type: "TICK", at: state.arrivedNow + 7 });
+    expect(s.citations).toHaveLength(1);
+    expect(s.citations[0]!.text).toContain("not completed within 6 seconds");
+    expect(s.restart).toMatchObject({ late: true });
+    s = reduce(FULL, s, { type: "TICK", at: state.arrivedNow + 20 });
+    expect(s.citations).toHaveLength(1);
+    s = keys(state.arrivedNow + 21).reduce((st, a) => reduce(FULL, st, a), s);
+    expect(s.restart).toBeNull();
+    expect(s.reentries[0]!.late).toBe(true);
+    expect(summarize(s).reentriesLate).toBe(1);
+    void at;
+  });
+
+  it("an operator error does not end the window or cost a citation by itself", () => {
+    const { state, at } = toRestart();
+    const wrong: Action[] = ["VERB", "1", "6", "ENTR"].map((key, i) => ({ type: "KEY", key: key as Key, at: at + 1 + i * 0.3 }));
+    const s = wrong.reduce((st, a) => reduce(FULL, st, a), state);
+    expect(s.restart!.keypad.error).toBe(true);
+    expect(s.citations).toEqual([]);
+  });
+
+  it("does not start a restart for the same fast repeat before B1 took effect", () => {
+    const early = shiftWith([rec("a", 1202, 280), rec("b", 1202, 298), rec("c", 1105, 340)]);
+    const s = play(early, [{ type: "START", at: 0 }, { type: "SELECT", verdict: "GO", at: 1 }, { type: "SIGN", at: 2 }]);
+    expect(s.index).toBe(1);
+    expect(s.restart).toBeNull();
+  });
+});
+
+// ------------------------------------------------- properties about bulletins and restart
+
+const anyKey = fc.constantFrom(...(["VERB", "NOUN", "+", "-", "0", "1", "3", "5", "6", "7", "CLR", "ENTR", "RSET", "PRO", "HELP"] as Key[]));
+
+const playWithKeys = fc
+  .array(
+    fc.oneof(
+      fc.record({ kind: fc.constant("key" as const), key: anyKey, dt: fc.integer({ min: 0, max: 4 }) }),
+      fc.record({ kind: fc.constant("select" as const), verdict: fc.constantFrom("GO" as const, "ABORT" as const), dt: fc.integer({ min: 0, max: 8 }) }),
+      fc.record({ kind: fc.constant("sign" as const), dt: fc.integer({ min: 0, max: 8 }) }),
+      fc.record({ kind: fc.constant("check" as const), name: fc.constantFrom("RADAR" as const, "COMPUTER" as const, "CREW" as const), dt: fc.integer({ min: 0, max: 8 }) }),
+    ),
+    { maxLength: 120 },
+  )
+  .map((ops) => {
+    let at = 0;
+    const out: Action[] = [{ type: "START", at: 0 }];
+    for (const op of ops) {
+      at += op.dt;
+      if (op.kind === "key") out.push({ type: "KEY", key: op.key, at });
+      else if (op.kind === "select") out.push({ type: "SELECT", verdict: op.verdict, at });
+      else if (op.kind === "sign") out.push({ type: "SIGN", at });
+      else out.push({ type: "CHECK", name: op.name, at });
+    }
+    return out;
+  });
+
+describe("bulletin and restart properties", () => {
+  it("a bulletin never affects a record that arrived before it took effect", () => {
+    const b1 = FULL.bulletins[0]!.effectiveAt;
+    fc.assert(
+      fc.property(playWithKeys, (actions) => {
+        let s = initialState(FULL);
+        for (const a of actions) {
+          s = reduce(FULL, s, a);
+          if (s.phase !== "review") continue;
+          const r = FULL.records[s.index]!;
+          if (r.arrivesAt < b1) {
+            expect(s.restart).toBeNull();
+          }
+        }
+        for (const re of s.reentries) expect(FULL.records.find((r) => r.id === re.recordId)!.arrivesAt).toBeGreaterThanOrEqual(b1);
+        for (const f of s.filed) {
+          const rec = FULL.records.find((r) => r.id === f.recordId)!;
+          expect(f.ruleIds.includes("B1")).toBe(rec.arrivesAt >= b1);
+        }
+      }),
+      { numRuns: 200 },
+    );
+  });
+
+  it("nothing is filed while a restart is in progress", () => {
+    fc.assert(
+      fc.property(playWithKeys, (actions) => {
+        let s = initialState(FULL);
+        for (const a of actions) {
+          const next = reduce(FULL, s, a);
+          if (s.restart) expect(next.filed.length).toBe(s.filed.length);
+          s = next;
+        }
+      }),
+      { numRuns: 200 },
+    );
+  });
+
+  it("a missed restart window costs exactly one citation, however long the player takes", () => {
+    fc.assert(
+      fc.property(playWithKeys, (actions) => {
+        const s = play(FULL, actions);
+        const restartCitations = s.citations.filter((c) => c.text.includes("re-entry"));
+        expect(restartCitations.length).toBeLessThanOrEqual(1);
+      }),
+      { numRuns: 200 },
+    );
   });
 });

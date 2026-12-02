@@ -51,6 +51,10 @@ export interface RuleDef {
   effectiveAt: number;
   /** Authored text shown in the rulebook. */
   text: string;
+  /** Optional layout for the rulebook's bulletins tab. */
+  lead?: string;
+  box?: string[];
+  tail?: string;
 }
 
 export interface Shift {

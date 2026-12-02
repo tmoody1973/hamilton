@@ -1,6 +1,7 @@
 // The Mission Desk's rules of play, as a reducer. No React, no clock: every action carries
 // `at`, the seconds of play since the shift started, so a play-through can be replayed exactly.
 import { evaluate, citationText, rulesInForce, secondsSinceSameCode } from "./rules.js";
+import { initialKeypad, pressKey, type Key, type KeypadState } from "./keypad.js";
 import { CHECK_NAMES, type CheckName, type CheckResult, type Finding, type Shift, type Verdict } from "./types.js";
 
 export interface FiledRecord {
@@ -25,6 +26,22 @@ export interface Citation {
   at: number;
 }
 
+export interface Restart {
+  recordId: string;
+  /** Seconds of play by which the program must be re-entered. */
+  deadline: number;
+  keypad: KeypadState;
+  /** True once the window has passed. One citation was issued. */
+  late: boolean;
+}
+
+export interface Reentry {
+  recordId: string;
+  /** Seconds from the record's arrival to ACCEPTED. */
+  seconds: number;
+  late: boolean;
+}
+
 export type Phase = "intro" | "review" | "ended";
 export type EndedBy = "complete" | "fuel" | "citations";
 
@@ -46,6 +63,9 @@ export interface DeskState {
   citations: Citation[];
   checksUsed: number;
   rulebookOpens: number;
+  /** Set while a restart is in progress: GO, ABORT and SIGN & FILE are disabled. */
+  restart: Restart | null;
+  reentries: Reentry[];
 }
 
 export type Action =
@@ -56,6 +76,7 @@ export type Action =
   | { type: "CLOSE_RULEBOOK"; at: number }
   | { type: "SELECT"; verdict: Verdict | null; at: number }
   | { type: "FINDING"; finding: Finding | null; at: number }
+  | { type: "KEY"; key: Key; at: number }
   | { type: "SIGN"; at: number };
 
 export function initialState(shift: Shift): DeskState {
@@ -74,7 +95,25 @@ export function initialState(shift: Shift): DeskState {
     citations: [],
     checksUsed: 0,
     rulebookOpens: 0,
+    restart: null,
+    reentries: [],
   };
+}
+
+/** A record has just arrived. If a continuity bulletin in force calls for it, start the restart. */
+function arrive(shift: Shift, s: DeskState): DeskState {
+  const record = shift.records[s.index]!;
+  if (!evaluate(shift, s.index).needsReentry) return { ...s, restart: null };
+  return { ...s, restart: { recordId: record.id, deadline: s.now + shift.restartWindow, keypad: initialKeypad(), late: false } };
+}
+
+/** If the restart window has passed, issue the one citation for it. */
+function missDeadline(shift: Shift, s: DeskState): DeskState {
+  const r = s.restart;
+  if (!r || r.late || s.now <= r.deadline) return s;
+  const citations = [...s.citations, { recordId: r.recordId, text: `Program re-entry was not completed within ${shift.restartWindow} seconds.`, at: r.deadline }];
+  const next: DeskState = { ...s, citations, restart: { ...r, late: true } };
+  return citations.length >= shift.maxCitations ? { ...next, phase: "ended", endedBy: "citations", rulebookOpen: false } : next;
 }
 
 /** Descent clock in seconds: the record's authored arrival time plus play time since it arrived. */
@@ -95,11 +134,13 @@ export function reduce(shift: Shift, prev: DeskState, action: Action): DeskState
   if (prev.phase === "ended") return prev;
   if (action.type === "START") {
     if (prev.phase !== "intro") return prev;
-    return { ...prev, phase: "review", now: action.at, arrivedNow: action.at };
+    return arrive(shift, { ...prev, phase: "review", now: action.at, arrivedNow: action.at });
   }
   if (prev.phase === "intro") return prev;
 
   let s = advanceTime(prev, action.at);
+  if (s.phase === "ended") return s;
+  s = missDeadline(shift, s);
   if (s.phase === "ended") return s;
 
   const record = shift.records[s.index]!;
@@ -108,7 +149,16 @@ export function reduce(shift: Shift, prev: DeskState, action: Action): DeskState
     case "TICK":
       return s;
 
+    case "KEY": {
+      if (!s.restart) return s;
+      const keypad = pressKey(s.restart.keypad, action.key);
+      if (keypad.stage !== "accepted") return { ...s, restart: { ...s.restart, keypad } };
+      const seconds = s.now - s.arrivedNow;
+      return { ...s, restart: null, reentries: [...s.reentries, { recordId: s.restart.recordId, seconds, late: s.restart.late }] };
+    }
+
     case "CHECK": {
+      if (s.restart) return s;
       const result = record.checks[action.name];
       if (!result || s.revealed[action.name] || s.rulebookOpen) return s;
       const fuel = s.fuel - shift.checkCost;
@@ -118,20 +168,20 @@ export function reduce(shift: Shift, prev: DeskState, action: Action): DeskState
     }
 
     case "OPEN_RULEBOOK":
-      if (s.rulebookOpen) return s;
+      if (s.rulebookOpen || s.restart) return s;
       return { ...s, rulebookOpen: true, rulebookOpens: s.rulebookOpens + 1 };
 
     case "CLOSE_RULEBOOK":
       return s.rulebookOpen ? { ...s, rulebookOpen: false } : s;
 
     case "SELECT":
-      return s.rulebookOpen ? s : { ...s, selected: action.verdict };
+      return s.rulebookOpen || s.restart ? s : { ...s, selected: action.verdict };
 
     case "FINDING":
-      return s.rulebookOpen ? s : { ...s, finding: action.finding };
+      return s.rulebookOpen || s.restart ? s : { ...s, finding: action.finding };
 
     case "SIGN": {
-      if (s.selected === null || s.rulebookOpen) return s;
+      if (s.selected === null || s.rulebookOpen || s.restart) return s;
       const ev = evaluate(shift, s.index);
       const verdict = s.selected;
       const supported = verdict === ev.supported;
@@ -151,7 +201,7 @@ export function reduce(shift: Shift, prev: DeskState, action: Action): DeskState
       const base: DeskState = { ...s, filed: [...s.filed, filed], citations, selected: null, finding: null, revealed: {}, rulebookOpen: false };
       if (citations.length >= shift.maxCitations) return { ...base, phase: "ended", endedBy: "citations" };
       if (s.index + 1 >= shift.records.length) return { ...base, phase: "ended", endedBy: "complete" };
-      return { ...base, index: s.index + 1, arrivedNow: s.now };
+      return arrive(shift, { ...base, index: s.index + 1, arrivedNow: s.now });
     }
   }
 }
@@ -166,6 +216,8 @@ export interface Summary {
   fuelLeft: number;
   checksUsed: number;
   rulebookOpens: number;
+  reentries: number;
+  reentriesLate: number;
   endedBy: EndedBy | null;
 }
 
@@ -180,6 +232,8 @@ export function summarize(s: DeskState): Summary {
     fuelLeft: Math.max(0, Math.round(s.fuel)),
     checksUsed: s.checksUsed,
     rulebookOpens: s.rulebookOpens,
+    reentries: s.reentries.length,
+    reentriesLate: s.reentries.filter((r) => r.late).length + (s.restart?.late ? 1 : 0),
     endedBy: s.endedBy,
   };
 }
