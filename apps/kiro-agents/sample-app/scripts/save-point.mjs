@@ -4,7 +4,7 @@
 // The task comes from a line "task: <id>" in the message, or from HAMILTON_TASK, or from the file .hamilton-task.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { agentName, BASE, tryFetch } from "./hamilton-common.mjs";
+import { agentName, authHeaders, BASE, tryFetch } from "./hamilton-common.mjs";
 
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 const commit = git("rev-parse", "HEAD");
@@ -27,9 +27,10 @@ if (!agent || !task) {
 }
 const res = await tryFetch(`${BASE}/save-point`, {
   method: "POST",
-  headers: { "content-type": "application/json" },
+  headers: { "content-type": "application/json", ...authHeaders() },
   body: JSON.stringify({ agent, task, step, commit }),
 });
 if (!res) console.error("HAMILTON is not reachable, so no save point was recorded.");
+else if (res.status === 401) console.error("HAMILTON needs a write token. Set HAMILTON_TOKEN, so no save point was recorded.");
 else if (!res.ok) console.error(`HAMILTON did not record the save point: ${(await res.text()).slice(0, 200)}`);
 else console.log(`HAMILTON: saved "${step}" for task ${task}.`);

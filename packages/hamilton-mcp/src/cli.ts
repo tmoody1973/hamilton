@@ -1,23 +1,58 @@
 import { Hamilton } from "hamilton";
 import { simsupRoutes } from "simsup";
+import { IdleReset } from "./idle-reset.js";
 import { startService } from "./service.js";
 
 const [cmd] = process.argv.slice(2);
 if (cmd !== "serve") {
-  console.error("Usage: pnpm hamilton serve   (env: PORT=4141, HAMILTON_DB=hamilton.db, HAMILTON_CAPACITY=3)");
+  console.error("Usage: pnpm hamilton serve");
+  console.error("Environment:");
+  console.error("  PORT                           default 4141");
+  console.error("  HAMILTON_HOST                  default 127.0.0.1 (use 0.0.0.0 inside a container; needs the write token)");
+  console.error("  HAMILTON_DB                    default hamilton.db");
+  console.error("  HAMILTON_CAPACITY              default 3 agents working at once");
+  console.error("  HAMILTON_WRITE_TOKEN           at least 16 characters; every route that changes the board needs it");
+  console.error("  HAMILTON_RESET_AFTER_IDLE_MIN  clear the board after this many idle minutes (default off)");
   process.exit(1);
 }
-const h = new Hamilton({
-  path: process.env.HAMILTON_DB ?? "hamilton.db",
-  capacity: Number(process.env.HAMILTON_CAPACITY ?? 3),
-});
-const svc = await startService({
-  hamilton: h,
-  port: Number(process.env.PORT ?? 4141),
-  extraRoutes: simsupRoutes(h, Date.now),
-});
-console.log(`HAMILTON is running. MCP: ${svc.url}/mcp   Board: ${svc.url}/board   Events: ${svc.url}/events`);
+
+const num = (name: string, fallback: number): number => {
+  const raw = process.env[name];
+  if (raw === undefined || raw === "") return fallback;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < 0) {
+    console.error(`${name} must be a number of 0 or more, not "${raw}".`);
+    process.exit(1);
+  }
+  return n;
+};
+
+const host = process.env.HAMILTON_HOST ?? "127.0.0.1";
+const h = new Hamilton({ path: process.env.HAMILTON_DB ?? "hamilton.db", capacity: num("HAMILTON_CAPACITY", 3) });
+
+let svc;
+try {
+  svc = await startService({
+    hamilton: h,
+    port: num("PORT", 4141),
+    host,
+    ...(process.env.HAMILTON_WRITE_TOKEN ? { writeToken: process.env.HAMILTON_WRITE_TOKEN } : {}),
+    extraRoutes: simsupRoutes(h, Date.now),
+  });
+} catch (e) {
+  console.error((e as Error).message);
+  process.exit(1);
+}
+
+const idleMin = num("HAMILTON_RESET_AFTER_IDLE_MIN", 0);
+const reset = idleMin > 0 ? new IdleReset(h, { idleMs: idleMin * 60_000, now: Date.now }) : null;
+
+console.log(`HAMILTON is running on ${host}. MCP: ${svc.url}/mcp   Board: ${svc.url}/board   Events: ${svc.url}/events`);
+console.log(process.env.HAMILTON_WRITE_TOKEN ? "Writes need the write token. Reading the board is open." : "No write token set: fine on this machine only.");
+if (reset) console.log(`The board clears itself after ${idleMin} idle minutes.`);
+
 const stop = async () => {
+  reset?.stop();
   await svc.close();
   h.close();
   process.exit(0);

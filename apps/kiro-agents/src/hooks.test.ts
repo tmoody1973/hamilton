@@ -136,3 +136,68 @@ describe("git post-commit hook (automatic save points)", () => {
     expect(r.stderr).toContain("already exists");
   });
 });
+
+describe("against a hosted HAMILTON that needs a write token", () => {
+  const TOKEN = "a-long-enough-test-token-1234";
+  let hosted: RunningService;
+  let he: Hamilton;
+
+  beforeEach(async () => {
+    he = new Hamilton({ path: ":memory:", capacity: 3 });
+    hosted = await startService({ hamilton: he, port: 0, now: () => 0, sweepEveryMs: 0, writeToken: TOKEN });
+    for (const [id, p] of [["10", "normal"], ["11", "normal"], ["12", "can_wait"]] as const) he.addTask({ id, title: id, priority: p }, 0);
+    for (const a of ["Agent A", "Agent B", "Agent C"]) he.nextTask(a, 0);
+    he.addTask({ id: "13", title: "urgent", priority: "critical" }, 1);
+  });
+  afterEach(async () => {
+    await hosted.close();
+    he.close();
+  });
+
+  const askAs = (agent: string, token?: string, args: string[] = []) =>
+    run("node", [join(scripts, "ask-hamilton.mjs"), ...args], {
+      env: { HAMILTON_URL: hosted.url, HAMILTON_AGENT: agent, HAMILTON_TOKEN: token ?? "" },
+      input: JSON.stringify({ cwd: tmpdir() }),
+    });
+
+  it("delivers the switch instruction when it has the token", async () => {
+    const r = await askAs("Agent C", TOKEN);
+    expect(r.code).toBe(0);
+    expect(r.stdout).toContain("switch to Task 13");
+  });
+
+  it("stays silent and harmless without the token, and never prints a token", async () => {
+    const r = await askAs("Agent C", undefined, []);
+    expect(r).toMatchObject({ code: 0, stdout: "" });
+    const wrong = await askAs("Agent C", "wrong-token-wrong-token");
+    expect(wrong).toMatchObject({ code: 0, stdout: "" });
+    expect(wrong.stdout + wrong.stderr).not.toContain("wrong-token");
+  });
+
+  it("the Stop route also needs the token, so it never keeps the agent working by mistake", async () => {
+    expect((await askAs("Agent C", undefined, ["--stop"])).code).toBe(0);
+    expect((await askAs("Agent C", TOKEN, ["--stop"])).code).toBe(1);
+  });
+
+  it("records a git save point with the token, and says so plainly without it", async () => {
+    he.saveProgress("Agent A", "10", { stepId: "warm", stepName: "warm" }, 2);
+    const dir = mkdtempSync(join(tmpdir(), "repo-tok-"));
+    const git = (...a: string[]) => run("git", a, { cwd: dir });
+    await git("init", "-q");
+    await git("config", "user.email", "a@example.com");
+    await git("config", "user.name", "A");
+    writeFileSync(join(dir, ".hamilton-agent"), "Agent A");
+    await run("sh", [join(scripts, "install-git-hooks.sh")], { cwd: dir });
+    const commit = async (file: string, message: string, token?: string) => {
+      writeFileSync(join(dir, file), message);
+      await git("add", ".");
+      return run("git", ["commit", "-q", "-m", message], { cwd: dir, env: { HAMILTON_URL: hosted.url, HAMILTON_TOKEN: token ?? "" } });
+    };
+    const without = await commit("a.txt", "step: no token\n\ntask: 10");
+    expect(without.code).toBe(0); // a commit is never blocked
+    expect(without.stderr + without.stdout).toContain("needs a write token");
+    expect(he.getTask("10")!.completedSteps).toEqual(["warm"]);
+    await commit("b.txt", "step: with token\n\ntask: 10", TOKEN);
+    expect(he.getTask("10")!.completedSteps).toEqual(["warm", "with-token"]);
+  });
+});

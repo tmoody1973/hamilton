@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FORCE_REPLAY, REPLAY_URL, probe, useLiveView, useReplay } from "./api.js";
+import { FORCE_REPLAY, IS_REMOTE, REPLAY_URL, TOKEN, probe, showSimSup, useLiveView, useReplay } from "./api.js";
 import { AgentCards, AlarmBanner, AlarmReferencePage, CheckinLog, Compare, JobBoard, Pill, SimSupPanel } from "./components.js";
 import { formatClock } from "./model.js";
 
@@ -79,6 +79,12 @@ export function App() {
               <p className="muted small full">{replay.rec.description}</p>
             </section>
           )}
+          {source === "live" && view.tasks.length === 0 && view.agents.length === 0 && (
+            <p className="notice">
+              This live HAMILTON has nothing on its board right now.{" "}
+              <button type="button" className="btn" onClick={() => setSource("replay")}>Watch the recorded demo</button>
+            </p>
+          )}
           <AlarmBanner view={view} />
           {source === "replay" && replay.other && (
             <Compare on={replay.which === "on" ? view : replay.other} off={replay.which === "on" ? replay.other : view} />
@@ -88,7 +94,7 @@ export function App() {
             <JobBoard view={view} />
             <CheckinLog view={view} />
           </div>
-          {source === "live" && <SimSupPanel view={view} />}
+          {source === "live" && showSimSup(IS_REMOTE, TOKEN) && <SimSupPanel view={view} />}
         </>
       )}
       <footer className="muted small">HAMILTON · after the Apollo 11 computer. Not affiliated with NASA.</footer>

@@ -1,0 +1,14 @@
+.git
+.kiro
+**/node_modules
+**/dist
+reference
+spikes
+docs
+*.db
+*.db-shm
+*.db-wal
+**/*.log
+.DS_Store
+apps/*/sample-app
+packages/dashboard/public

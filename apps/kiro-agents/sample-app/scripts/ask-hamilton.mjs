@@ -3,14 +3,14 @@
 // route, when the agent tries to stop (Stop, with --stop).
 // It asks HAMILTON "anything urgent for me?" and prints the answer, which Kiro hands to the agent.
 // It never fails the agent's work: if HAMILTON is down or the agent is unknown, it prints nothing.
-import { agentName, BASE, readStdin, tryFetch } from "./hamilton-common.mjs";
+import { agentName, authHeaders, BASE, readStdin, tryFetch } from "./hamilton-common.mjs";
 
 const stopMode = process.argv.includes("--stop");
 const event = await readStdin();
 const agent = agentName(typeof event.cwd === "string" ? event.cwd : process.cwd());
 if (!agent) process.exit(0);
 
-const res = await tryFetch(`${BASE}/urgent?agent=${encodeURIComponent(agent)}`);
+const res = await tryFetch(`${BASE}/urgent?agent=${encodeURIComponent(agent)}`, { headers: authHeaders() });
 if (!res || !res.ok) process.exit(0);
 const answer = (await res.text()).trim();
 if (!answer) process.exit(0);

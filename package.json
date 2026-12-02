@@ -11,10 +11,12 @@
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
     "hamilton": "pnpm --filter hamilton-mcp run serve",
-    "demo:replay": "pnpm --filter kiro-agents run demo:replay"
+    "demo:replay": "pnpm --filter kiro-agents run demo:replay",
+    "build:server": "esbuild packages/hamilton-mcp/src/cli.ts --bundle --platform=node --format=esm --target=node24 --outfile=dist/server/hamilton-server.mjs --banner:js=\"import { createRequire as __hamiltonRequire } from 'node:module'; const require = __hamiltonRequire(import.meta.url);\" --log-level=warning"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
+    "esbuild": "^0.28.2",
     "fast-check": "^3.23.0",
     "tsx": "^4.23.15",
     "typescript": "^5.6.0",

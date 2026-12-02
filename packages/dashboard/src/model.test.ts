@@ -111,3 +111,29 @@ describe("formatClock", () => {
     expect(formatClock(125_000)).toBe("2:05");
   });
 });
+
+import { extractToken, isRemote, showSimSup } from "./api.js";
+
+describe("hosted demo access", () => {
+  it("reads the write token from the URL fragment only", () => {
+    expect(extractToken("#token=abc123")).toBe("abc123");
+    expect(extractToken("#/alarms&token=abc%2B123")).toBe("abc+123");
+    expect(extractToken("#/alarms")).toBeNull();
+    expect(extractToken("")).toBeNull();
+    // A token in the query string is not accepted: it would be logged.
+    expect(extractToken("?token=abc123")).toBeNull();
+  });
+
+  it("knows whether the live HAMILTON is on another machine", () => {
+    expect(isRemote("http://127.0.0.1:4141")).toBe(false);
+    expect(isRemote("http://localhost:4141")).toBe(false);
+    expect(isRemote("https://hamilton.example.com")).toBe(true);
+    expect(isRemote("not a url")).toBe(false);
+  });
+
+  it("hides SimSup's buttons from visitors to a hosted demo, but not locally or with a token", () => {
+    expect(showSimSup(false, null)).toBe(true);
+    expect(showSimSup(true, null)).toBe(false);
+    expect(showSimSup(true, "abc")).toBe(true);
+  });
+});

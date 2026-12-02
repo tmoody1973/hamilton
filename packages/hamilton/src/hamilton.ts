@@ -155,6 +155,19 @@ export class Hamilton {
     });
   }
 
+  /**
+   * Wipe the board back to a clean demo state: no tasks, save points, agents, alarms or log.
+   * The slot count stays; HAMILTON goes back to "on". For the hosted demo, which clears itself
+   * after it has been idle.
+   */
+  reset(now: number): void {
+    this.mutate(() => {
+      for (const table of ["save_points", "alarms", "log", "tasks", "agents"]) this.db.exec(`DELETE FROM ${table}`);
+      this.setMeta("mode", "on");
+      this.log(now, "mode", "The demo board was cleared. HAMILTON is on.", null, null);
+    });
+  }
+
   setCapacity(n: number): void {
     if (!Number.isInteger(n) || n < 1) throw new Error("capacity must be a whole number of at least 1");
     this.mutate(() => this.setMeta("capacity", String(n)));

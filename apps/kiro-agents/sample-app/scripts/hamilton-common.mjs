@@ -4,6 +4,15 @@ import { join } from "node:path";
 
 export const BASE = (process.env.HAMILTON_URL ?? "http://127.0.0.1:4141").replace(/\/+$/, "");
 
+/**
+ * Headers for talking to HAMILTON. If the service needs a write token (a hosted one does),
+ * set HAMILTON_TOKEN in the environment. It is sent only as an Authorization header, never printed.
+ */
+export function authHeaders() {
+  const t = process.env.HAMILTON_TOKEN?.trim();
+  return t ? { authorization: `Bearer ${t}` } : {};
+}
+
 /** Read the JSON Kiro sends on stdin. Returns {} if there is none or it is not JSON. */
 export async function readStdin() {
   if (process.stdin.isTTY) return {};

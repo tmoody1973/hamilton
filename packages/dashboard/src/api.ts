@@ -3,7 +3,39 @@ import type { Board, Recording } from "hamilton";
 import { viewFromBoard, viewFromFrame, type View } from "./model.js";
 
 const params = typeof location === "undefined" ? new URLSearchParams() : new URLSearchParams(location.search);
-export const API = params.get("api") ?? "http://127.0.0.1:4141";
+/** Where the live HAMILTON is. Set VITE_API_URL when building for a hosted service; ?api= overrides it. */
+export const API: string =
+  params.get("api") ?? ((import.meta.env?.VITE_API_URL as string | undefined) || "http://127.0.0.1:4141");
+
+/** True when the live HAMILTON is on another machine. */
+export function isRemote(api: string): boolean {
+  try {
+    const h = new URL(api).hostname;
+    return !["127.0.0.1", "localhost", "::1", "[::1]"].includes(h);
+  } catch {
+    return false;
+  }
+}
+export const IS_REMOTE = isRemote(API);
+
+/**
+ * The write token, for people who run the demo (not for visitors). It comes in the URL fragment,
+ * `#token=...`, because a fragment is never sent to any server or written to a log. It is kept in
+ * memory only and removed from the address bar at once.
+ */
+export function extractToken(hash: string): string | null {
+  const m = /(?:^#|&)token=([^&]+)/.exec(hash);
+  return m ? decodeURIComponent(m[1]!) : null;
+}
+export const TOKEN: string | null = (() => {
+  if (typeof location === "undefined") return null;
+  const t = extractToken(location.hash);
+  if (t) history.replaceState(null, "", location.pathname + location.search);
+  return t;
+})();
+
+/** SimSup's attack buttons change the board, so a visitor to a hosted demo does not see them. */
+export const showSimSup = (remote: boolean, token: string | null): boolean => !remote || !!token;
 export const REPLAY_URL = params.get("replay") ?? "./recordings/app2-demo.json";
 export const FORCE_REPLAY = params.has("replay");
 /** ?frame=N starts the replay paused at tick N. ?run=off starts with HAMILTON off. */
@@ -25,8 +57,13 @@ export async function probe(timeoutMs = 1500): Promise<boolean> {
 
 export async function post(path: string, body: unknown): Promise<{ ok: boolean; message: string }> {
   try {
-    const r = await fetch(`${API}${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const r = await fetch(`${API}${path}`, {
+      method: "POST",
+      headers: { "content-type": "application/json", ...(TOKEN ? { authorization: `Bearer ${TOKEN}` } : {}) },
+      body: JSON.stringify(body),
+    });
     const j = (await r.json()) as { ok?: boolean; message?: string; reason?: string };
+    if (r.status === 401) return { ok: false, message: "This changes the board, so it needs the write token." };
     return { ok: r.ok && j.ok !== false, message: j.message ?? j.reason ?? (r.ok ? "Done." : "Something went wrong.") };
   } catch {
     return { ok: false, message: "Could not reach HAMILTON." };

@@ -1,5 +1,6 @@
 // One shared HAMILTON service. Every agent connects to the same URL, so there is one board.
 // This file is where real time is read; the engine only ever receives it as an argument.
+import { createHash, timingSafeEqual } from "node:crypto";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -16,6 +17,14 @@ export interface ServiceOptions {
   now?: () => number;
   /** How often to look for silent agents. Default 15000. Use 0 to turn off. */
   sweepEveryMs?: number;
+  /**
+   * When set, every route that changes the board (all of /mcp, /urgent, /save-point, /tasks, /mode,
+   * /capacity and the SimSup routes) needs `Authorization: Bearer <token>`. Reading the board
+   * (/health, /board, /events, /alarm-reference) stays open. At least 16 characters.
+   */
+  writeToken?: string;
+  /** How many dashboards may follow /events at once. Default 100. */
+  maxStreams?: number;
   /** Extra routes (SimSup). Return true if handled. */
   extraRoutes?: (req: IncomingMessage, res: ServerResponse, url: URL, body: () => Promise<unknown>) => Promise<boolean> | boolean;
 }
@@ -28,6 +37,16 @@ export interface RunningService {
 }
 
 const MAX_BODY = 1_000_000;
+const LOOPBACK = new Set(["127.0.0.1", "localhost", "::1"]);
+/** Routes anyone may read. Everything else counts as a write. */
+const PUBLIC_READS = new Set(["/health", "/board", "/events", "/alarm-reference"]);
+
+/** Compare two secrets without leaking where they differ. */
+function sameSecret(a: string, b: string): boolean {
+  const ha = createHash("sha256").update(a).digest();
+  const hb = createHash("sha256").update(b).digest();
+  return timingSafeEqual(ha, hb);
+}
 
 export function slug(s: string): string {
   return s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "step";
@@ -66,6 +85,14 @@ function readBody(req: IncomingMessage): Promise<unknown> {
 
 export async function startService(opts: ServiceOptions): Promise<RunningService> {
   const h = opts.hamilton;
+  const host = opts.host ?? "127.0.0.1";
+  const token = opts.writeToken;
+  if (token !== undefined && token.length < 16) throw new Error("The write token must be at least 16 characters.");
+  // The board has no other login. Never expose it beyond this machine without a token.
+  if (!LOOPBACK.has(host) && !token) {
+    throw new Error(`Refusing to listen on ${host} without a write token. Set HAMILTON_WRITE_TOKEN, or listen on 127.0.0.1.`);
+  }
+  const maxStreams = opts.maxStreams ?? 100;
   const now = opts.now ?? Date.now;
   const clients = new Set<ServerResponse>();
 
@@ -82,9 +109,18 @@ export async function startService(opts: ServiceOptions): Promise<RunningService
         res.writeHead(204, {
           "access-control-allow-origin": "*",
           "access-control-allow-methods": "GET,POST,OPTIONS",
-          "access-control-allow-headers": "content-type,mcp-session-id,mcp-protocol-version,accept",
+          "access-control-allow-headers": "content-type,authorization,mcp-session-id,mcp-protocol-version,accept",
         });
         return void res.end();
+      }
+
+      // Reads are open. Writes need the token when one is set.
+      if (token && !(req.method === "GET" && PUBLIC_READS.has(url.pathname))) {
+        const given = /^Bearer (.+)$/.exec(req.headers.authorization ?? "")?.[1] ?? "";
+        if (!given || !sameSecret(given, token)) {
+          res.writeHead(401, { "content-type": "application/json", "www-authenticate": "Bearer", "access-control-allow-origin": "*" });
+          return void res.end(JSON.stringify({ ok: false, reason: "This changes the board, so it needs a write token. Reading the board is open." }));
+        }
       }
 
       if (url.pathname === "/mcp") {
@@ -107,6 +143,7 @@ export async function startService(opts: ServiceOptions): Promise<RunningService
       if (req.method === "GET" && url.pathname === "/alarm-reference") return send(res, 200, ALARM_REFERENCE);
 
       if (req.method === "GET" && url.pathname === "/events") {
+        if (clients.size >= maxStreams) return send(res, 503, { ok: false, reason: "Too many dashboards are watching. Try again in a moment." });
         res.writeHead(200, {
           "content-type": "text/event-stream",
           "cache-control": "no-cache",
@@ -168,7 +205,7 @@ export async function startService(opts: ServiceOptions): Promise<RunningService
 
   await new Promise<void>((resolve, reject) => {
     server.once("error", reject);
-    server.listen(opts.port ?? 4141, opts.host ?? "127.0.0.1", resolve);
+    server.listen(opts.port ?? 4141, host, resolve);
   });
   const port = (server.address() as AddressInfo).port;
 
@@ -177,7 +214,7 @@ export async function startService(opts: ServiceOptions): Promise<RunningService
   timer?.unref();
 
   return {
-    url: `http://${opts.host ?? "127.0.0.1"}:${port}`,
+    url: `http://${host}:${port}`,
     port,
     server,
     close: () =>
