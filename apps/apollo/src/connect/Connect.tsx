@@ -35,6 +35,10 @@ export default function Connect() {
           MCP (Model Context Protocol) is the standard way tools plug into AI agents. Kiro supports it, and so do most AI coding tools.
         </p>
         <p className="note">
+          <b>Watch a live one:</b> our hosted HAMILTON runs at <code>https://hamilton.moodyco.dev</code>.{" "}
+          <a href="./board/?api=https://hamilton.moodyco.dev">Open its live board</a>. Reading it is open to anyone; adding tasks and connecting agents need its write token, so it is for our demos.
+        </p>
+        <p className="note">
           This website does not run a HAMILTON server. You run one on your own computer in two minutes (step 1), or you install the Kiro Crew app, which starts it for you.
         </p>
 

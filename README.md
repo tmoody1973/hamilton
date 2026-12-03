@@ -46,7 +46,9 @@ Every alarm is one plain sentence with a level (`noted`, `recovered`, `stopped`)
 - The Referee: [`/#/referee`](https://hamilton-green-five.vercel.app/#/referee)
 - The job board replaying the recorded demo run (scripted agents): [`/board/`](https://hamilton-green-five.vercel.app/board/?replay=./recordings/app2-demo.json)
 
-These pages need no server. The live HAMILTON service, which agents connect to, runs on your machine (below).
+These pages need no server.
+
+**A live HAMILTON service:** `https://hamilton.moodyco.dev` (MCP at `/mcp`). Watch it on the job board: [live board](https://hamilton-green-five.vercel.app/board/?api=https://hamilton.moodyco.dev). Reading the board is open to anyone; adding tasks and connecting agents need the write token, so this one is for our demos. To connect your own agents, run your own in two minutes (below). The board clears itself after an hour of no activity.
 
 **On your machine:**
 

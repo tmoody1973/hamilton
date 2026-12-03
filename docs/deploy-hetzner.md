@@ -6,7 +6,7 @@ What gets hosted: the HAMILTON service (MCP, board, live event stream). The game
 
 ## Before you start
 
-1. **Pick a subdomain**, for example `hamilton.example.com`.
+1. **Pick a subdomain**, for example `hamilton.example.com`. Use a domain you own: some home and office network filters (for example the CUJO filter in Spectrum routers) block `*.sslip.io` addresses outright. Deployed Dec 3, 2026 at `https://hamilton.moodyco.dev`, through Coolify's API.
 2. **Add a DNS record**: type `A`, name `hamilton`, value `49.13.73.134` (the address in your `hetzner` SSH alias; it is in Hetzner's Falkenstein range, so it is very likely the public IP; confirm it is the one the server answers on). Wait until `dig +short hamilton.example.com` shows it.
 3. **Make a write token** and keep it in your password manager:
    ```bash
