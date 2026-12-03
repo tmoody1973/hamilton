@@ -6,6 +6,7 @@ import "./ui/styles.css";
 const Referee = lazy(() => import("./referee/Referee.js"));
 const About = lazy(() => import("./about/About.js"));
 const Connect = lazy(() => import("./connect/Connect.js"));
+const Home = lazy(() => import("./home/Home.js"));
 function Root() {
   const [hash, setHash] = useState(location.hash);
   useEffect(() => {
@@ -16,6 +17,8 @@ function Root() {
   if (hash.startsWith("#/use")) return <Suspense fallback={<p>Loading…</p>}><Connect /></Suspense>;
   if (hash.startsWith("#/about")) return <Suspense fallback={<p>Loading…</p>}><About /></Suspense>;
   if (hash.startsWith("#/referee")) return <Suspense fallback={<p>Loading the recordings…</p>}><Referee /></Suspense>;
-  return <App />;
+  // The game is at #/desk; ?play still goes straight into it. Everything else is the front door.
+  if (hash.startsWith("#/desk") || new URLSearchParams(location.search).has("play")) return <App />;
+  return <Suspense fallback={<p>Loading…</p>}><Home /></Suspense>;
 }
 createRoot(document.getElementById("root")!).render(<StrictMode><Root /></StrictMode>);

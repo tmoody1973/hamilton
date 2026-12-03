@@ -42,7 +42,8 @@ Every alarm is one plain sentence with a level (`noted`, `recovered`, `stopped`)
 ## Try it
 
 **Online, no install:** https://hamilton-green-five.vercel.app
-- The Mission Desk game: `/`
+- The front door, with three ways in: `/`
+- The Mission Desk game: [`/#/desk`](https://hamilton-green-five.vercel.app/#/desk)
 - The Referee: [`/#/referee`](https://hamilton-green-five.vercel.app/#/referee)
 - The job board replaying the recorded demo run (scripted agents): [`/board/`](https://hamilton-green-five.vercel.app/board/?replay=./recordings/app2-demo.json)
 

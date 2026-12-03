@@ -80,7 +80,13 @@ export function JobBoard({ view }: { view: View }) {
         </thead>
         <tbody>
           {rows.length === 0 && (
-            <tr><td colSpan={5} className="muted">{done > 0 ? `Everything is finished: ${done} tasks done.` : "Nothing on the board yet."}</td></tr>
+            <tr>
+              <td colSpan={5} className="muted">
+                {done > 0 ? `Everything is finished: ${done} tasks done.` : "Nothing on the board yet. Tasks appear here as soon as an agent or "}
+                {done === 0 && <code>hamilton add</code>}
+                {done === 0 && " puts one on."}
+              </td>
+            </tr>
           )}
           {rows.map((r, i) =>
             r.kind === "task" ? (
@@ -103,6 +109,73 @@ export function JobBoard({ view }: { view: View }) {
         </tbody>
       </table>
       <p className="muted small">Safety net: if an agent goes quiet for 2 minutes, HAMILTON treats it as crashed and hands its task to another agent.</p>
+    </section>
+  );
+}
+
+const GUIDE_KEY = "hamilton-guide-closed";
+
+/** "What am I looking at?" in plain English. Open the first time; remembers if you close it. */
+export function Guide() {
+  const startOpen = typeof localStorage === "undefined" || localStorage.getItem(GUIDE_KEY) !== "1";
+  return (
+    <details
+      className="card guide"
+      open={startOpen}
+      onToggle={(e) => {
+        try {
+          localStorage.setItem(GUIDE_KEY, (e.currentTarget as HTMLDetailsElement).open ? "0" : "1");
+        } catch {
+          // private mode: nothing to remember
+        }
+      }}
+    >
+      <summary><h2>How to read this board</h2></summary>
+      <p>
+        HAMILTON is a scheduler your AI agents check in with. Each time an agent checks in, HAMILTON tells it what to work on. The most important work goes first,
+        and paused work keeps its saved progress.
+      </p>
+      <div className="guide-cols">
+      <ul className="guide-list">
+        <li><b>The banner</b> just above is the latest alarm, with what it means and what to do. No alarm means everything is fine.</li>
+        <li><b>The agent cards</b> show what each agent is doing now and the last step it saved.</li>
+        <li><b>The job board</b> lists every task, most important first, with its status and last save point.</li>
+        <li><b>The check-ins</b> say in plain English what just happened, newest first.</li>
+      </ul>
+      <ul className="guide-key" aria-label="What a status means">
+        <li><Pill kind="status-running">Running</Pill> an agent is working on it.</li>
+        <li><Pill kind="status-waiting">Waiting</Pill> in line for the next free agent.</li>
+        <li><Pill kind="status-paused">Paused</Pill> set aside for more urgent work. Its progress is saved, and it resumes from there.</li>
+        <li><Pill kind="status-held">Held</Pill> its agent went quiet for 2 minutes. Its progress is saved and it can go to another agent.</li>
+        <li><Pill kind="status-done">Done</Pill> finished. A finished step is never run again.</li>
+      </ul>
+      </div>
+    </details>
+  );
+}
+
+/** For a live board with nothing on it: how to get work onto it, in three steps. */
+export function GetStarted({ onWatchDemo }: { onWatchDemo: () => void }) {
+  return (
+    <section className="card get-started" aria-labelledby="get-started">
+      <h2 id="get-started">This board is empty. Here&rsquo;s how to use it</h2>
+      <ol className="steps">
+        <li>
+          <b>Run HAMILTON.</b> On your computer: <code>pnpm hamilton serve</code> (from the HAMILTON folder). It runs at <code>http://localhost:4141</code>.
+        </li>
+        <li>
+          <b>Connect your agents.</b> Add <code>http://localhost:4141/mcp</code> to your agent&rsquo;s MCP settings, or install the Kiro Crew app. MCP is the standard
+          way AI agents use tools.
+        </li>
+        <li>
+          <b>Add work.</b> Your agents can, or you can from a terminal:{" "}
+          <code>pnpm -s hamilton add &quot;Fix the login bug&quot; --priority critical</code>. The task appears here at once.
+        </li>
+      </ol>
+      <p>
+        Just looking? <button type="button" className="btn" onClick={onWatchDemo}>Watch the recorded demo</button>{" "}
+        It plays three scripted agents through a flood of work, an urgent fix and a crash.
+      </p>
     </section>
   );
 }

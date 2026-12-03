@@ -1,6 +1,6 @@
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { AgentCards, AlarmBanner, AlarmReferencePage, Compare, JobBoard } from "./components.js";
+import { AgentCards, AlarmBanner, AlarmReferencePage, Compare, GetStarted, Guide, JobBoard } from "./components.js";
 import type { View, ViewTask } from "./model.js";
 
 const t = (id: string, o: Partial<ViewTask> = {}): ViewTask => ({
@@ -39,6 +39,26 @@ describe("screens", () => {
     const html = renderToString(<JobBoard view={{ ...base, tasks: [t("1", { status: "done" }), t("2", { status: "done" })] }} />);
     expect(html).toContain("Everything is finished");
     expect(html).not.toContain("Nothing on the board yet");
+  });
+
+  it("explains the board in plain English, with every status", () => {
+    const html = renderToString(<Guide />);
+    expect(html).toContain("How to read this board");
+    for (const s of ["Running", "Waiting", "Paused", "Held", "Done"]) expect(html).toContain(s);
+    expect(html).toContain("progress is saved");
+    expect(html).toMatch(/<details[^>]*open/);
+  });
+
+  it("tells a visitor to an empty live board how to put work on it", () => {
+    const html = renderToString(<GetStarted onWatchDemo={() => {}} />);
+    expect(html).toContain("pnpm hamilton serve");
+    expect(html).toContain("http://localhost:4141/mcp");
+    expect(html).toContain("hamilton add");
+    expect(html).toContain("Watch the recorded demo");
+  });
+
+  it("says how a task gets onto an empty board", () => {
+    expect(renderToString(<JobBoard view={base} />)).toContain("hamilton add");
   });
 
   it("lists all eight alarm codes and marks planned ones", () => {

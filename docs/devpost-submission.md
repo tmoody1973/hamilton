@@ -23,7 +23,7 @@ When your AI agents are all busy and something urgent arrives, HAMILTON puts it 
 
 Paste this into Devpost's testing instructions field. Replace `<TOKEN>` with the token from `cat ~/.config/hamilton/write-token`. Check that the field is visible to judges only, and rotate the token in Coolify after judging.
 
-> **No login needed to look around:** https://hamilton-green-five.vercel.app (the Mission Desk game, the Referee at `/#/referee`, the "Use it" page at `/#/use`). The live job board for our hosted HAMILTON: https://hamilton-green-five.vercel.app/board/?api=https://hamilton.moodyco.dev
+> **No login needed to look around:** https://hamilton-green-five.vercel.app (a front door with three ways in; the Mission Desk game at `/#/desk`, the Referee at `/#/referee`, the "Use it" page at `/#/use`). The live job board for our hosted HAMILTON: https://hamilton-green-five.vercel.app/board/?api=https://hamilton.moodyco.dev
 >
 > **To connect your own Kiro agent to our hosted HAMILTON:**
 > 1. In a Kiro workspace, create `.kiro/settings/mcp.json`:

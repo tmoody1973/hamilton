@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds the static demo site judges can open with no server:
-#   /          Mission Desk (and the Referee at /#/referee)
+#   /          the front door (Mission Desk at /#/desk, the Referee at /#/referee)
 #   /board/    the job board, playing the recorded App 2 run (scripted agents)
 # Output: dist/site. Deployed with: cd dist/site && vercel deploy --prod
 set -eu

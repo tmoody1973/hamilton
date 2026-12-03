@@ -154,7 +154,7 @@ export default function About() {
           </ul>
           <blockquote className="about-promise">{PROMISE}</blockquote>
           <p>
-            Try it: play the <a href="#/">Mission Desk</a>, <a href="#/use">connect your own agents</a>, see the <a href="#/referee">Referee</a> (the real 1969 code checking HAMILTON), or read the code on{" "}
+            Try it: play the <a href="#/desk">Mission Desk</a>, <a href="#/use">connect your own agents</a>, see the <a href="#/referee">Referee</a> (the real 1969 code checking HAMILTON), or read the code on{" "}
             <a href="https://github.com/tmoody1973/hamilton">GitHub</a>. It installs into Kiro Crew as an app:{" "}
             <a href="https://github.com/tmoody1973/hamilton-crew-app">hamilton-crew-app</a>.
           </p>
