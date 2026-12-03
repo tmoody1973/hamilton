@@ -158,7 +158,7 @@ The [Kiro CLI](https://kiro.dev/docs/cli/setup) and HAMILTON's command-line tool
 
 > **Not tested yet.** Everything in this section comes from the Kiro CLI docs (checked Dec 3, 2026). HAMILTON is tested with the Kiro IDE and Kiro Crew only. The test below takes about five minutes.
 
-**1. Connect Kiro to HAMILTON** (from your project folder, with `pnpm hamilton serve` running):
+**1. Connect Kiro to HAMILTON** (from your project folder, with `pnpm hamilton serve` running in the HAMILTON folder):
 
 ```bash
 kiro-cli mcp add --name hamilton --url http://localhost:4141/mcp --scope workspace
@@ -174,12 +174,12 @@ The Kiro CLI doesn't read `.env` files, so `export HAMILTON_TOKEN=…` in the sh
 
 **2. Give the agent the check-in routine.** Copy [`SKILL.md`](apps/crew-app/skills/hamilton-checkin/SKILL.md) to `.kiro/steering/hamilton-checkin.md`. Steering files are read by the Kiro CLI as well as the IDE.
 
-**3. Work in a chat, and use HAMILTON without leaving it.** Start `kiro-cli chat`. A line that starts with `!` runs a shell command directly:
+**3. Work in a chat, and use HAMILTON without leaving it.** Start `kiro-cli chat`. A line that starts with `!` runs a shell command directly. `pnpm -s hamilton` works only in the HAMILTON folder, so from your project folder use `pnpm -s -C path/to/hamilton hamilton …`:
 
 ```text
 > Check in with HAMILTON as Agent A and work on what it gives you.
-> !pnpm -s hamilton add "Fix: login accepts an empty password" --priority critical
-> !pnpm -s hamilton status
+> !pnpm -s -C ~/hamilton hamilton add "Fix: login accepts an empty password" --priority critical
+> !pnpm -s -C ~/hamilton hamilton status
 ```
 
 **4. Run agents unattended** (the "three agents overnight" setup). Each command runs one agent with no one at the keyboard, with only HAMILTON's tools pre-approved:
@@ -196,10 +196,11 @@ Run one per agent name (Agent A, B, C). Add urgent work with `hamilton add` from
 **Five-minute test** (tell us what happens):
 
 1. Install and sign in: `brew install kiro-cli` (or `curl -fsSL https://cli.kiro.dev/install | bash`), then run `kiro-cli` once.
-2. In one terminal: `pnpm hamilton serve`. In a new empty folder: run the `mcp add` command from step 1 above, then `kiro-cli chat`. Type `/mcp` and check that `hamilton` is listed.
-3. In another terminal, from the HAMILTON folder: `pnpm -s hamilton add "Write notes.txt saying hello" --id 1`.
-4. In the chat: *"Call the HAMILTON tool next_task with agent Agent A, do the task, then call save_progress with step id done."* Approve the tool calls.
-5. Back in the other terminal, run `pnpm -s hamilton status`. Pass if it shows `Done: 1.`
+2. **Terminal 1, in the HAMILTON folder** (the `hamilton` command exists only there): `cd path/to/hamilton && pnpm hamilton serve`. Leave it running.
+3. **Terminal 2, in a new empty folder:** run the `mcp add` command from step 1 above, then `kiro-cli chat`. Type `/mcp` and check that `hamilton` is listed.
+4. **Terminal 3, in the HAMILTON folder again:** `pnpm -s hamilton add "Write notes.txt saying hello" --id 1`.
+5. In the chat (terminal 2): *"Call the HAMILTON tool next_task with agent Agent A, do the task, then call save_progress with step id done."* Approve the tool calls.
+6. In terminal 3: `pnpm -s hamilton status`. Pass if it shows `Done: 1.`
 
 ### Use it with your own agents
 

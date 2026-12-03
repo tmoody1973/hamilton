@@ -69,7 +69,7 @@ pnpm install
 pnpm hamilton serve`}</Code>
           <p>
             It listens at <code>http://localhost:4141/mcp</code>. Open <code>http://localhost:4141/board</code> to see the board, or run the job board page with{" "}
-            <code>pnpm --filter dashboard dev</code>. In a second terminal, add a task and see the board:
+            <code>pnpm --filter dashboard dev</code>. In a second terminal, also in the <code>hamilton</code> folder, add a task and see the board:
           </p>
           <Code label="Terminal">{`pnpm -s hamilton add "Fix the login bug" --priority critical
 pnpm -s hamilton status`}</Code>
@@ -102,9 +102,12 @@ pnpm -s hamilton status`}</Code>
           <p>Connect it with one command. It writes the same <code>.kiro/settings/mcp.json</code> the IDE reads, so copy the steering file above too.</p>
           <Code label="Terminal">{`kiro-cli mcp add --name hamilton --url http://localhost:4141/mcp --scope workspace
 kiro-cli chat`}</Code>
-          <p>Inside the chat, a line that starts with <code>!</code> runs a command, so you can add urgent work without leaving it:</p>
-          <Code label="Kiro CLI chat">{`!pnpm -s hamilton add "Fix: login accepts an empty password" --priority critical
-!pnpm -s hamilton status`}</Code>
+          <p>
+            Inside the chat, a line that starts with <code>!</code> runs a command, so you can add urgent work without leaving it. The <code>hamilton</code> command lives in
+            the HAMILTON folder, so point at it with <code>-C</code>:
+          </p>
+          <Code label="Kiro CLI chat">{`!pnpm -s -C ~/hamilton hamilton add "Fix: login accepts an empty password" --priority critical
+!pnpm -s -C ~/hamilton hamilton status`}</Code>
           <p>To run agents with no one at the keyboard, one per agent name, with only HAMILTON&rsquo;s tools pre-approved:</p>
           <Code label="Terminal">{`kiro-cli chat --v3 --no-interactive --trust-tools=@hamilton \\
   "Check in with HAMILTON as Agent A and work on what it gives you."`}</Code>
