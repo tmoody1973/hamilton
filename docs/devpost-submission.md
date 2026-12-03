@@ -89,6 +89,7 @@ Entirely in Kiro, over two days (December 2–3, 2026; every step is in `docs/bu
   - `promise-reviewer` ran in Kiro Crew and returned "fix first". It found a stale test report, a missing property test and a weak guard hook, and we fixed all three.
 - **MCP:** HAMILTON *is* an MCP server, so any MCP agent can use it with one config entry.
 - **Kiro Crew:** an installable app with HAMILTON's backend, the tools, a check-in skill, three agents, a dashboard page with live warning lights, and a Cmd+K command. It installs straight from GitHub.
+  - **Why Crew needs it:** we read the source of Crew 0.14.1. Waiting work runs mostly in arrival order. A person waiting goes first, and an agent can interrupt others by hand with `steer`. But tasks have no importance levels, nothing ranks the most important task first, and an interrupted agent gets no saved progress back. HAMILTON adds exactly that part. Details and file names: `docs/crew-check.md`.
 
 ## Challenges we ran into
 

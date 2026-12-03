@@ -37,7 +37,7 @@ From those calls it makes four moves:
 
 Every alarm is one plain sentence with a level (`noted`, `recovered`, `stopped`) and a "what to do" line. The board lives in SQLite and survives a restart of HAMILTON itself.
 
-**How it fits with Kiro Crew:** Crew already makes extra work wait safely and survives restarts ([docs/crew-check.md](docs/crew-check.md)). HAMILTON adds the part Apollo had: deciding what goes first.
+**How it fits with Kiro Crew:** Crew already makes extra work wait safely and survives restarts ([docs/crew-check.md](docs/crew-check.md)). HAMILTON adds the part Apollo had: deciding what goes first. In Crew 0.14.1's source, waiting work runs mostly in arrival order, with a fast lane for a waiting person and a manual `steer` interrupt. It has no task importance levels and no saved progress for interrupted work.
 
 ## Try it
 

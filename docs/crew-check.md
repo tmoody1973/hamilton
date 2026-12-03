@@ -26,8 +26,23 @@ What this changes for the pitch:
 - Credit Crew for durable queues and restart recovery, as the brief already does.
 - "Finished steps never run twice" needs care. Crew now claims to avoid repeating work with unknown side effects. HAMILTON's difference is agent-level save points, not "Crew repeats work."
 
+## Re-check against the installed Crew (Dec 3, 2026)
+
+Crew 0.14.1 is now installed (`~/.local/bin/kirocrew`). I read its Python source under `~/.local/pipx/venvs/kirocrew/lib/python3.12/site-packages/kiro_crew`. Read, not tried, unless marked.
+
+- **Session starts:** `start_priority.py` matches the GitHub copy: two levels, FOREGROUND (a person is waiting) before BACKGROUND, arrival order within each, and the oldest BACKGROUND start goes next after 4 FOREGROUND starts in a row (`_FOREGROUND_BYPASS_LIMIT = 4`).
+- **Subagent admission:** `subagent_manager/admission/fairness.py` has the fairness lanes from PR #10521, so the PR shipped in 0.14.1. Lanes share capacity between sessions. They do not rank tasks by importance.
+- **Work ledger:** `crew_log/projection_work.py` keeps items in creation order (`state["order"].append(item_id)`). I found no priority field on an item. The conductor agent decides what to dispatch next.
+- **A person's message can cut in.** `dashboard/responsive_chat.py` says "Priority cancels a model turn, not a tool process." When the owner types into a busy crewmate's dashboard chat, that message is served first and the running model turn is cancelled. Nothing saves or resumes the cancelled work.
+- **An agent can interrupt others by hand.** `session_broadcast` takes `mode` = `queue` or `steer` (`validation_parts/messaging_session_schemas.py`). The schema comment describes `steer` as "stop, now". `session_queue` lets an agent move its own queued messages earlier "by priority."
+- **No urgency levels on tasks.** I searched the source for urgency and critical settings. The matches were memory-pressure levels, log severity and the auto-nudge wake (`decisions/points/nudge_wake.py`: none / next tick / now). None of them is a task importance level.
+
+**What we can claim:** Crew orders waiting work mostly by arrival, with a person-waiting fast lane and manual interrupts. It has no automatic "most important task first" ranking, it doesn't pause a lower task at its next safe point and hand its slot to a more important one, and it doesn't hand an interrupted agent its saved progress. That is the gap HAMILTON fills.
+
+**What we cannot claim:** that Crew can't interrupt work (it can, by hand: `steer`), or that Crew has no priority at all (starts and a person's messages have one).
+
 ## Not checked
 
-- Whether PR #10521 shipped in the version Tarik has installed (no Crew install here).
 - The changelog of the installed Crew version.
-- Whether any Crew setting lets a user mark a task urgent. Worth one search of the Crew docs "Subagents" and "Task Runner" pages.
+- The Crew docs pages "Subagents" and "Task Runner". The source search found no task urgency setting, but a setting could live in a part I didn't read (for example the bundled Node agent).
+- None of this was tried live. It comes from reading the code.
