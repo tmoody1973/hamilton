@@ -129,6 +129,8 @@ We don't have a recorded case of a property test being the first thing to find a
 
 ## What we would do next
 
+- Build a shared public HAMILTON with sign-up, a board and token per user, and abuse limits. Today the hosted one is a single demo board behind one write token.
+
 - Install the Power in Kiro to prove it loads.
 - Run the spec vs. chat-only comparison on purpose, and record it.
 - Have the agents building HAMILTON check in with HAMILTON, using it on itself.

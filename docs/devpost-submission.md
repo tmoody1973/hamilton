@@ -19,6 +19,25 @@ When your AI agents are all busy and something urgent arrives, HAMILTON puts it 
 - **How we used Kiro:** https://github.com/tmoody1973/hamilton/blob/main/docs/kiro-writeup.md
 - **Video:** (YouTube link)
 
+## Testing instructions (for judges)
+
+Paste this into Devpost's testing instructions field. Replace `<TOKEN>` with the token from `cat ~/.config/hamilton/write-token`. Check that the field is visible to judges only, and rotate the token in Coolify after judging.
+
+> **No login needed to look around:** https://hamilton-green-five.vercel.app (the Mission Desk game, the Referee at `/#/referee`, the "Use it" page at `/#/use`). The live job board for our hosted HAMILTON: https://hamilton-green-five.vercel.app/board/?api=https://hamilton.moodyco.dev
+>
+> **To connect your own Kiro agent to our hosted HAMILTON:**
+> 1. In a Kiro workspace, create `.kiro/settings/mcp.json`:
+>    ```json
+>    { "mcpServers": { "hamilton": { "url": "https://hamilton.moodyco.dev/mcp",
+>        "headers": { "Authorization": "Bearer <TOKEN>" } } } }
+>    ```
+> 2. Add a task (any terminal):
+>    `curl -X POST https://hamilton.moodyco.dev/tasks -H "Authorization: Bearer <TOKEN>" -H "content-type: application/json" -d '{"id":"j1","title":"Write a hello note","priority":"normal"}'`
+> 3. Ask the agent: *"Call where_was_i with agent name Judge, then next_task, do the task, and save_progress with step id done."* Watch the task move on the live board.
+> 4. To see a switch: while it works, add a second task with `"priority":"critical"`. The agent is told "Save your work and switch" at its next save.
+>
+> **Write token:** `<TOKEN>` (judges only). The board clears itself after an hour of no activity. If you prefer, run your own HAMILTON in two minutes: `git clone --recurse-submodules https://github.com/tmoody1973/hamilton && cd hamilton && pnpm install && pnpm hamilton serve`.
+
 ## Inspiration
 
 It's 2 a.m. A developer has left three Kiro agents working on an app. A security fix comes in, and every agent is busy with something routine. Without a scheduler, the fix waits its turn behind thirty other tasks. If an agent crashes halfway through, its replacement starts over and repeats work that was already done.
@@ -88,6 +107,8 @@ Entirely in Kiro, over two days (December 2–3, 2026; every step is in `docs/bu
 The 1969 team's best idea wasn't speed. It was deciding ahead of time what matters most and saving progress so you can recover. That is just as true of AI agent teams. We also learned that reading the real source beats trusting the comments.
 
 ## What's next for HAMILTON
+
+- **A shared public HAMILTON with an account and a board per user.** Today the hosted service at `https://hamilton.moodyco.dev` is one board protected by one write token, meant for our demos and the judges; everyone else runs their own (two minutes, or the Crew app). A real shared service needs sign-up, a separate board and token for each user, and limits against abuse.
 
 - Test other MCP agents (Claude Code, Cursor).
 - Publish the Crew app to the Crew App Store.
