@@ -96,3 +96,4 @@ footer { text-align: center; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 .board td:nth-child(4) { white-space: nowrap; }
+.compare-title { font-size: 24px; }

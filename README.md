@@ -36,6 +36,15 @@ Every alarm is one plain sentence with a level (`noted`, `recovered`, `stopped`)
 
 ## Try it
 
+**Online, no install:** https://hamilton-green-five.vercel.app
+- The Mission Desk game: `/`
+- The Referee: [`/#/referee`](https://hamilton-green-five.vercel.app/#/referee)
+- The job board replaying the recorded demo run (scripted agents): [`/board/`](https://hamilton-green-five.vercel.app/board/?replay=./recordings/app2-demo.json)
+
+These pages need no server. The live HAMILTON service, which agents connect to, runs on your machine (below).
+
+**On your machine:**
+
 Needs Node 22.5 or newer and pnpm.
 
 ```bash

@@ -205,7 +205,7 @@ export function Compare({ on, off }: { on: View; off: View }) {
     return (
       <div className={`compare-col ${hamilton ? "with" : "without"}`}>
         <div className="card-head">
-          <h3>{hamilton ? "With HAMILTON" : "Without HAMILTON"}</h3>
+          <h2 className="compare-title">{hamilton ? "With HAMILTON" : "Without HAMILTON"}</h2>
           <Pill kind={hamilton ? "with" : "without"}>{hamilton ? "Under control" : "Falling behind"}</Pill>
         </div>
         <p className="compare-line"><span className="eyebrow">Security fix</span>{line(v, hamilton)}</p>

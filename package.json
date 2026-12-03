@@ -12,7 +12,8 @@
     "typecheck": "pnpm -r --if-present typecheck",
     "hamilton": "pnpm --filter hamilton-mcp run serve",
     "demo:replay": "pnpm --filter kiro-agents run demo:replay",
-    "build:server": "esbuild packages/hamilton-mcp/src/cli.ts --bundle --platform=node --format=esm --target=node24 --outfile=dist/server/hamilton-server.mjs --banner:js=\"import { createRequire as __hamiltonRequire } from 'node:module'; const require = __hamiltonRequire(import.meta.url);\" --log-level=warning"
+    "build:server": "esbuild packages/hamilton-mcp/src/cli.ts --bundle --platform=node --format=esm --target=node24 --outfile=dist/server/hamilton-server.mjs --banner:js=\"import { createRequire as __hamiltonRequire } from 'node:module'; const require = __hamiltonRequire(import.meta.url);\" --log-level=warning",
+    "build:site": "sh scripts/build-site.sh"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
