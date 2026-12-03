@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hamilton",
+  "version": "0.1.0",
+  "description": "Connects Kiro to a running HAMILTON scheduler: urgent work first, routine work paused with progress saved, crashed agents resume where they left off, plain-English alarms.",
+  "author": { "name": "Tarik Moody" },
+  "keywords": ["hamilton", "scheduler", "next task", "save progress", "where was i", "overload", "apollo"]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hamilton": {
+      "url": "http://localhost:4141/mcp",
+      "autoApprove": ["next_task", "save_progress", "where_was_i", "report_overload"]
+    }
+  }
+}

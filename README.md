@@ -2,40 +2,107 @@
 
 Apollo 11's computer survived overload in 1969. HAMILTON gives AI agent teams the same moves.
 
-When a team of AI agents is buried in work, HAMILTON decides what goes first, pauses low-priority work without losing it, lets a crashed agent resume from saved progress without repeating finished steps, and says what it did in plain English.
-
 > Whatever the load and wherever the crash, the critical job finishes and saved progress is never lost.
+
+When a team of AI agents is buried in work, HAMILTON decides what goes first. It pauses low-priority work without losing it, and lets a crashed agent resume from saved progress without repeating finished steps. It says what it did in plain English, with alarm codes modeled on the 1969 alarm list.
 
 Built for the Kiroween 2026 hackathon (Resurrection category), entirely in Kiro.
 
-## Status
+## The name
 
-Early build. See `HANDOFF.md` for the plan and `docs/build-log.md` for progress.
+Named for Margaret Hamilton (1936–2026). She led the team at the MIT Instrumentation Laboratory that wrote Apollo's on-board flight software, and she is credited with naming the discipline of software engineering. Her team's error detection and recovery is why the 1202 alarms during the Apollo 11 landing did not end it. The recovery included restarts from a safe place and the priority displays: the software dropped lower-priority work and kept the landing going. She died on September 30, 2026. J. Halcombe Laning designed the Executive that scheduled Apollo's jobs. HAMILTON is a tribute and is not affiliated with her family, her company or NASA. Source: [Wikipedia](https://en.wikipedia.org/wiki/Margaret_Hamilton_(software_engineer)).
 
-## Pieces
+## What HAMILTON does
 
-| Piece | Where |
+HAMILTON is a scheduler that agents check in with. It is not a framework you rewrite your code into. Agents call four MCP tools:
+
+| Tool | What the agent is asking |
 | --- | --- |
-| Engine (priority, load shedding, save points, alarms) | `packages/hamilton` |
-| MCP server agents check in with | `packages/hamilton-mcp` |
-| SimSup, the failure injector | `packages/simsup` |
-| Dashboard | `packages/dashboard` |
-| Mission Desk game and Referee | `apps/apollo` |
-| Kiro agents demo | `apps/kiro-agents` |
+| `next_task` | "What should I work on?" |
+| `save_progress` | "I finished this step" (optionally with a git commit) |
+| `where_was_i` | "I just started. Was I in the middle of something?" |
+| `report_overload` | "A service told me *too many requests*." |
 
-## Setup
+From those calls it makes four moves:
+
+- **Urgent work runs first.** When every agent is busy and more important work arrives, the least important running task is paused with its progress saved. Its agent is told "Save your work and switch to Task N", and alarm **1202** fires (recovered). Work that cannot pause anything waits its turn, and HAMILTON says so once per overload. The 1969 Executive did the same for any job request with no free slot.
+- **Crashes lose nothing.** An agent that goes silent has its task held for it. A new session asks "where was I?" and skips every saved step. A step marked done is never run again.
+- **Bad save points are caught.** Each save point is checksummed. One that can't be trusted is dropped, and the task restarts from the last good one. Alarm **1107** fires (recovered).
+- **Rate limits are respected.** An agent told "too many requests" gets no new work for at least 30 seconds. Alarm **1105** fires (noted).
+
+Every alarm is one plain sentence with a level (`noted`, `recovered`, `stopped`) and a "what to do" line. The board lives in SQLite and survives a restart of HAMILTON itself.
+
+**How it fits with Kiro Crew:** Crew already makes extra work wait safely and survives restarts ([docs/crew-check.md](docs/crew-check.md)). HAMILTON adds the part Apollo had: deciding what goes first.
+
+## Try it
+
+Needs Node 22.5 or newer and pnpm.
 
 ```bash
 git clone --recurse-submodules https://github.com/tmoody1973/hamilton.git
 cd hamilton
 pnpm install
-pnpm test
+pnpm test                       # about 240 tests, including property-based tests
 ```
 
-Needs Node 22.5 or newer and pnpm. The `reference/apollo-11` folder is NASA's 1969 source, kept unedited as a git submodule.
+| To see | Run |
+| --- | --- |
+| The Mission Desk game and the Referee | `pnpm --filter apollo dev`, then open http://localhost:5174 (the Referee is at `#/referee`) |
+| HAMILTON's service (MCP at `/mcp`) | `pnpm hamilton serve` → http://localhost:4141 |
+| The job board | `pnpm --filter dashboard dev` (live, or a recorded replay with no server) |
+| Three scripted agents in a crisis | `pnpm demo:replay` (add `--off` for the same run with HAMILTON off) |
+| SimSup's failure scenarios | `pnpm --filter simsup report` → `packages/simsup/report.md` |
+
+### Use it with your own agents
+
+- **Kiro Crew:** install the Crew App, which bundles everything: `kirocrew app install https://github.com/tmoody1973/hamilton-crew-app` ([repo](https://github.com/tmoody1973/hamilton-crew-app)).
+- **Kiro IDE or CLI:** install the Power in [`packages/hamilton-power`](packages/hamilton-power). It provides the MCP entry, the check-in skill and a steering rule.
+- **Any MCP agent:** add `http://localhost:4141/mcp` as a remote MCP server and give the agent the check-in instructions in [`SKILL.md`](apps/crew-app/skills/hamilton-checkin/SKILL.md).
+
+## What's in the repo
+
+| Piece | Where | What it is |
+| --- | --- | --- |
+| Engine | `packages/hamilton` | Plain TypeScript, no AI. Priority, load shedding, save points, alarms. Time is passed in, so tests can replay any moment. |
+| MCP service | `packages/hamilton-mcp` | One shared HTTP service: the four tools, a live event stream, `/urgent`, a git save-point route, and a write token for hosting. |
+| SimSup | `packages/simsup` | The failure injector: 8 attacks (flood, urgent, crash, bad data, bad save, rate limit, killing HAMILTON, all at once) and 9 scenarios, run with HAMILTON on and off. |
+| Dashboard | `packages/dashboard` | The job board: agents, tasks, alarms, the plain-English log and the alarm reference page. |
+| Mission Desk and Referee | `apps/apollo` | App 1. The game, and the Referee (below). |
+| Kiro agents demo | `apps/kiro-agents` | App 2. A sample app with its own `.kiro` folder (check-in steering, MCP entry, hooks), a backlog, and a scripted replay. |
+| Crew App | `apps/crew-app` | HAMILTON packaged for Kiro Crew, published as [hamilton-crew-app](https://github.com/tmoody1973/hamilton-crew-app). |
+| Power | `packages/hamilton-power` | HAMILTON packaged as a Kiro Power. |
+| Apollo source | `reference/apollo-11` | NASA's 1969 source, unedited, as a git submodule. |
+| Spikes | `spikes/` | Throwaway tests (the interrupt line, the emulator). Nothing there ships. |
+| Kiro config | `.kiro/` | Specs, steering, hooks and custom agents used to build all of this. |
+
+## The Mission Desk
+
+You sit at the desk in 1969. Alarm records arrive while the fuel runs down. You decide GO or ABORT with a rulebook, and every call is checked against the rules. A citation checker verifies each record's code, its meaning, and the line it cites in the 1969 alarm list against the real source. The scenario itself is authored, and the screen says so. The end screen shows what you did by hand next to what HAMILTON does automatically.
+
+## The Referee: the real 1969 code checks our work
+
+We ran the unmodified Apollo 11 lunar module software (Luminary 099) in an emulator and overloaded it. It raised a real **1202** by itself, with the job slots visible. The trigger was a flood of key interrupts. Stolen computer time alone never overflowed it, so we don't claim the radar caused it. We recorded 12 runs. The Referee page plays them beside HAMILTON's real engine given the same load as agent tasks, with a scoreboard computed from both:
+
+- All 12 runs match on every decision except one deliberate difference. Apollo's restart cleared some jobs; HAMILTON pauses and saves them instead.
+- The page plays recordings. The emulator (yaAGC/webAGC, GPL) is not in this repo; `spikes/emulator-test/setup.sh` fetches it so anyone can reproduce the recordings.
+- Full method, mistakes and open questions: [spikes/emulator-test/REPORT.md](spikes/emulator-test/REPORT.md).
+
+## Results, and what they are based on
+
+| Claim | Evidence | Kind of agents |
+| --- | --- | --- |
+| The urgent fix finishes in 200 s with HAMILTON vs 640 s without; 0 vs 2 steps redone after the crash | `packages/simsup/report.md` (`app2_demo`) | Scripted (no AI) |
+| A real Kiro agent in Kiro Crew checked in, took a task and saved it done by itself | `docs/build-log.md` | Real Kiro Crew agent |
+| The 1969 software and HAMILTON make the same calls on the recorded overloads, except one difference on purpose | `apps/apollo/referee/comparison.json`, rebuilt and checked by tests | Real 1969 code in an emulator |
+
+Not yet checked: the interrupt line inside the Kiro IDE (`spikes/interrupt-test/`), and a non-Kiro MCP agent. Until those are tested, we don't claim them.
+
+## How it was built
+
+Every behavior started as a spec in `.kiro/specs/`. Each engine promise has a property-based test (fast-check). Steering keeps the promise wording, the honesty rules and the Apollo citations straight. Hooks rerun tests, SimSup and the Referee on save, and block edits to the Apollo source. Two custom agents check the work: `apollo-checker` verifies Apollo claims against the source, and `promise-reviewer` reviews changes against the promise. Every step, including every mistake caught along the way, is in [docs/build-log.md](docs/build-log.md).
 
 ## Credits
 
-Apollo 11 source via [chrislgarry/apollo-11](https://github.com/chrislgarry/apollo-11) (public domain). Not affiliated with NASA. Prior art in agent coordination: Rhizome MCP, Concurrent Agent MCP, agent-tasks. Kiro Crew already handles queueing and restart recovery; HAMILTON adds priority.
+Apollo 11 source via [chrislgarry/apollo-11](https://github.com/chrislgarry/apollo-11) (public domain). The emulator is yaAGC by the Virtual AGC project, run through webAGC (GPL-2.0-or-later, not redistributed here). Not affiliated with NASA. Prior art in agent coordination: Rhizome MCP, Concurrent Agent MCP, agent-tasks. Kiro Crew already handles queueing and restart recovery; HAMILTON adds priority.
 
 License: MIT.
