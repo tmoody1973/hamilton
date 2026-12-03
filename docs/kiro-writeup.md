@@ -112,6 +112,12 @@ We don't have a recorded case of a property test being the first thing to find a
   4. *It hadn't seen a test run.* We ran the full suite.
 
   It also confirmed, with file and line, that the promise wording was unchanged everywhere and that the engine never reads the clock.
+- **Kiro's code reviewer** (built in, not one of ours): we used it on the CLI and the test-failure hook (review `rev-700a46e3`). It works in rounds: we submit the commits, it asks for the repository files it needs, and it returns findings with a severity. We answer each finding (fixed, won't fix, and so on) and resubmit.
+  - *Round 1:* 5 findings, 2 medium and 3 low, none blocking. The two medium ones were real bugs in the hook. A test file that failed to load gave the task a new id on every save, so every save filed another critical task. And if `pnpm` was missing, the hook printed "nullnull" and filed nothing. The three low ones were about the write token: it could go over plain http to another machine, `status` sent it to a page that needs none, and requests had no timeout.
+  - *Round 2:* it confirmed 4 fixes and found 3 more low ones. A test runner that couldn't start was treated as failing tests. A fixed test that broke again was never filed again. A password inside `HAMILTON_URL` could be printed. Writing the test for the last one showed Node's own fetch error also repeats the full URL, password included. The reviewer hadn't flagged that, and we fixed it too.
+  - *Round 3:* see `docs/build-log.md`.
+
+  It complements `promise-reviewer`: Kiro's reviewer is better at general bugs and security in code, and ours knows HAMILTON's promise and honesty rules.
 - **`hamilton-agent-a`, `-b`, `-c`** (in the Crew App): the agents that work under HAMILTON. They use its tools and follow the check-in skill.
 
 ## Kiro Crew app and Kiro Power

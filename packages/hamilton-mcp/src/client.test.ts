@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import fc from "fast-check";
 import { Hamilton, PRIORITIES } from "hamilton";
-import { parseAddArgs, runClient, safeForToken, type ClientEnv } from "./client.js";
+import { parseAddArgs, runClient, safeForToken, shownUrl, type ClientEnv } from "./client.js";
 import { startService, type RunningService } from "./service.js";
 
 const TOKEN = "a-long-enough-test-token-1234";
@@ -66,8 +66,13 @@ describe("hamilton add", () => {
     }) as unknown as typeof fetch;
     const r = await runClient("add", ["x"], { url: "http://203.0.113.5:4141", token: TOKEN, fetch: spy, now: () => 0 });
     expect(r.code).toBe(1);
-    expect(r.out).toContain("Use an https address");
+    expect(r.out).toContain("Use a plain https address");
     expect(seen).toHaveLength(0);
+    const withPassword = await runClient("add", ["x"], { url: "https://me:s3cret@example.com", token: TOKEN, fetch: spy, now: () => 0 });
+    expect(withPassword.code).toBe(1);
+    expect(withPassword.out).not.toContain("s3cret");
+    expect(seen).toHaveLength(0);
+    expect(shownUrl("https://me:s3cret@example.com:8443/mcp")).toBe("https://example.com:8443");
     expect(safeForToken("https://hamilton.moodyco.dev")).toBe(true);
     expect(safeForToken("http://localhost:4141")).toBe(true);
     expect(safeForToken("http://127.0.0.1:4141")).toBe(true);
@@ -83,10 +88,11 @@ describe("hamilton add", () => {
     expect(r.out).toContain("no answer in time");
   });
 
-  it("explains when the service isn't running", async () => {
-    const r = await runClient("add", ["x"], { url: "http://127.0.0.1:1", fetch, now: () => 0 });
+  it("explains when the service isn't running, without printing a password from the URL", async () => {
+    const r = await runClient("status", [], { url: "http://me:s3cret@127.0.0.1:1", fetch, now: () => 0 });
     expect(r.code).toBe(1);
-    expect(r.out).toContain("Can't reach HAMILTON");
+    expect(r.out).toContain("Can't reach HAMILTON at http://127.0.0.1:1");
+    expect(r.out).not.toContain("s3cret");
   });
 
   it("never sends a request for bad arguments (property)", () => {

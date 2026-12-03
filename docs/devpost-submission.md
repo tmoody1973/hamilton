@@ -81,12 +81,13 @@ Entirely in Kiro, over two days (December 2–3, 2026; every step is in `docs/bu
 - a Kiro Crew app and a Kiro Power.
 
 - **Specs:** 13 specs in EARS form. When a requirement changed (Apollo raised 1202 for *any* job with no free slot, not only when something was paused), the spec changed first, and the engine, tests and Referee followed.
-- **Property-based tests:** 22 (fast-check), including the brief's eight promises. We broke the engine on purpose to prove each property catches its bug.
+- **Property-based tests:** 24 (fast-check), including the brief's eight promises. We broke the engine on purpose to prove each property catches its bug.
 - **Steering:** the promise is word-for-word ("never reword"), "never fake a result", and the Apollo map loads only for engine files.
-- **Hooks:** 7. They rerun engine tests, SimSup and the Referee comparison on save, check every Apollo citation, and block edits to the 1969 source. Two more hooks in the sample app carry the interrupt line.
+- **Hooks:** 7. They rerun engine tests, SimSup and the Referee comparison on save, check every Apollo citation, and block edits to the 1969 source. In the sample app, hooks carry the interrupt line, and one more runs the tests on save and files a critical task with `hamilton add` when they fail.
 - **Custom agents:**
   - `apollo-checker` confirmed our Apollo claims line by line.
   - `promise-reviewer` ran in Kiro Crew and returned "fix first". It found a stale test report, a missing property test and a weak guard hook, and we fixed all three.
+- **Kiro's code reviewer:** we ran it on the new CLI and test-failure hook before pushing. It ran in rounds and asked for more repository files when it needed them. Round 1 found 5 issues (2 medium, 3 low, none blocking). The worst was that a test file that fails to load would file a new critical task on every save. Round 2 confirmed the fixes and found 3 more, including that a password inside `HAMILTON_URL` could be printed in an error. While writing the test for that, we found Node's own error text leaked it too, and fixed both. Each round's findings and fixes are in `docs/build-log.md`. Two kinds of review: Kiro's general reviewer for code, and our own `promise-reviewer` for HAMILTON's promise.
 - **MCP:** HAMILTON *is* an MCP server, so any MCP agent can use it with one config entry.
 - **Kiro Crew:** an installable app with HAMILTON's backend, the tools, a check-in skill, three agents, a dashboard page with live warning lights, and a Cmd+K command. It installs straight from GitHub.
   - **Why Crew needs it:** we read the source of Crew 0.14.1. Waiting work runs mostly in arrival order. A person waiting goes first, and an agent can interrupt others by hand with `steer`. But tasks have no importance levels, nothing ranks the most important task first, and an interrupted agent gets no saved progress back. HAMILTON adds exactly that part. Details and file names: `docs/crew-check.md`.

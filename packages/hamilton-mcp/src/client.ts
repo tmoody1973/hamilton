@@ -69,10 +69,20 @@ export function parseAddArgs(args: string[], now: number): AddArgs | { error: st
 export function safeForToken(url: string): boolean {
   try {
     const u = new URL(url);
+    if (u.username || u.password) return false;
     if (u.protocol === "https:") return true;
     return u.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname);
   } catch {
     return false;
+  }
+}
+
+/** The address for messages: scheme, host and port only, so a password in the URL is never printed. */
+export function shownUrl(url: string): string {
+  try {
+    return new URL(url).origin;
+  } catch {
+    return "the HAMILTON_URL address (not a valid URL)";
   }
 }
 
@@ -96,8 +106,12 @@ async function reach<T>(env: ClientEnv, path: string, init?: RequestInit): Promi
     return { status: r.status, body: body as T };
   } catch (e) {
     const err = e as Error;
-    const why = err.name === "TimeoutError" || err.name === "AbortError" ? "no answer in time" : err.message;
-    return { down: `Can't reach HAMILTON at ${env.url} (${why}). Is it running? Start it with: pnpm hamilton serve` };
+    // Node's own error text can repeat the full URL, password included, so strip any "user:pass@".
+    const why =
+      err.name === "TimeoutError" || err.name === "AbortError"
+        ? "no answer in time"
+        : err.message.replace(/\/\/[^/@\s]*@/g, "//");
+    return { down: `Can't reach HAMILTON at ${shownUrl(env.url)} (${why}). Is it running? Start it with: pnpm hamilton serve` };
   }
 }
 
@@ -107,7 +121,7 @@ export async function runAdd(args: string[], env: ClientEnv): Promise<CliOutput>
   if (env.token && !safeForToken(env.url)) {
     return {
       code: 1,
-      out: `Not sent: ${env.url} is plain http to another machine, so the write token could be read on the way. Use an https address.`,
+      out: `Not sent: ${shownUrl(env.url)} is plain http to another machine, or the address holds a password, so the write token could leak. Use a plain https address.`,
     };
   }
   const r = await reach<AddResult>(env, "/tasks", {
