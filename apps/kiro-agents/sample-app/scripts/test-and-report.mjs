@@ -34,6 +34,14 @@ function safeName(name) {
   return `"${clean.length > 60 ? `${clean.slice(0, 57)}...` : clean}"`;
 }
 
+// Never block a save: any surprise prints one line and exits 0.
+const bail = (e) => {
+  console.log(`HAMILTON hook stopped early (${e?.message ?? e}). Nothing filed.`);
+  process.exit(0);
+};
+process.on("uncaughtException", bail);
+process.on("unhandledRejection", bail);
+
 const appDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** The address for messages: scheme, host and port only, so a password in the URL is never printed. */
@@ -51,6 +59,8 @@ const run = spawnSync(process.execPath, ["--test", "--test-reporter=tap", "test/
   encoding: "utf8",
   timeout: 25_000,
   maxBuffer: 16 * 1024 * 1024,
+  // The code under test runs on every save, so it never sees HAMILTON's settings or write token.
+  env: Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("HAMILTON_"))),
 });
 // The test runner itself failed (couldn't start, timed out, too much output, killed).
 // That is not a failing test, so nothing is filed.
@@ -63,12 +73,22 @@ if (run.status === 0) {
   process.exit(0);
 }
 
-/** Failing test names from TAP output: lines like "not ok 3 - rejects an empty password". */
+/**
+ * Failing test names from TAP output (lines like "not ok 3 - rejects an empty password").
+ * Only real tests count. In Node's TAP output a suite's line comes right after its children,
+ * which are indented deeper, so a line whose previous result line is deeper is a suite.
+ * File-level lines (names ending in .js or .mjs) are skipped too.
+ */
 function failingTests(tap) {
   const names = [];
+  let prevIndent = -1;
   for (const line of tap.split("\n")) {
-    const m = /^\s*not ok \d+ - (.+?)\s*(#.*)?$/.exec(line);
-    if (m && !/^test\//.test(m[1])) names.push(m[1]); // skip the per-file summary lines
+    const m = /^(\s*)(not ok|ok) \d+ - (.+?)\s*(#.*)?$/.exec(line);
+    if (!m) continue;
+    const indent = m[1].length;
+    const isSuite = prevIndent > indent;
+    prevIndent = indent;
+    if (m[2] === "not ok" && !isSuite && !/\.m?js$/.test(m[3])) names.push(m[3]);
   }
   return [...new Set(names)];
 }
@@ -83,8 +103,13 @@ const title = `Fix failing tests (${count})${names ? `: ${names}` : ""}${failed.
 const baseId = "fix-tests";
 let id = baseId;
 const board = await fetchJson(`${BASE}/board`, { headers: { accept: "application/json" } });
-if (board?.ok && Array.isArray(board.body?.tasks)) {
-  const ours = board.body.tasks.filter((t) => t.id === baseId || /^fix-tests-\d+$/.test(t.id));
+// Without the board we can't tell an open task from a finished one, so don't guess.
+if (!board?.ok || !Array.isArray(board.body?.tasks)) {
+  console.log(`Tests fail, but HAMILTON's board couldn't be read at ${where}. Nothing filed.`);
+  process.exit(0);
+}
+{
+  const ours = board.body.tasks.filter((t) => typeof t?.id === "string" && (t.id === baseId || /^fix-tests-\d+$/.test(t.id)));
   const open = ours.find((t) => t.status !== "done");
   if (open) {
     console.log(`Already filed as ${open.id}. HAMILTON has it.`);
@@ -108,7 +133,7 @@ if (existsSync(join(repo, "packages", "hamilton-mcp", "src", "cli.ts"))) {
   const said = `${cli.stdout ?? ""}${cli.stderr ?? ""}`.replace(/^>.*\n/gm, "").replace(/.*ELIFECYCLE.*\n?/g, "").trim();
   const hamiltonAnswered = /^(Added task|Not added:|Not sent:|HAMILTON refused|Can't reach HAMILTON)/m.test(said);
   if (!cli.error && hamiltonAnswered) {
-    console.log(said.includes("already on the board") ? `Already filed as ${id}. HAMILTON has it.` : said);
+    console.log(said);
     process.exit(0);
   }
 }
@@ -140,4 +165,4 @@ if (!res) {
 }
 const body = res.body ?? {};
 if (body.ok) console.log(`Filed critical task ${id}: "${title}".`);
-else console.log(body.reason?.includes("already on the board") ? `Already filed as ${id}. HAMILTON has it.` : `Not filed: ${body.reason ?? res.status}`);
+else console.log(`Not filed: ${body.reason ?? res.status}`);

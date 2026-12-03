@@ -11,7 +11,7 @@ if (cmd === "add" || cmd === "status") {
   try {
     result = await runClient(cmd, rest, {
       url: (process.env.HAMILTON_URL ?? "http://localhost:4141").replace(/\/+$/, ""),
-      ...(process.env.HAMILTON_TOKEN ? { token: process.env.HAMILTON_TOKEN } : {}),
+      ...(process.env.HAMILTON_TOKEN?.trim() ? { token: process.env.HAMILTON_TOKEN.trim() } : {}),
       fetch,
       now: Date.now,
     });

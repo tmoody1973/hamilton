@@ -151,6 +151,21 @@ export async function runAdd(args: string[], env: ClientEnv): Promise<CliOutput>
   return { code: 0, out: `Added task ${t.id} "${t.title}" as ${PRIORITY_WORDS[t.priority]}. ${where}` };
 }
 
+/**
+ * Text from the board, safe for a terminal. Anyone who can add a task sets its title, so
+ * control characters (including the escape codes that can rewrite a terminal) become spaces.
+ */
+export function clean(text: unknown): string {
+  return String(text ?? "").replace(/[\u0000-\u001f\u007f-\u009f]/g, " ");
+}
+
+/** Does this reply look like HAMILTON's board? */
+export function looksLikeBoard(b: unknown): b is Board {
+  if (typeof b !== "object" || b === null) return false;
+  const x = b as Record<string, unknown>;
+  return Array.isArray(x.tasks) && Array.isArray(x.agents) && Array.isArray(x.alarms) && typeof x.capacity === "number";
+}
+
 /** The board in plain English, for a terminal. */
 export function formatStatus(b: Board): string {
   const lines: string[] = [];
@@ -165,8 +180,8 @@ export function formatStatus(b: Board): string {
   lines.push("Working now:");
   if (running.length === 0) lines.push("  nobody");
   for (const t of running) {
-    const step = t.savePoint ? `, last saved: ${t.savePoint.stepName}` : "";
-    lines.push(`  ${t.owner}: ${t.id} "${t.title}" (${PRIORITY_WORDS[t.priority]}${step})`);
+    const step = t.savePoint ? `, last saved: ${clean(t.savePoint.stepName)}` : "";
+    lines.push(`  ${clean(t.owner)}: ${clean(t.id)} "${clean(t.title)}" (${clean(PRIORITY_WORDS[t.priority])}${step})`);
   }
   lines.push("");
   lines.push("Next in line:");
@@ -174,11 +189,11 @@ export function formatStatus(b: Board): string {
   for (const t of lineUp) {
     const note =
       t.status === "paused"
-        ? `paused, resumes from "${t.savePoint?.stepName ?? "the start"}"`
+        ? `paused, resumes from "${clean(t.savePoint?.stepName ?? "the start")}"`
         : t.status === "held"
-          ? `held after ${t.lastOwner ?? "its agent"} went silent, progress saved`
+          ? `held after ${clean(t.lastOwner ?? "its agent")} went silent, progress saved`
           : "waiting";
-    lines.push(`  ${t.id} "${t.title}" (${PRIORITY_WORDS[t.priority]}, ${note})`);
+    lines.push(`  ${clean(t.id)} "${clean(t.title)}" (${clean(PRIORITY_WORDS[t.priority])}, ${note})`);
   }
   lines.push("");
   lines.push(`Done: ${done}.`);
@@ -186,7 +201,7 @@ export function formatStatus(b: Board): string {
   if (recent.length > 0) {
     lines.push("");
     lines.push("Latest alarms:");
-    for (const a of recent) lines.push(`  ${a.display}: ${a.sentence}`);
+    for (const a of recent) lines.push(`  ${clean(a.display)}: ${clean(a.sentence)}`);
   }
   return lines.join("\n");
 }
@@ -195,8 +210,9 @@ export async function runStatus(env: ClientEnv): Promise<CliOutput> {
   // Reading the board is open, so the token is never sent here.
   const r = await reach<Board>(env, "/board", { headers: { accept: "application/json" } });
   if ("down" in r) return { code: 1, out: r.down };
-  if (r.status !== 200 || typeof r.body !== "object" || r.body === null) {
-    return { code: 1, out: `HAMILTON answered ${r.status} for the board.` };
+  if (r.status !== 200) return { code: 1, out: `HAMILTON answered ${r.status} for the board.` };
+  if (!looksLikeBoard(r.body)) {
+    return { code: 1, out: `${shownUrl(env.url)} answered, but that doesn't look like HAMILTON's board.` };
   }
   return { code: 0, out: formatStatus(r.body) };
 }

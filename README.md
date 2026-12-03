@@ -150,7 +150,7 @@ How it compares, from the vendors' own docs (checked Dec 3, 2026):
 
 ## How it was built
 
-Every behavior started as a spec in `.kiro/specs/`. Each engine promise has a property-based test (fast-check). Steering keeps the promise wording, the honesty rules and the Apollo citations straight. Hooks rerun tests, SimSup and the Referee on save, and block edits to the Apollo source. Two custom agents check the work: `apollo-checker` verifies Apollo claims against the source, and `promise-reviewer` reviews changes against the promise. Kiro's built-in code reviewer checked the CLI and the test-failure hook before they were pushed. Over three rounds it found 15 issues, none blocking, and we fixed all of them; details are in [docs/kiro-writeup.md](docs/kiro-writeup.md). Every step, including every mistake caught along the way, is in [docs/build-log.md](docs/build-log.md).
+Every behavior started as a spec in `.kiro/specs/`. Each engine promise has a property-based test (fast-check). Steering keeps the promise wording, the honesty rules and the Apollo citations straight. Hooks rerun tests, SimSup and the Referee on save, and block edits to the Apollo source. Two custom agents check the work: `apollo-checker` verifies Apollo claims against the source, and `promise-reviewer` reviews changes against the promise. Kiro's built-in code reviewer checked the CLI and the test-failure hook before they were pushed. Over three rounds and a fresh review it found 22 issues, none blocking, and we fixed all of them; details are in [docs/kiro-writeup.md](docs/kiro-writeup.md). Every step, including every mistake caught along the way, is in [docs/build-log.md](docs/build-log.md).
 
 ## Pre-existing code and assets
 

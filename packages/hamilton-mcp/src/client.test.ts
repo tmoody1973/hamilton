@@ -141,6 +141,22 @@ describe("hamilton status", () => {
     expect(sent).toEqual([null]);
   });
 
+  it("strips terminal escape codes from task titles", async () => {
+    await boot();
+    h!.addTask({ id: "e1", title: "Looks fine\u001b]0;pwned\u0007\u001b[2J", priority: "normal" }, 0);
+    const r = await runClient("status", [], env());
+    expect(r.code).toBe(0);
+    expect(r.out).not.toMatch(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f]/);
+    expect(r.out).toContain("Looks fine");
+  });
+
+  it("says plainly when the reply isn't HAMILTON's board", async () => {
+    const other = (async () => new Response("{}")) as unknown as typeof fetch;
+    const r = await runClient("status", [], { url: "http://127.0.0.1:4141", fetch: other, now: () => 0 });
+    expect(r.code).toBe(1);
+    expect(r.out).toContain("doesn't look like HAMILTON's board");
+  });
+
   it("works without the token on a protected service, because reading is open", async () => {
     await boot(TOKEN);
     const r = await runClient("status", [], env());
