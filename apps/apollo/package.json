@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest --run --passWithNoTests",
     "typecheck": "tsc -p tsconfig.json",
-    "check-shift": "tsx src/shift/check-cli.ts"
+    "check-shift": "tsx src/shift/check-cli.ts",
+    "referee:build": "tsx src/referee/build-comparison.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

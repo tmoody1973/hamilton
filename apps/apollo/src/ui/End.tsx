@@ -84,6 +84,7 @@ export function EndScreen({ shift, state, replayUrl = DEFAULT_REPLAY_URL, onAgai
         </p>
         <p className="end-actions">
           <a className="sign-btn start link-btn" href={replayUrl}>NOW WATCH HAMILTON DO IT</a>
+          <a className="key again link-btn" href="#/referee">SEE THE REAL 1969 CODE CHECK HAMILTON</a>
           <button type="button" className="key again" onClick={onAgain}>PLAY AGAIN</button>
         </p>
       </div>

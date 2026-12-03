@@ -1,10 +1,17 @@
-import { StrictMode } from "react";
+import { StrictMode, Suspense, lazy, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./ui/App.js";
 import "./ui/styles.css";
-
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+// The Referee is a separate page at #/referee, loaded only when asked for (it carries the recorded emulator runs).
+const Referee = lazy(() => import("./referee/Referee.js"));
+function Root() {
+  const [hash, setHash] = useState(location.hash);
+  useEffect(() => {
+    const on = () => setHash(location.hash);
+    window.addEventListener("hashchange", on);
+    return () => window.removeEventListener("hashchange", on);
+  }, []);
+  if (hash.startsWith("#/referee")) return <Suspense fallback={<p>Loading the recordings…</p>}><Referee /></Suspense>;
+  return <App />;
+}
+createRoot(document.getElementById("root")!).render(<StrictMode><Root /></StrictMode>);
