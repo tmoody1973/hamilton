@@ -330,3 +330,5 @@ main { display: flex; flex-direction: column; gap: 18px; outline: none; }
 .clip figcaption { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .clip figcaption .note { color: #c7d3c9; font-size: 12px; }
 .clip-play { color: var(--ink); }
+.radio-real p { margin: 0 0 4px; font-size: 15px; line-height: 1.45; }
+.radio-real footer { font-size: 12px; }

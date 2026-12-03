@@ -3,7 +3,7 @@
 // published by the Apollo Lunar Surface Journal (a11a1023114-4746.mp3). Cut and level-matched for this game.
 // Captions are NASA's corrected transcript, from the same journal page. They are always shown, sound or no sound.
 export interface Clip {
-  id: "alarm1202" | "goOnThatAlarm" | "eagleHasLanded";
+  id: "alarm1202" | "alarm1201" | "goOnThatAlarm" | "eagleHasLanded";
   src: string;
   /** Mission time (ground elapsed time) of the first line. */
   get: string;
@@ -21,6 +21,16 @@ export const CLIPS: Record<Clip["id"], Clip> = {
       { who: "Armstrong", said: "It's a 1202." },
     ],
   },
+  alarm1201: {
+    id: "alarm1201",
+    src: "./audio/apollo11-1201.mp3",
+    get: "102:42:19",
+    lines: [
+      { who: "Aldrin", said: "Program alarm… 1201." },
+      { who: "Armstrong", said: "1201." },
+      { who: "Houston (Charlie Duke)", said: "Roger. 1201 alarm. We're Go. Same type. We're Go." },
+    ],
+  },
   goOnThatAlarm: {
     id: "goOnThatAlarm",
     src: "./audio/apollo11-go-on-that-alarm.mp3",
@@ -34,6 +44,11 @@ export const CLIPS: Record<Clip["id"], Clip> = {
     lines: [{ who: "Armstrong", said: "…Tranquility Base here. The Eagle has landed." }],
   },
 };
+
+/** The alarms that really sounded during the Apollo 11 landing, and their real recording. Other codes have none. */
+export function realClipFor(code: number): Clip["id"] | null {
+  return code === 1202 ? "alarm1202" : code === 1201 ? "alarm1201" : null;
+}
 
 export const CLIP_CREDIT =
   "Audio: NASA, Apollo 11 Public Affairs loop, public domain. Clip courtesy John Stoll (NASA Johnson), via the Apollo Lunar Surface Journal.";

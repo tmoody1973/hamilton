@@ -47,6 +47,7 @@ About 330 words of voice-over, roughly 2:20 at a calm pace, leaving room for the
 | --- | --- | --- |
 | `apollo11-descent-a.mp4`, `apollo11-descent-b.mp4` | 8 s each, silent, from the 16 mm descent film | NASA. Synchronized and composited by René and Jonathan Cantin for the Apollo Lunar Surface Journal. Public domain (Wikimedia Commons, "AP11 FINAL APPROACH.ogv"). |
 | `apollo11-1202.mp3` | "Program alarm." / "It's looking good to us. Over." / "It's a 1202." (102:38:26) | NASA Public Affairs loop, public domain. Clip courtesy John Stoll (NASA Johnson), via the Apollo Lunar Surface Journal. |
+| `apollo11-1201.mp3` | Aldrin: "Program alarm… 1201." / Armstrong: "1201." / Houston: "Roger. 1201 alarm. We're Go. Same type. We're Go." (102:42:19) | Same |
 | `apollo11-go-on-that-alarm.mp3` | "Roger. We got you… We're Go on that alarm." (102:38:53) | Same |
 | `apollo11-eagle-has-landed.mp3` | "…Tranquility Base here. The Eagle has landed." (102:45:58) | Same |
 | Margaret Hamilton photo | `apps/apollo/public/about/hamilton-listings.jpg` | Draper Laboratory, 1969; restored by Adam Cuerden. Public domain. |

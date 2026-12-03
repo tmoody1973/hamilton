@@ -6,6 +6,7 @@ import { CHECK_NAMES, FINDINGS, type CheckName, type Finding, type Shift, type S
 import { fmtClock, fmtNumber, fmtSigned } from "./format.js";
 import { RestartNote } from "./Restart.js";
 import { Dsky } from "./Dsky.js";
+import { CLIPS, CLIP_CREDIT, playClip, realClipFor } from "./clips.js";
 import type { Key } from "../desk/keypad.js";
 import { PLAIN_ALARM, PLAIN_CHECK, PLAIN_LEVEL, PLAIN_MARK, PLAIN_SET_BY, quickRules } from "../desk/plain.js";
 
@@ -128,15 +129,33 @@ export function Instruments({ shift, state, sound, onSound, onKey }: { shift: Sh
         )}
       </div>
       <h3 className="label voice-title">VOICE LOOP / CAPCOM</h3>
-      <blockquote className="radio">
-        &ldquo;{record.radio}&rdquo;
-        <footer>Authored radio text</footer>
-      </blockquote>
+      {(() => {
+        const real = realClipFor(record.code);
+        if (!real || state.readout.stage !== "shown") {
+          return (
+            <blockquote className="radio">
+              &ldquo;{record.radio}&rdquo;
+              <footer>{real ? "Authored radio text · read the alarm to hear the real 1969 call" : "Authored radio text (no recording: this alarm did not sound on Apollo 11)"}</footer>
+            </blockquote>
+          );
+        }
+        const c = CLIPS[real];
+        return (
+          <blockquote className="radio radio-real">
+            {c.lines.map((l, i) => <p key={i}><b>{l.who}:</b> &ldquo;{l.said}&rdquo;</p>)}
+            <footer>
+              Real Apollo 11 recording, mission time {c.get}.{" "}
+              <button type="button" className="linkish" onClick={() => playClip(real)}>▶ Play</button>
+              <span className="note"> {CLIP_CREDIT}</span>
+            </footer>
+          </blockquote>
+        );
+      })()}
       <div className="voice">
         <button type="button" className="key key-sm" aria-pressed={sound} onClick={onSound} aria-label={sound ? "Sound is on. Turn sound off" : "Sound is off. Turn sound on"}>
           {sound ? "◖)))" : "◖"}
         </button>
-        <p className="label">VOICE LOOP<br /><span className="note">Audio {sound ? "on" : "optional"} · captions on</span></p>
+        <p className="label">SOUND<br /><span className="note">{sound ? "On: tones and real Apollo 11 audio" : "Off · turn on for tones and real Apollo 11 audio"} · captions always on</span></p>
       </div>
     </aside>
   );

@@ -26,3 +26,12 @@ describe("Apollo 11 voice clips", () => {
     expect(CLIPS.eagleHasLanded.lines[0]!.said).toContain("The Eagle has landed.");
   });
 });
+
+describe("real recordings in the voice loop", () => {
+  it("exist only for the alarms that sounded during the Apollo 11 landing", async () => {
+    const { realClipFor } = await import("./clips.js");
+    expect(realClipFor(1202)).toBe("alarm1202");
+    expect(realClipFor(1201)).toBe("alarm1201");
+    for (const code of [1203, 1204, 1105, 1107]) expect(realClipFor(code)).toBeNull();
+  });
+});

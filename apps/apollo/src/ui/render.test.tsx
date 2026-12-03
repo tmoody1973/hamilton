@@ -38,10 +38,15 @@ describe("the desk screen", () => {
     expect(html).toContain("https://github.com/chrislgarry/apollo-11/blob/e7576d5/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L967");
   });
 
-  it("labels what is authored", () => {
-    const html = grid() + renderToString(<TopStrip shift={SHIFT_01} state={started} />);
-    expect(html).toContain("Authored radio text");
-    expect(html).toContain("Illustrative mission telemetry");
+  it("labels what is authored, and what is a real 1969 recording", () => {
+    // Record 3 is a 1105, which did not sound on Apollo 11: its radio line is authored.
+    const r3 = grid(toRecord(2)) + renderToString(<TopStrip shift={SHIFT_01} state={started} />);
+    expect(r3).toContain("Authored radio text");
+    expect(r3).toContain("Illustrative mission telemetry");
+    // Record 1 is a 1202: once read, the voice loop shows NASA's transcript of the real call.
+    const r1 = grid().replace(/<!-- -->/g, "");
+    expect(r1).toContain("Real Apollo 11 recording, mission time 102:38:26");
+    expect(r1).toContain("It&#x27;s a 1202.");
   });
 
   it("says which checks are not available before they are pressed, and disables them", () => {

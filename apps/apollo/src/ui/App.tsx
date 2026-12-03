@@ -8,7 +8,7 @@ import { Grid } from "./Grid.js";
 import { Bottom, Header, TopStrip } from "./Panels.js";
 import { beep } from "./sound.js";
 import { ClipCaption } from "./ClipCaption.js";
-import { playClip, setSoundPref, soundPref } from "./clips.js";
+import { playClip, realClipFor, setSoundPref, soundPref } from "./clips.js";
 import { useDesk } from "./useDesk.js";
 import { COACH_STEPS, coachHint, coachIndex, practiceShift } from "../desk/coach.js";
 import { HowItWorks } from "./HowItWorks.js";
@@ -88,6 +88,12 @@ export function Desk({ shift, practice = false, autoStart = false, onPracticeDon
   }, [target]);
   const [sound, setSoundState] = useState(soundPref);
   const setSound = (on: boolean) => { setSoundPref(on); setSoundState(on); };
+  // When the player reads a 1202 or 1201 on the DSKY, the real 1969 call plays (sound on only), as the crew called it out after reading.
+  useEffect(() => {
+    if (!sound || state.phase !== "review" || state.readout.stage !== "shown") return;
+    const real = realClipFor(shift.records[state.index]!.code);
+    if (real) playClip(real);
+  }, [state.readout.stage, state.index]); // eslint-disable-line react-hooks/exhaustive-deps
   // The real recordings play only when the sound switch is on. Their transcripts are always on screen.
   useEffect(() => {
     if (!sound || state.phase !== "ended") return;
