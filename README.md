@@ -102,6 +102,15 @@ Not yet checked: the interrupt-line hooks inside the Kiro IDE (`spikes/interrupt
 
 Every behavior started as a spec in `.kiro/specs/`. Each engine promise has a property-based test (fast-check). Steering keeps the promise wording, the honesty rules and the Apollo citations straight. Hooks rerun tests, SimSup and the Referee on save, and block edits to the Apollo source. Two custom agents check the work: `apollo-checker` verifies Apollo claims against the source, and `promise-reviewer` reviews changes against the promise. Every step, including every mistake caught along the way, is in [docs/build-log.md](docs/build-log.md).
 
+## Pre-existing code and assets
+
+Everything in this repo was written from December 2, 2026, inside the Kiroween submission period. The exceptions:
+
+- **Apollo 11 flight software** (`reference/apollo-11`): the 1969 Luminary 099 and Comanche 055 source, public domain, included unedited as a git submodule of [chrislgarry/apollo-11](https://github.com/chrislgarry/apollo-11). HAMILTON reads it and cites it but does not run it.
+- **The emulator** used for the Referee recordings: yaAGC (Virtual AGC project) through webAGC, GPL-2.0-or-later. It is *not* in this repo. `spikes/emulator-test/setup.sh` downloads it into an ignored folder. Only the recordings it produced are committed (`apps/apollo/referee/emulator-runs.json`).
+- **Open-source packages** installed through npm and listed in each `package.json`: the official MCP TypeScript SDK, React, Vite, Vitest, fast-check and esbuild, among others. The Crew App's `backend/hamilton-server.mjs` bundles the SDK and its dependencies (MIT).
+- **The planning pack**: `HANDOFF.md`, `docs/brief.md`, `docs/kiro-prompts.md`, `docs/video-plan.md` and the mockups in `docs/mockups/`. These were written before coding started and are in the first commit (December 2, 2026). They are plans and pictures, not code.
+
 ## Credits
 
 Apollo 11 source via [chrislgarry/apollo-11](https://github.com/chrislgarry/apollo-11) (public domain). The emulator is yaAGC by the Virtual AGC project, run through webAGC (GPL-2.0-or-later, not redistributed here). Not affiliated with NASA. Prior art in agent coordination: Rhizome MCP, Concurrent Agent MCP, agent-tasks. Kiro Crew already handles queueing and restart recovery; HAMILTON adds priority.
