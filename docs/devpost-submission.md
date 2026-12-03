@@ -80,10 +80,10 @@ Entirely in Kiro, over two days (December 2–3, 2026; every step is in `docs/bu
 - the Mission Desk and Referee;
 - a Kiro Crew app and a Kiro Power.
 
-- **Specs:** 13 specs in EARS form. When a requirement changed (Apollo raised 1202 for *any* job with no free slot, not only when something was paused), the spec changed first, and the engine, tests and Referee followed.
+- **Specs:** 15 specs in EARS form. When a requirement changed (Apollo raised 1202 for *any* job with no free slot, not only when something was paused), the spec changed first, and the engine, tests and Referee followed.
 - **Property-based tests:** 24 (fast-check), including the brief's eight promises. We broke the engine on purpose to prove each property catches its bug.
 - **Steering:** the promise is word-for-word ("never reword"), "never fake a result", and the Apollo map loads only for engine files.
-- **Hooks:** 7. They rerun engine tests, SimSup and the Referee comparison on save, check every Apollo citation, and block edits to the 1969 source. In the sample app, hooks carry the interrupt line, and one more runs the tests on save and files a critical task with `hamilton add` when they fail.
+- **Hooks:** 9 (5 in the repo, 4 in the sample app). They rerun engine tests, SimSup and the Referee comparison on save, check every Apollo citation, and block edits to the 1969 source. In the sample app, hooks carry the interrupt line, and one more runs the tests on save and files a critical task with `hamilton add` when they fail.
 - **Custom agents:**
   - `apollo-checker` confirmed our Apollo claims line by line.
   - `promise-reviewer` ran in Kiro Crew and returned "fix first". It found a stale test report, a missing property test and a weak guard hook, and we fixed all three.

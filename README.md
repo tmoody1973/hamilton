@@ -59,7 +59,7 @@ Needs Node 22.5 or newer and pnpm.
 git clone --recurse-submodules https://github.com/tmoody1973/hamilton.git
 cd hamilton
 pnpm install
-pnpm test                       # about 290 tests, including 24 property-based tests
+pnpm test                       # about 310 tests, including 24 property-based tests
 ```
 
 | To see | Run |

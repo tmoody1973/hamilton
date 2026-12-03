@@ -1,45 +1,49 @@
-# HAMILTON: video script (target 2:50, hard limit 3:00)
+# HAMILTON: video script (target 2:55, hard limit 3:00)
 
-Replaces the old `docs/video-plan.md`, which was written before the build and claims things we did not do (for example, "the actual software… running now"; the Referee plays recordings).
+Rewritten Dec 3, 2026, for the finished build: the front door, `hamilton add` on camera, the real Crew switch, the Referee with its Lineage panel, and the Kiro code reviewer.
 
 **The story in one line:** lead with the human moment, show the real thing happening, and use Apollo as proof, not as the pitch.
 
-- **The user:** a developer running three Kiro agents overnight.
-- **The claim, kept honest:** a scheduling layer for agent teams. When everyone is busy and something urgent arrives, it goes first, and nothing already done is lost.
+- **Who it's for:** a developer running three Kiro agents overnight.
+- **The problem:** urgent work arrives while every agent is busy. It waits in line, and an agent that crashes starts over.
+- **What HAMILTON does:** urgent work goes first, less important work is paused with its progress saved, and every alarm is explained in plain English.
 - **Why Resurrection:** we ran the original 1969 code and checked HAMILTON against it.
 
-Rules: under 3:00, public on YouTube, shows the project running, no music, NASA material only (public domain). Every scripted or recorded scene gets its caption on screen.
+Rules: under 3:00, public on YouTube, shows the project working, no music, NASA material only (public domain). Every scripted or recorded scene gets its caption on screen.
 
 | Time | On screen | Voice-over | Sound / caption |
 | --- | --- | --- | --- |
-| 0:00–0:14 | Job board replay at `/board/`, **Without HAMILTON** panel. Zoom on "Task 13 is still waiting, behind … other tasks". | "It's 2 a.m. You left three AI agents working on your app. A security fix comes in, and every agent is busy. Without HAMILTON, the fix waits behind thirty routine tasks." | Caption: "Recorded demo · scripted agents" |
-| 0:14–0:26 | Same replay, **With HAMILTON** panel. The 1202 alarm banner: "Agent C will pause 'Update the README' (progress saved)". | "With HAMILTON, the least important task is paused with its progress saved, and the fix starts at once. It's done in 200 seconds instead of 640, and nothing is lost." | Same caption |
-| 0:26–0:48 | `apollo11-descent-a.mp4`, then `apollo11-descent-b.mp4` (the West crater label is accurate). Then the photo of Margaret Hamilton beside the listings. | "Margaret Hamilton's team solved this in 1969. Minutes before Apollo 11 landed, its computer was overloaded…" (pause for the clip) "…and her software dropped the less important jobs and kept steering." | Play `apollo11-1202.mp3` under the film: "Program alarm." / "It's a 1202." Caption: "NASA 16 mm descent film and air-to-ground audio, July 20, 1969. Public domain." |
-| 0:48–1:25 | **The real switch, in Kiro Crew.** Terminal: `sh apps/crew-app/scripts/stage-switch-demo.sh`. Crew chat with `hamilton-agent-a`. Show the `save_progress` answer "Save your work and switch to Task 13", the agent switching, the Crew HAMILTON page with the **1202 FULL** light, then the agent resuming and skipping its saved step. Speed up 2–4× with a clock in the corner. | "This is a real Kiro agent, running in Kiro Crew. Its instructions never mention the urgent task. It saves a step, and HAMILTON's answer tells it to switch. It does the fix, then picks its old task back up, skipping the step it already saved." | Caption: "Real Kiro Crew agent · sped up 3×" |
-| 1:25–1:38 | Kiro IDE: the Test 1 stop hook. The agent says it's done, then keeps going: "telling me to save work and switch to Task 13." | "The same message reaches an agent in the Kiro IDE, through a hook that fires when it tries to stop." | Caption: "Kiro IDE · Stop hook" |
-| 1:38–2:00 | **Proof: the Referee** at `/#/referee`. Slide to the flood rate, play, the alarm register shows 01202, then the scoreboard: "4 of 5 decisions match, 1 differs on purpose". | "Is that really what Apollo did? We ran the real Apollo 11 lander software in an emulator and overloaded it until it raised its own 1202. Then we scored HAMILTON against it. Every call matches, except one difference on purpose: Apollo threw cleared work away. HAMILTON saves it." | Caption: "Recorded runs of Luminary 099 in an emulator. The 1202 came from a flood of key presses, not the radar." |
-| 2:00–2:14 | **The Mission Desk**: the PROG light, keying VERB 0 5 NOUN 0 9 ENTR on the DSKY, 01202 in green, then GO. | "You can try the 1969 job yourself. Read the alarm the way the crew did, and make the call." | Play `apollo11-go-on-that-alarm.mp3`: "We're Go on that alarm." Caption: "Authored training shift · NASA audio" |
-| 2:14–2:42 | **Built with Kiro.** Quick cuts, about 4 s each: (1) a spec's EARS requirements beside the property test that enforces them; (2) steering, `product.md` with "never fake a result"; (3) a hook firing on save and the Apollo guard blocking an edit; (4) the `promise-reviewer` custom agent saying "fix first", and the bug it caught; (5) `kirocrew app install …hamilton-crew-app`. | "Kiro built every piece. Each rule started as a spec, enforced by 22 property tests. Steering kept us honest, hooks reran the 1969 comparison on every save, and a custom reviewer agent caught our own mistakes before they shipped. And it installs into Kiro Crew as an app." | Caption: "13 specs · 22 property tests · 7 hooks · 2 custom agents" |
-| 2:42–2:55 | Margaret Hamilton photo again, then the end card: site URL, `github.com/tmoody1973/hamilton`, Crew App repo. | "HAMILTON is named for Margaret Hamilton, who coined the term software engineering. She died this September. Her moves now work for AI agent teams." | Play `apollo11-eagle-has-landed.mp3` quietly under the end card. |
+| 0:00–0:18 | **The front door** (`/`): headline, then the story box. Cut to the job board replay, **Without HAMILTON** panel: "Task 13 is still waiting, behind … other tasks". | "You're running three Kiro agents overnight. One is halfway through a routine refactor when a security fix comes in, and every agent is busy. Without a scheduler, the fix waits in line behind thirty routine tasks." | Caption on the board: "Recorded demo · scripted agents" |
+| 0:18–0:38 | `apollo11-descent-a.mp4`, then `-b.mp4`. Then the photo of Margaret Hamilton beside the listings. | "Margaret Hamilton's team met this problem in 1969. Minutes before Apollo 11 landed, its computer was overloaded…" (pause for the clip) "…and her software kept the most important jobs running, dropped the rest, and the landing went on." | `apollo11-1202.mp3` under the film: "Program alarm." / "It's a 1202." Caption: "NASA 16 mm descent film and air-to-ground audio, July 20, 1969. Public domain." |
+| 0:38–0:55 | **The fix arrives, for real.** Terminal beside the Crew HAMILTON page. Type `hamilton add "URGENT: …" --priority critical --id 13`. The answer: "Every agent is busy, so it goes to Agent A at its next check-in…". The **1202** light comes on. Then `hamilton status`. | "This is HAMILTON. The fix comes in from a terminal. Every agent is busy, so HAMILTON raises a 1202, and tells us in plain English what happens next: Agent A's routine task will be paused, with its progress saved." | Caption: "Real HAMILTON, running in Kiro Crew" |
+| 0:55–1:28 | **The real switch.** Crew chat with `hamilton-agent-a`. Its `save_progress` answer says "Save your work and switch to Task 13". The agent writes the fix, then picks up its old task and skips the step it saved. Speed up 2–4× with a clock in the corner. | "This is a real Kiro agent. Its instructions never mention the fix. It saves a step, and HAMILTON's answer tells it to switch. It does the fix, then goes back to its old task and skips the step it already saved. Nothing ran twice." | Caption: "Real Kiro Crew agent · sped up 3×" |
+| 1:28–1:42 | **A crash.** Board replay at the crash: Agent C's ghost card "Waiting to resume", then a new session resumes after "tests written". Then the **With HAMILTON** panel: the fix done in 200 s. | "And when an agent crashes, its progress is saved. A new session asks HAMILTON where it was and carries on. In our demo run, the fix is done in 200 seconds instead of 640, and no finished step is repeated." | Caption: "Recorded demo · scripted agents" |
+| 1:42–2:04 | **Proof: the Referee** (`/#/referee`). Hold on "What this page is for" for a beat. Press Play: the alarm register shows 01202, then the scoreboard. Scroll to the **Lineage panel**: `CCS NEWJOB … SEE IF A JOB OF HIGHER PRIORITY IS PRESENT, AND IF SO, CHANGE JOBS.` | "Is that really what Apollo did? We overloaded the real Apollo 11 lander software in an emulator until it raised its own 1202, and scored HAMILTON against it. Every call matches but one, which differs on purpose: Apollo threw cleared work away, and HAMILTON saves it. And each rule points to the exact 1969 line it comes from." | Caption: "Recorded runs of Luminary 099 in an emulator. The 1202 came from a flood of key presses, not the radar." |
+| 2:04–2:12 | **The Mission Desk** (`/#/desk`): the PROG light, VERB 0 5 NOUN 0 9 ENTR, 01202, then GO. | "You can try the 1969 job yourself." | `apollo11-go-on-that-alarm.mp3`: "We're Go on that alarm." Caption: "Authored training shift · NASA audio" |
+| 2:12–2:36 | **Built with Kiro.** Quick cuts, about 4 s each: (1) a spec's requirements beside the property test that enforces it; (2) steering `product.md`, "Never fake a result"; (3) the sample app's hook filing a critical task when a test fails; (4) Kiro's code reviewer findings card, then `promise-reviewer` saying "fix first"; (5) `kirocrew app install …hamilton-crew-app`. | "Kiro built every piece. Each rule started as a spec, enforced by property tests. Steering kept us honest. Hooks rerun the 1969 comparison on every save, and file failing tests as urgent work. Kiro's code reviewer found twenty-two issues in our new code, and we fixed every one. And it installs into Kiro Crew as an app." | Caption: "15 specs · 24 property tests · 9 hooks · 2 custom agents + Kiro's code reviewer" |
+| 2:36–2:55 | Margaret Hamilton photo, then the end card: the promise, the site URL, `github.com/tmoody1973/hamilton`, the Crew app repo. | "If you run AI agents, HAMILTON makes sure the urgent job finishes and finished work is never lost. It's named for Margaret Hamilton, who's credited with naming software engineering. She died this September. Her moves now work for AI agent teams." | `apollo11-eagle-has-landed.mp3` quietly under the end card. End card text: "Whatever the load and wherever the crash, the critical job finishes and saved progress is never lost." |
 
-About 330 words of voice-over, roughly 2:20 at a calm pace, leaving room for the clips.
+About 380 words of voice-over, roughly 2:35 at a calm pace, leaving room for the clips. If it runs long, cut the Mission Desk scene first, then shorten "Built with Kiro" to three cuts.
 
 ## What to record, in order
 
-1. **The board replay:** open `https://hamilton-green-five.vercel.app/board/?replay=./recordings/app2-demo.json`. Record the Without and With panels. Use the slider to land on the moment the fix arrives.
-2. **The Crew switch:** with Kiro Crew running and the HAMILTON app enabled:
-   - Run `sh apps/crew-app/scripts/stage-switch-demo.sh` and copy the prompt it prints.
-   - Open a chat with `hamilton-agent-a` in an empty folder, paste the prompt, and record the chat beside the HAMILTON page.
+1. **The front door and the board replay.** Open `https://hamilton-green-five.vercel.app/` and record the headline and story box. Then click **Watch it work** and record the Without and With panels. Use the slider to land on the moment the fix arrives, and again on the crash (the ghost card).
+2. **The fix arrives, then the Crew switch.** With Kiro Crew running and the HAMILTON app enabled:
+   - Run `sh apps/crew-app/scripts/stage-switch-demo.sh --cli`. It gives Agent A a routine task and leaves the urgent one for you.
+   - Open the Crew HAMILTON page next to a terminal. Start recording.
+   - Run the two commands the script prints: `HAMILTON_URL=http://127.0.0.1:9141 pnpm -s hamilton add "URGENT: write notes/fix.txt saying the login fix is in" --priority critical --id 13`, then `… pnpm -s hamilton status`. The 1202 light should come on.
+   - Open a chat with `hamilton-agent-a` in an empty folder and send the prompt the script printed. Record the chat beside the HAMILTON page.
    - Afterwards, run the capacity reset the script prints.
-   - Do two or three takes and keep the clearest.
-3. **The IDE stop hook:** in `spikes/interrupt-test`:
-   - Rename `.kiro/hooks/interrupt-at-stop.json.disabled` to `.json`, and rename `interrupt-after-tool.json` to `.disabled`.
-   - Delete `interrupt-log.txt` and `.stop-fired`, then send the three-files prompt.
-   - Rename the hooks back afterwards.
-4. **The Referee:** `/#/referee`, flood rate 427 per second, no interference, press Play.
-5. **The Mission Desk:** `/?play`, start the shift, key V 0 5 N 0 9 Enter, press G, then Enter. Turn the sound switch on first if you want the clip in the recording.
-6. **Kiro evidence:** screen-record the spec, the steering file, a hook run, the reviewer output (`docs/build-log.md` has the text), and the Crew install.
-7. Record the voice last, over the cut, and add captions.
+   - Rehearsed Dec 3: `hamilton add` raised 1202 and reserved Task 13 for Agent A, the same state as the filmed switch. The agent part was proven earlier (Test 1). Do two or three takes and keep the clearest.
+3. **The Referee:** `/#/referee`. Hold on the "What this page is for" box. Flood rate 427 per second, no interference, press Play. Then scroll to the Lineage panel.
+4. **The Mission Desk:** `/?play` (straight into the shift), start it, key V 0 5 N 0 9 Enter, press G, then Enter. Turn the sound switch on first if you want the clip in the recording.
+5. **Kiro evidence** (screen-record each for a few seconds):
+   - a spec in `.kiro/specs/` and its property test;
+   - `.kiro/steering/product.md`;
+   - the failing-tests hook: open `apps/kiro-agents/sample-app` as its own Kiro workspace, start HAMILTON, save a file in `src/`, and show the critical task appear on the board. This is the one piece not yet tried inside Kiro itself. If it doesn't fire, show `node scripts/test-and-report.mjs` in a terminal instead and say "the hook runs this script";
+   - Kiro's code reviewer findings card (reviews `rev-700a46e3` and `rev-bb9bde97`, or the text in `docs/kiro-writeup.md`) and the `promise-reviewer` output (`docs/build-log.md`);
+   - `kirocrew app install https://github.com/tmoody1973/hamilton-crew-app`.
+6. Record the voice last, over the cut, and add the captions.
 
 ## Assets (all in `docs/video/assets/`)
 
@@ -60,4 +64,6 @@ Put the credits in the YouTube description too. Don't show the NASA logo or sugg
 - "The radar caused the 1202 in our test." Ours came from key presses.
 - "HAMILTON matches Apollo" without "on these recorded overloads".
 - "Works with any agent." Only Kiro and Kiro Crew are tested.
-- "Thousands of tests." There are 22 property tests, each run many times.
+- "HAMILTON interrupts an agent." It switches work only when the agent checks in, never mid-step.
+- "A real agent crashed and resumed." The crash scene is the scripted demo. The real Crew agent was switched, not crashed.
+- "Thousands of tests." Say "property tests": there are 24, each run many times.
