@@ -1,0 +1,876 @@
+{
+ "cause": "400 max key interrupts, one every 300 cycles (3.5 ms), plus 13% of cycles stolen with radar CDU counter pulses (CDUT)",
+ "events": [
+  {
+   "kind": "start",
+   "cycles": 0,
+   "redoctr": 1,
+   "newjob": "77777",
+   "failreg": [
+    "1107",
+    "0000",
+    "0000"
+   ],
+   "slots": [
+    {
+     "set": 0,
+     "free": true,
+     "priority": "77777",
+     "loc": "77777",
+     "job": null,
+     "bankset": "01156"
+    },
+    {
+     "set": 1,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 2,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 3,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 4,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 5,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 6,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 7,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    }
+   ]
+  },
+  {
+   "kind": "slots_changed",
+   "press": 3,
+   "used": 1,
+   "cycles": 900,
+   "redoctr": 1,
+   "newjob": "00000",
+   "failreg": [
+    "1107",
+    "0000",
+    "0000"
+   ],
+   "slots": [
+    {
+     "set": 0,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 1,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 2,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 3,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 4,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 5,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 6,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 7,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    }
+   ]
+  },
+  {
+   "kind": "slots_changed",
+   "press": 5,
+   "used": 2,
+   "cycles": 1500,
+   "redoctr": 1,
+   "newjob": "00000",
+   "failreg": [
+    "1107",
+    "0000",
+    "0000"
+   ],
+   "slots": [
+    {
+     "set": 0,
+     "free": false,
+     "priority": "30110",
+     "loc": "0000",
+     "job": "(no label nearby)",
+     "bankset": "03304"
+    },
+    {
+     "set": 1,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 2,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 3,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 4,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 5,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 6,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 7,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    }
+   ]
+  },
+  {
+   "kind": "slots_changed",
+   "press": 7,
+   "used": 3,
+   "cycles": 2100,
+   "redoctr": 1,
+   "newjob": "00000",
+   "failreg": [
+    "1107",
+    "0000",
+    "0000"
+   ],
+   "slots": [
+    {
+     "set": 0,
+     "free": false,
+     "priority": "30110",
+     "loc": "0000",
+     "job": "(no label nearby)",
+     "bankset": "03304"
+    },
+    {
+     "set": 1,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 2,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 3,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 4,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 5,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 6,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 7,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    }
+   ]
+  },
+  {
+   "kind": "slots_changed",
+   "press": 9,
+   "used": 5,
+   "cycles": 2700,
+   "redoctr": 1,
+   "newjob": "00000",
+   "failreg": [
+    "1107",
+    "0000",
+    "0000"
+   ],
+   "slots": [
+    {
+     "set": 0,
+     "free": false,
+     "priority": "30110",
+     "loc": "0000",
+     "job": "(no label nearby)",
+     "bankset": "03304"
+    },
+    {
+     "set": 1,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 2,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 3,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 4,
+     "free": false,
+     "priority": "30110",
+     "loc": "0000",
+     "job": "(no label nearby)",
+     "bankset": "00000"
+    },
+    {
+     "set": 5,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 6,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 7,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    }
+   ]
+  },
+  {
+   "kind": "slots_changed",
+   "press": 10,
+   "used": 6,
+   "cycles": 3000,
+   "redoctr": 1,
+   "newjob": "00000",
+   "failreg": [
+    "1107",
+    "0000",
+    "0000"
+   ],
+   "slots": [
+    {
+     "set": 0,
+     "free": false,
+     "priority": "30110",
+     "loc": "0000",
+     "job": "(no label nearby)",
+     "bankset": "03304"
+    },
+    {
+     "set": 1,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 2,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 3,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 4,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 5,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 6,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    },
+    {
+     "set": 7,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    }
+   ]
+  },
+  {
+   "kind": "slots_changed",
+   "press": 11,
+   "used": 7,
+   "cycles": 3300,
+   "redoctr": 1,
+   "newjob": "00000",
+   "failreg": [
+    "1107",
+    "0000",
+    "0000"
+   ],
+   "slots": [
+    {
+     "set": 0,
+     "free": false,
+     "priority": "30110",
+     "loc": "0000",
+     "job": "(no label nearby)",
+     "bankset": "03304"
+    },
+    {
+     "set": 1,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 2,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 3,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 4,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 5,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 6,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 7,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "00000"
+    }
+   ]
+  },
+  {
+   "kind": "slots_changed",
+   "press": 12,
+   "used": 8,
+   "cycles": 3600,
+   "redoctr": 1,
+   "newjob": "00000",
+   "failreg": [
+    "1107",
+    "0000",
+    "0000"
+   ],
+   "slots": [
+    {
+     "set": 0,
+     "free": false,
+     "priority": "30110",
+     "loc": "0000",
+     "job": "(no label nearby)",
+     "bankset": "03304"
+    },
+    {
+     "set": 1,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 2,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 3,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 4,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 5,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 6,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 7,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    }
+   ]
+  },
+  {
+   "kind": "alarm",
+   "code": "1202",
+   "press": 13,
+   "microsecondsOfAgcTime": 45708,
+   "cycles": 3900,
+   "redoctr": 1,
+   "newjob": "00000",
+   "failreg": [
+    "1107",
+    "1202",
+    "0000"
+   ],
+   "slots": [
+    {
+     "set": 0,
+     "free": false,
+     "priority": "30110",
+     "loc": "0000",
+     "job": "(no label nearby)",
+     "bankset": "03304"
+    },
+    {
+     "set": 1,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 2,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 3,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 4,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 5,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 6,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    },
+    {
+     "set": 7,
+     "free": false,
+     "priority": "30110",
+     "loc": "2077",
+     "job": "CHARIN",
+     "bankset": "60101"
+    }
+   ]
+  },
+  {
+   "kind": "restart",
+   "cyclesAfterAlarm": 200,
+   "redoctrChanged": false,
+   "lamps": {
+    "ch11": "20000",
+    "ch163": "00200"
+   },
+   "cycles": 4100,
+   "redoctr": 1,
+   "newjob": "77777",
+   "failreg": [
+    "1107",
+    "1202",
+    "0000"
+   ],
+   "slots": [
+    {
+     "set": 0,
+     "free": true,
+     "priority": "77777",
+     "loc": "0000",
+     "job": null,
+     "bankset": "03304"
+    },
+    {
+     "set": 1,
+     "free": true,
+     "priority": "77777",
+     "loc": "2077",
+     "job": null,
+     "bankset": "60101"
+    },
+    {
+     "set": 2,
+     "free": true,
+     "priority": "77777",
+     "loc": "2077",
+     "job": null,
+     "bankset": "60101"
+    },
+    {
+     "set": 3,
+     "free": true,
+     "priority": "77777",
+     "loc": "2077",
+     "job": null,
+     "bankset": "60101"
+    },
+    {
+     "set": 4,
+     "free": true,
+     "priority": "77777",
+     "loc": "2077",
+     "job": null,
+     "bankset": "60101"
+    },
+    {
+     "set": 5,
+     "free": true,
+     "priority": "77777",
+     "loc": "2077",
+     "job": null,
+     "bankset": "60101"
+    },
+    {
+     "set": 6,
+     "free": true,
+     "priority": "77777",
+     "loc": "2077",
+     "job": null,
+     "bankset": "60101"
+    },
+    {
+     "set": 7,
+     "free": true,
+     "priority": "77777",
+     "loc": "2077",
+     "job": null,
+     "bankset": "60101"
+    }
+   ]
+  },
+  {
+   "kind": "settled",
+   "cycles": 304100,
+   "redoctr": 1,
+   "newjob": "77777",
+   "failreg": [
+    "1107",
+    "1202",
+    "0000"
+   ],
+   "slots": [
+    {
+     "set": 0,
+     "free": true,
+     "priority": "77777",
+     "loc": "77777",
+     "job": null,
+     "bankset": "01156"
+    },
+    {
+     "set": 1,
+     "free": true,
+     "priority": "77777",
+     "loc": "2077",
+     "job": null,
+     "bankset": "60101"
+    },
+    {
+     "set": 2,
+     "free": true,
+     "priority": "77777",
+     "loc": "2077",
+     "job": null,
+     "bankset": "60101"
+    },
+    {
+     "set": 3,
+     "free": true,
+     "priority": "77777",
+     "loc": "2077",
+     "job": null,
+     "bankset": "60101"
+    },
+    {
+     "set": 4,
+     "free": true,
+     "priority": "77777",
+     "loc": "2077",
+     "job": null,
+     "bankset": "60101"
+    },
+    {
+     "set": 5,
+     "free": true,
+     "priority": "77777",
+     "loc": "2077",
+     "job": null,
+     "bankset": "60101"
+    },
+    {
+     "set": 6,
+     "free": true,
+     "priority": "77777",
+     "loc": "2077",
+     "job": null,
+     "bankset": "60101"
+    },
+    {
+     "set": 7,
+     "free": true,
+     "priority": "77777",
+     "loc": "2077",
+     "job": null,
+     "bankset": "60101"
+    }
+   ]
+  }
+ ],
+ "result": "1202 raised and software restarted by itself"
+}

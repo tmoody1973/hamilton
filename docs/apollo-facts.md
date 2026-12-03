@@ -53,6 +53,10 @@ Sources differ by a few seconds on the first alarm (102:38:22 alarm, 102:38:26 A
 
 Use NASA's archival Apollo 11 recordings (public domain). Credit the source in the README. Never generate voices of real people.
 
+## Found in Test 2 (Dec 2, 2026), not yet reconciled with the table above
+- `ERASABLE_ASSIGNMENTS.agc` reserves eight sets of 12 words for job core sets, and the Executive's search loop in `EXECUTIVE.agc` checks eight. A comment in the code still says "seven sets of eleven registers". This file says "seven job slots"; the emulator showed 8 of 8 in use at the 1202. Check before quoting a number on screen.
+- Running Luminary 099 in an emulator, a flood of keyboard interrupts (each requests a `CHARIN` job) fills the slots and raises a real 1202. That is not the radar mechanism and says nothing about what filled the slots in 1969. See `spikes/emulator-test/REPORT.md`.
+
 ## Sources
 
 - Peter Adler, "Apollo 11 Program Alarms," NASA Apollo Lunar Surface Journal: https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.1201-pa.html
