@@ -1,0 +1,178 @@
+# HAMILTON video: SPEC (the brief the agents build from)
+
+Format: HyperFrames' `SPEC.md`, with a number wherever there would be an adjective. How it gets made: [`production-plan.md`](production-plan.md). This replaces the timing in [`script.md`](script.md); `script.md` keeps the recording notes, assets and "things not to say".
+
+```text
+GOAL:    A judge sees HAMILTON working in the first 10 seconds, then understands in plain
+         words who it's for, why it matters, and that the 1969 code backs it up. They
+         remember it as "the Apollo newscast" and know how to try it.
+OUTPUT:  HyperFrames, 1440 x 1080 (4:3), 30 fps. After render, ffmpeg pillarboxes it to
+         1920 x 1080 with black side bars, with the CRT pass (crt.sh).
+TIME:    2:57 = 177 s x 30 fps = 5,310 frames. Hard limit 3:00. Music (if any) ~100 BPM,
+         18 frames per beat, used only in the slate sting and the end card.
+```
+
+## The rule this film is built around
+
+**The project is shown working by 0:10.** The video opens like a newscast's breaking bulletin. The real urgent fix is filed, the real 1202 light comes on, and the real Kiro Crew agent switches, all before the title card. The story, the Apollo history and the proof come after.
+
+## LOOK: late-1960s and early-1970s TV news, built from one medium
+
+The medium is **a 1970 local-news broadcast on a CRT set**: studio title cards are painted flat colour, captions are white-on-dark "super" lower thirds, and the picture is a slightly soft, warm, scanlined tube.
+
+- **Ground:** flat colour cards only, no gradients except the sunburst. Brown `#5a2f17`, cream `#f3e6c8`, ink `#1d120b`.
+- **Ink:** cream `#f3e6c8` on dark cards, ink `#1d120b` on cream cards. Every word that must be read.
+- **Accent:** mustard `#f2b33d`, on **one word or number per shot** (the time "2:00 a.m.", "1202", a stat). Orange `#e8762b`, red `#c8442f` and teal `#2a7f7a` appear only in the four-stripe band and the stat tiles.
+- **Alarm amber:** `#ffb000` in VT323, only for DSKY-style alarm bugs ("PROG ALARM 01202").
+- **Type:**
+  - Display: Shrikhand 400, 120–220 px, tracking 0, hard drop shadow 8 px and 16 px offsets (red, then ink).
+  - Headline and lower third: Righteous 400, 44–64 px, tracking +0.04 em.
+  - Body: Montserrat 700, 34 px minimum.
+  - Readouts and URLs: VT323, 64–88 px.
+  - Nothing that must be read is under 28 px.
+- **Lower third ("super"):** a 44 px tab of mustard/orange/red bars, then an ink box with cream Righteous text at 34 px, 74 px tall, 70 px from the left and bottom edges.
+- **Product screens:** real captures, filling at least 80% of the frame, at 2× device scale. They're shown flat, with no redrawing, no added UI and no frames around them.
+- **CRT pass (after render):**
+  - Full strength on cards, the cold-open slate, the Apollo film and the end card: 0.8 blur, noise 9, scanlines at 55% every 4th line, barrel 0.05/0.02, vignette PI/4.5, saturation 0.78.
+  - Light strength on product screens so the text stays readable: no blur, noise 4, scanlines at 80%, no barrel, saturation 0.9.
+
+## OBJECTS (what the viewer must recognise)
+
+- **The urgent fix:** the real terminal line `hamilton add "URGENT: …" --priority critical` and HAMILTON's real answer.
+- **The 1202 light:** the real "1202 FULL" warning light on Crew's HAMILTON page. When it's re-drawn as a bug, it's a DSKY-amber VT323 box labeled "PROG ALARM 01202".
+- **The switch:** the real Crew chat line "Save your work and switch to Task 13".
+- **Margaret Hamilton:** the real 1969 photo of her beside the printed listings (public domain), and her name and dates in a lower third.
+- **The 1969 code:** a real line from the Lineage panel, `CCS NEWJOB … SEE IF A JOB OF HIGHER PRIORITY IS PRESENT, AND IF SO, CHANGE JOBS.`
+
+## MOTION
+
+- **Enter:** `power3.out`, 15 frames. Titles pop with `back.out(2)`, 18 frames.
+- **Exit:** hard cut, as in 1970 broadcast. Wipes only between segments: a 12-frame horizontal bar wipe in the four stripe colours.
+- **Camera on screen captures:** one slow push per shot, `power1.inOut`, at most 1.0× to 1.35× over the shot. No pans while text is being read.
+- **Lower thirds** slide in from the left in 15 frames and hold. They never move while being read.
+- **Alarm bugs** blink with `steps(1)` at 4 Hz for 1.5 s, then hold on.
+- Something new every 2–4 s. One hero move per shot.
+
+## SHOTS
+
+Narration is the anchor voice (Gemini TTS, see `production-plan.md`). Numbers are written the way they should be said.
+
+### 1. BULLETIN: the project working (0:00–0:14, frames 0–420)
+
+| Frames | Picture | Words on screen | Sound |
+| --- | --- | --- | --- |
+| 0–45 | Colour bars, then a slate drops in: "HAMILTON · NEWS BULLETIN" | "BULLETIN" | Music sting (if any), else a 1 kHz tone for 0.5 s |
+| 45–150 | **Real terminal (C4):** `hamilton add "URGENT: …" --priority critical` typed, then the real answer appears. Split screen, right half: **Crew HAMILTON page (C6)**, the 1202 FULL light turns on at frame ~120. | Lower third: "Real HAMILTON · Kiro Crew" | VO line 1 |
+| 150–360 | **Real Crew chat (C5), sped up 3×.** Push in on "Save your work and switch to Task 13" (held 2 s), then the agent writing `notes/fix.txt`. | Lower third: "Real Kiro Crew agent · sped up 3×" | VO line 1 continues |
+| 360–420 | Freeze on the fix written. Mustard bug: "SWITCHED · NOTHING LOST" | "SWITCHED · NOTHING LOST" | |
+
+**VO 1 (about 28 words):** "This is a HAMILTON bulletin. An urgent fix has just come in, and every AI agent is busy. HAMILTON raises a twelve-oh-two. The agent saves its work, and switches."
+
+**QA:** at 0:10 (frame 300) a real product screen is on screen and something is visibly happening.
+
+### 2. TITLE (0:14–0:22, frames 420–660)
+
+Sunburst card, brown rays rotating 40° over the shot. "HAMILTON" in Shrikhand at 220 px, then "THE 2 A.M. REPORT" in Righteous at 64 px. The four-stripe band is 84 px tall, 70 px from the bottom.
+
+**VO 2:** "Good evening. Here is tonight's report."
+
+### 3. THE PROBLEM (0:22–0:40, frames 660–1200)
+
+- 660–840: **Front door (C1)**, slow push on the story box.
+- 840–1200: **Board replay, "Without HAMILTON" (C2)**: push in on "Task 13 is still waiting, behind … other tasks". Lower third: "Recorded demo · scripted agents".
+
+**VO 3 (about 37 words):** "You're running three Kiro agents overnight. One is halfway through a routine refactor when a security fix comes in. Without a scheduler, the fix waits behind thirty routine tasks, and an agent that crashes starts over."
+
+### 4. THE FIX, IN FULL (0:40–1:05, frames 1200–1950)
+
+- 1200–1800: **The same real Crew take (C5)**, the whole switch at 3×: the switch message, the fix, then the agent going back to its old task and skipping the note it saved. Split screen with the HAMILTON page. Lower third: "Real Kiro Crew agent · sped up 3×".
+- 1800–1950: Card: "1 SAVED STEP · 0 REPEATED" (mustard on the 0).
+
+**VO 4 (about 50 words):** "That was a real Kiro agent, running in Kiro Crew. Its instructions never mention the fix. It saves a step, and HAMILTON's answer tells it to switch. It writes the fix, then goes back to its old task, and skips the step it already saved."
+
+### 5. THE CRASH (1:05–1:17, frames 1950–2310)
+
+**Board replay (C3):** Agent C's ghost card "Waiting to resume", then the "With HAMILTON" panel with the fix done. Mustard bug: "200 s vs 640 s". Lower third: "Recorded demo · scripted agents".
+
+**VO 5 (about 28 words):** "If an agent crashes, its progress is saved. In our demo run, the fix is done in two hundred seconds instead of six hundred forty, and nothing is redone."
+
+### 6. SPECIAL REPORT: MARGARET HAMILTON (1:17–1:41, frames 2310–3030)
+
+| Frames | Picture | Words on screen | Sound |
+| --- | --- | --- | --- |
+| 2310–2370 | Segment card: "SPECIAL REPORT" in Shrikhand on red `#c8442f`, the bar wipe in | "SPECIAL REPORT" | |
+| 2370–2580 | **The 1969 photo** of Margaret Hamilton beside the listings, a slow push from 1.0× to 1.15× toward her face. Lower third: "MARGARET HAMILTON · 1936–2026". | name and dates | VO 6a |
+| 2580–2790 | **NASA descent film** (`apollo11-descent-a.mp4`, then `-b`). Alarm bug "PROG ALARM 01202" blinks. Caption: "NASA 16 mm descent film and air-to-ground audio, July 20, 1969. Public domain." | | **Real NASA audio:** `apollo11-1202.mp3`, "Program alarm." / "It's a 1202." VO pauses for it. |
+| 2790–3030 | **The command-module photo**, then the listings photo again. Lower third: "Coined the term 'software engineering'". | | VO 6b |
+
+**VO 6a (about 20 words):** "Special report. In nineteen sixty-nine, Margaret Hamilton led the MIT team that wrote the software for Apollo's on-board computer."
+
+**VO 6b (about 30 words):** "Minutes before Apollo 11 landed, that computer was overloaded. Her software dropped the less important jobs and kept steering. She coined the term software engineering. She died this September, at ninety."
+
+**Facts used:** only those already checked on the About page (Wikipedia, read Dec 2–3): she led the team, directed the Software Engineering Division at the MIT Instrumentation Laboratory, coined "software engineering", and died September 30, 2026, aged 90. Photo credits go on screen and in the YouTube description: "Draper Laboratory, 1969; restored by Adam Cuerden. Public domain." and "NASA. Public domain."
+
+### 7. THE PROOF (1:41–2:05, frames 3030–3750)
+
+- 3030–3510: **Referee (C7):** the "What this page is for" box (1.5 s), Play, the alarm register at 01202 (mustard ring on it), then the scoreboard. Caption: "Recorded runs of Luminary 099 in an emulator. The 1202 came from a flood of key presses, not the radar."
+- 3510–3750: **Lineage panel (C8):** push in on `CCS NEWJOB … SEE IF A JOB OF HIGHER PRIORITY IS PRESENT, AND IF SO, CHANGE JOBS.` Lower third: "INTERPRETER.agc, lines 81–82 · Apollo 11, 1969".
+
+**VO 7 (about 50 words):** "Is that really what Apollo did? We ran the real Apollo 11 lander software in an emulator, overloaded it until it raised its own twelve-oh-two, and scored HAMILTON against it. Every call matches but one, which differs on purpose. And each rule points to the exact nineteen sixty-nine line it comes from."
+
+### 8. BUILT WITH KIRO (2:05–2:27, frames 3750–4410)
+
+- 3750–4080: Five real code cards, about 2 s each (C10): a spec beside its property test, `product.md` ("Never fake a result"), the failing-tests hook, Kiro's code reviewer findings, `kirocrew app install`. Each shows its file path in VT323.
+- 4080–4410: Stat card in the test's tile style: **15** specs, **24** property tests, **9** hooks, **22** code-review fixes. Then a strip below: "Kiro IDE · Kiro Crew · Kiro CLI".
+
+**VO 8 (about 47 words):** "Kiro built every piece. Fifteen specs, enforced by twenty-four property tests. Steering kept it honest. Hooks rerun the nineteen sixty-nine comparison on every save. Kiro's code reviewer found twenty-two issues, and we fixed every one. It runs in the Kiro IDE, Kiro Crew, and the Kiro CLI."
+
+### 9. TRY IT (2:27–2:43, frames 4410–4890)
+
+Cream card. Three VT323 lines appear one by one, each with a Righteous label:
+
+- "Connect your agents": `kiro-cli mcp add --name hamilton --url http://localhost:4141/mcp`
+- "File urgent work": `hamilton add "Fix the login bug" --priority critical`
+- "Or in Kiro Crew": `kirocrew app install …/hamilton-crew-app`
+
+**VO 9 (about 27 words):** "If you run AI agents, try it. One command connects your agents. One command files urgent work. Or install it in Kiro Crew as an app."
+
+### 10. SIGN-OFF (2:43–2:57, frames 4890–5310)
+
+Ink card. "HAMILTON" in Shrikhand at 190 px, then the promise in Righteous at 44 px, word for word: **"Whatever the load and wherever the crash, the critical job finishes and saved progress is never lost."** Then in VT323: `hamilton-green-five.vercel.app` and `github.com/tmoody1973/hamilton`. A small line: "Named for Margaret Hamilton." Iris-out over the last 24 frames.
+
+**VO 10:** "Whatever the load and wherever the crash, the critical job finishes and saved progress is never lost. That's the report. Good night."
+
+**Sound:** `apollo11-eagle-has-landed.mp3` ("The Eagle has landed"), quiet, under the end card after the VO. The music bed (if any) sits 18 dB under the voice.
+
+## Narration total
+
+About 345 words over 177 s, with room for the NASA clip and the opening tone. If the voice clips run long, shots stretch to fit, and the fallback cuts in `production-plan.md` apply.
+
+## BANNED
+
+- The HyperFrames defaults: a dark void with small floating elements; glow, bloom, neon, lens flares, particles; purple or blue gradients, glass cards; everything centred; everything fading and sliding up at once; text that moves while it's read; corner labels, HUD decoration; a logo docked in a corner.
+- **Redrawing the product.** No fake UI, no mocked chat, no invented terminal output.
+- Any claim not in `script.md`'s "Things not to say" rules: no "the Apollo software is running right now", no "works with any agent", no "a real agent crashed and resumed".
+- Imitating a real network's theme music, logo or a real anchor's voice or sign-off.
+- Old numbers: 13 specs, 22 property tests, 7 hooks.
+- The NASA logo, or anything suggesting NASA endorses this.
+- Type under 28 px for anything that must be read. Full-strength CRT on product screens.
+
+## QA (frames to check after the first render)
+
+| Frame | Must show |
+| --- | --- |
+| 300 (0:10) | A real product screen, with the switch visibly happening |
+| 135 | The 1202 FULL light on, and the terminal answer readable |
+| 270 | "Save your work and switch to Task 13" readable |
+| 600 | Title card, "HAMILTON" fully landed, not moving |
+| 1050 | "Task 13 is still waiting…" readable, and the "scripted agents" caption |
+| 1700 | The agent back on its old task; "sped up 3×" caption |
+| 2150 | "200 s vs 640 s" and the "scripted agents" caption |
+| 2450 | Margaret Hamilton's photo, her name and dates readable |
+| 2700 | The descent film with the 01202 bug, and the NASA credit caption |
+| 3400 | The Referee scoreboard readable |
+| 3650 | The `CCS NEWJOB` line readable |
+| 4300 | The stat card: 15, 24, 9, 22 |
+| 4700 | All three commands readable |
+| 5200 | The promise, word for word |
+| every product shot | Light CRT only; text sharp at 1080p |

@@ -1,5 +1,7 @@
 # HAMILTON: video script (target 2:55, hard limit 3:00)
 
+> **Superseded for timing and shots by [`SPEC.md`](SPEC.md)** (Dec 3): the film now opens with a news "bulletin" showing the project working by 0:10, and adds a Margaret Hamilton special report. The recording notes, assets table and "Things not to say" below still apply. How it's made: [`production-plan.md`](production-plan.md).
+
 Rewritten Dec 3, 2026, for the finished build: the front door, `hamilton add` on camera, the real Crew switch, the Referee with its Lineage panel, and the Kiro code reviewer.
 
 **The story in one line:** lead with the human moment, show the real thing happening, and use Apollo as proof, not as the pitch.
