@@ -109,6 +109,10 @@ The sample app has a Kiro hook built on this ([`file-failing-tests.json`](apps/k
 
 You sit at the desk in 1969. Alarm records arrive while the fuel runs down. You decide GO or ABORT with a rulebook, and every call is checked against the rules. A citation checker verifies each record's code, its meaning, and the line it cites in the 1969 alarm list against the real source. The scenario itself is authored, and the screen says so. The end screen shows what you did by hand next to what HAMILTON does automatically.
 
+## Where each rule comes from
+
+The About and Referee pages have a Lineage panel: six real lines of the Apollo 11 software, quoted exactly, each next to the HAMILTON rule it became. A test (`apps/apollo/src/lineage/lineage.test.ts`) checks every quote against `reference/apollo-11/Luminary099`. The panel also says what HAMILTON does not copy: Apollo's hardware interrupts and timed tasks.
+
 ## The Referee: the real 1969 code checks our work
 
 We ran the unmodified Apollo 11 lunar module software (Luminary 099) in an emulator and overloaded it. It raised a real **1202** by itself, with the job slots visible. The trigger was a flood of key interrupts. Stolen computer time alone never overflowed it, so we don't claim the radar caused it. We recorded 12 runs. The Referee page plays them beside HAMILTON's real engine given the same load as agent tasks, with a scoreboard computed from both:

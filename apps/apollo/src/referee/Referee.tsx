@@ -1,3 +1,4 @@
+import { Lineage } from "../lineage/LineagePanel.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import comparisonJson from "../../referee/comparison.json";
 import runsJson from "../../referee/emulator-runs.json";
@@ -158,6 +159,10 @@ export default function Referee() {
         </details>
         <p className="ref-small">Named for Margaret Hamilton (1936–2026), who led the team at the MIT Instrumentation Laboratory that wrote Apollo&rsquo;s on-board flight software, and who is credited with naming the discipline of software engineering. Her team&rsquo;s error detection and recovery (restarts from a safe place, and the priority displays) is why the 1202 alarms during the Apollo 11 landing did not end it: the software dropped lower-priority work and kept the landing going. She died on September 30, 2026. The Executive that scheduled Apollo&rsquo;s jobs was designed by J. Halcombe Laning. HAMILTON is a tribute and is not affiliated with her family, her company or NASA.</p>
         <p className="ref-small"><a href="#/desk">Back to Mission Desk</a> · <a href="#/about">About HAMILTON and Margaret Hamilton</a></p>
+      </section>
+
+      <section className="ref-score">
+        <Lineage headingId="ref-lineage" />
       </section>
     </main>
   );

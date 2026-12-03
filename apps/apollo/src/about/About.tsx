@@ -1,4 +1,5 @@
 import { Header } from "../ui/Panels.js";
+import { Lineage } from "../lineage/LineagePanel.js";
 import "./about.css";
 
 // Facts: https://en.wikipedia.org/wiki/Margaret_Hamilton_(software_engineer), read Dec 2-3, 2026.
@@ -162,6 +163,8 @@ export default function About() {
             HAMILTON is a tribute. It is not affiliated with Margaret Hamilton&rsquo;s family, her company, MIT, Draper or NASA. Built for the Kiroween 2026 hackathon with Kiro.
           </p>
         </section>
+
+        <Lineage headingId="lineage" />
       </main>
       <footer className="legal">PHOTOS: PUBLIC DOMAIN, VIA WIKIMEDIA COMMONS · NOT AFFILIATED WITH NASA</footer>
     </div>
