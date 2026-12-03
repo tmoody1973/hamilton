@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import fc from "fast-check";
 import { Hamilton, PRIORITIES } from "hamilton";
-import { parseAddArgs, runClient, type ClientEnv } from "./client.js";
+import { parseAddArgs, runClient, safeForToken, type ClientEnv } from "./client.js";
 import { startService, type RunningService } from "./service.js";
 
 const TOKEN = "a-long-enough-test-token-1234";
@@ -58,6 +58,31 @@ describe("hamilton add", () => {
     expect(again.out).toBe("Not added: Task same is already on the board.");
   });
 
+  it("won't send the token over plain http to another machine", async () => {
+    const seen: RequestInit[] = [];
+    const spy = (async (_u: string, init: RequestInit) => {
+      seen.push(init);
+      return new Response("{}");
+    }) as unknown as typeof fetch;
+    const r = await runClient("add", ["x"], { url: "http://203.0.113.5:4141", token: TOKEN, fetch: spy, now: () => 0 });
+    expect(r.code).toBe(1);
+    expect(r.out).toContain("Use an https address");
+    expect(seen).toHaveLength(0);
+    expect(safeForToken("https://hamilton.moodyco.dev")).toBe(true);
+    expect(safeForToken("http://localhost:4141")).toBe(true);
+    expect(safeForToken("http://127.0.0.1:4141")).toBe(true);
+    expect(safeForToken("http://localhost.evil.example")).toBe(false);
+    expect(safeForToken("not a url")).toBe(false);
+  });
+
+  it("gives up on a service that never answers", async () => {
+    const stall = ((_u: string, init: RequestInit) =>
+      new Promise((_, reject) => init.signal!.addEventListener("abort", () => reject(init.signal!.reason)))) as unknown as typeof fetch;
+    const r = await runClient("status", [], { url: "http://127.0.0.1:4141", fetch: stall, now: () => 0, timeoutMs: 50 });
+    expect(r.code).toBe(1);
+    expect(r.out).toContain("no answer in time");
+  });
+
   it("explains when the service isn't running", async () => {
     const r = await runClient("add", ["x"], { url: "http://127.0.0.1:1", fetch, now: () => 0 });
     expect(r.code).toBe(1);
@@ -89,6 +114,18 @@ describe("hamilton status", () => {
     expect(r.out).toContain("HAMILTON is on. 1 of 2 agents working.");
     expect(r.out).toContain('agent-a: r1 "Routine refactor" (normal, last saved: Renamed the helpers)');
     expect(r.out).toContain('c1 "Clean up docs" (can wait, waiting)');
+  });
+
+  it("never sends the token, even when it is set", async () => {
+    await boot(TOKEN);
+    const sent: (string | null)[] = [];
+    const spy = ((u: string, init: RequestInit) => {
+      sent.push(new Headers(init.headers).get("authorization"));
+      return fetch(u, init);
+    }) as unknown as typeof fetch;
+    const r = await runClient("status", [], env({ token: TOKEN, fetch: spy }));
+    expect(r.code).toBe(0);
+    expect(sent).toEqual([null]);
   });
 
   it("works without the token on a protected service, because reading is open", async () => {

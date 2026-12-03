@@ -9,6 +9,8 @@ export interface ClientEnv {
   token?: string;
   fetch: typeof fetch;
   now: () => number;
+  /** Give up on a request after this long. Default 10 s. */
+  timeoutMs?: number;
 }
 
 export interface CliOutput {
@@ -60,7 +62,22 @@ export function parseAddArgs(args: string[], now: number): AddArgs | { error: st
   return { title, priority, id: id ?? `cli-${now.toString(36)}` };
 }
 
-function headers(env: ClientEnv): Record<string, string> {
+/**
+ * The write token may travel only where nobody can read it on the way:
+ * an https address, or this machine.
+ */
+export function safeForToken(url: string): boolean {
+  try {
+    const u = new URL(url);
+    if (u.protocol === "https:") return true;
+    return u.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname);
+  } catch {
+    return false;
+  }
+}
+
+/** Headers for a write. Callers check `safeForToken` first. */
+function writeHeaders(env: ClientEnv): Record<string, string> {
   const h: Record<string, string> = { "content-type": "application/json" };
   if (env.token) h.authorization = `Bearer ${env.token}`;
   return h;
@@ -68,7 +85,7 @@ function headers(env: ClientEnv): Record<string, string> {
 
 async function reach<T>(env: ClientEnv, path: string, init?: RequestInit): Promise<{ status: number; body: T } | { down: string }> {
   try {
-    const r = await env.fetch(`${env.url}${path}`, init);
+    const r = await env.fetch(`${env.url}${path}`, { ...init, signal: AbortSignal.timeout(env.timeoutMs ?? 10_000) });
     const text = await r.text();
     let body: unknown = text;
     try {
@@ -78,16 +95,24 @@ async function reach<T>(env: ClientEnv, path: string, init?: RequestInit): Promi
     }
     return { status: r.status, body: body as T };
   } catch (e) {
-    return { down: `Can't reach HAMILTON at ${env.url} (${(e as Error).message}). Is it running? Start it with: pnpm hamilton serve` };
+    const err = e as Error;
+    const why = err.name === "TimeoutError" || err.name === "AbortError" ? "no answer in time" : err.message;
+    return { down: `Can't reach HAMILTON at ${env.url} (${why}). Is it running? Start it with: pnpm hamilton serve` };
   }
 }
 
 export async function runAdd(args: string[], env: ClientEnv): Promise<CliOutput> {
   const parsed = parseAddArgs(args, env.now());
   if ("error" in parsed) return { code: 2, out: `${parsed.error}\n\n${CLIENT_USAGE}` };
+  if (env.token && !safeForToken(env.url)) {
+    return {
+      code: 1,
+      out: `Not sent: ${env.url} is plain http to another machine, so the write token could be read on the way. Use an https address.`,
+    };
+  }
   const r = await reach<AddResult>(env, "/tasks", {
     method: "POST",
-    headers: headers(env),
+    headers: writeHeaders(env),
     body: JSON.stringify(parsed),
   });
   if ("down" in r) return { code: 1, out: r.down };
@@ -150,7 +175,8 @@ export function formatStatus(b: Board): string {
 }
 
 export async function runStatus(env: ClientEnv): Promise<CliOutput> {
-  const r = await reach<Board>(env, "/board", { headers: headers(env) });
+  // Reading the board is open, so the token is never sent here.
+  const r = await reach<Board>(env, "/board", { headers: { accept: "application/json" } });
   if ("down" in r) return { code: 1, out: r.down };
   if (r.status !== 200 || typeof r.body !== "object" || r.body === null) {
     return { code: 1, out: `HAMILTON answered ${r.status} for the board.` };

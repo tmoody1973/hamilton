@@ -33,7 +33,10 @@ function failingTests(tap) {
 const failed = failingTests(run.stdout);
 const shown = failed.length > 0 ? failed.slice(0, 2).join("; ") : "the test run";
 const title = `Fix failing tests: ${shown}${failed.length > 2 ? ` and ${failed.length - 2} more` : ""}`.slice(0, 200);
-const id = `fix-tests-${createHash("sha256").update(failed.sort().join("\n") || run.stdout).digest("hex").slice(0, 8)}`;
+// If no test names could be read (a file failed to load, say), use a fixed id: raw TAP output
+// holds durations that change every run, and hashing it would file a new task on every save.
+const idSource = failed.length > 0 ? [...failed].sort().join("\n") : "unparsed-test-failure";
+const id = `fix-tests-${createHash("sha256").update(idSource).digest("hex").slice(0, 8)}`;
 
 // Use the hamilton CLI when this app sits inside the HAMILTON repo; otherwise talk HTTP directly.
 const repo = resolve(appDir, "..", "..", "..");
@@ -43,8 +46,25 @@ if (existsSync(join(repo, "packages", "hamilton-mcp", "src", "cli.ts"))) {
     encoding: "utf8",
     env: { ...process.env, HAMILTON_URL: BASE },
   });
-  const said = `${cli.stdout}${cli.stderr}`.replace(/^>.*\n/gm, "").replace(/.*ELIFECYCLE.*\n?/g, "").trim();
-  console.log(said.includes("already on the board") ? `Already filed as ${id}. HAMILTON has it.` : said);
+  // If pnpm couldn't start (not installed, or pnpm.cmd on Windows), fall through to plain HTTP below.
+  if (!cli.error && cli.status !== null) {
+    const said = `${cli.stdout ?? ""}${cli.stderr ?? ""}`.replace(/^>.*\n/gm, "").replace(/.*ELIFECYCLE.*\n?/g, "").trim();
+    console.log(said.includes("already on the board") ? `Already filed as ${id}. HAMILTON has it.` : said);
+    process.exit(0);
+  }
+}
+
+// The write token may travel only over https or to this machine (same rule as the CLI).
+let tokenSafe = false;
+try {
+  const u = new URL(BASE);
+  tokenSafe = u.protocol === "https:" || ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname);
+} catch {
+  console.log(`Tests fail, but HAMILTON_URL "${BASE}" isn't a valid address. Nothing filed.`);
+  process.exit(0);
+}
+if (process.env.HAMILTON_TOKEN?.trim() && !tokenSafe) {
+  console.log(`Tests fail, but ${BASE} is plain http to another machine, so the token isn't sent. Nothing filed. Use an https address.`);
   process.exit(0);
 }
 
