@@ -1,0 +1,50 @@
+# Check 6: before you press Submit (15 minutes)
+
+**Deadline: Thursday, December 4, 2026, 2:00 pm Pacific.** Aim to submit by noon, because Devpost can be slow near the deadline.
+
+## The video
+
+- [ ] Under 3:00.
+- [ ] Uploaded to YouTube and set to **Public** (not Unlisted or Private).
+- [ ] Open the YouTube link in a private browser window to make sure it plays without signing in.
+- [ ] The description credits the NASA material. Copy the credits from the Assets table in `docs/video/script.md`.
+- [ ] No music, and no NASA logo.
+
+## The Devpost form
+
+Copy the text from `docs/devpost-submission.md`, section by section.
+
+- [ ] **Project name and tagline** filled in.
+- [ ] **Category:** Resurrection. **Bonus prize:** Best Kiro Crew App.
+- [ ] **Links:** the site, the GitHub repo and the Crew app repo:
+  - https://hamilton-green-five.vercel.app
+  - https://github.com/tmoody1973/hamilton
+  - https://github.com/tmoody1973/hamilton-crew-app
+- [ ] **Video link** pasted.
+- [ ] **Testing instructions:** paste the section "Testing instructions (for judges)". Replace `<TOKEN>` with the real token. Show it with:
+
+  ```bash
+  cat ~/.config/hamilton/write-token
+  ```
+
+- [ ] Check that the testing instructions field is visible **to judges only**. If Devpost shows it publicly, don't paste the token. Write "Token available on request" instead, and tell Kiro.
+- [ ] **"Built with"** list pasted.
+- [ ] The repo is **public** and has the **MIT license** (it does), and the `.kiro` folder is in the repo (it is).
+
+## Last look
+
+- [ ] Open the site once more: https://hamilton-green-five.vercel.app/
+- [ ] Open the live board: https://hamilton-green-five.vercel.app/board/?api=https://hamilton.moodyco.dev
+- [ ] Press **Submit**, then open your Devpost project page and check it shows as submitted.
+
+## After judging (put a reminder in your calendar)
+
+- [ ] Rotate the HAMILTON write token in Coolify (`HAMILTON_WRITE_TOKEN`), then redeploy.
+- [ ] Revoke Coolify API tokens 3 and 4: Coolify dashboard → Keys & Tokens → API Tokens → Revoke.
+
+## Questions (send your answers to Kiro)
+
+1. Is the testing instructions field judges-only? (yes / no / not sure)
+2. Did the YouTube link play in a private window? (yes / no)
+3. Did Devpost ask for anything not covered in `docs/devpost-submission.md`? What?
+4. Submitted? What time?
