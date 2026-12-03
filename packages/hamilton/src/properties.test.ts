@@ -272,3 +272,32 @@ describe("property: work that cannot pause anything waits, and says so once", ()
     );
   });
 });
+
+describe("property: the waiting 1202 resets when the overload is over", () => {
+  it("k separate overloads, each drained to an idle board, raise exactly k waiting 1202s", () => {
+    fc.assert(
+      fc.property(fc.integer({ min: 1, max: 4 }), fc.array(fc.integer({ min: 1, max: 6 }), { minLength: 1, maxLength: 5 }), (capacity, floods) => {
+        const h = new Hamilton({ path: ":memory:", capacity });
+        const agents = Array.from({ length: capacity }, (_, i) => `A${i}`);
+        let t = 0, n = 0;
+        for (const extra of floods) {
+          // Fill every agent with normal work, then add more normal work that cannot pause anything.
+          for (const a of agents) { h.addTask({ id: `r${n}`, title: `Running ${n++}`, priority: "normal" }, ++t); h.nextTask(a, t); }
+          for (let i = 0; i < extra; i++) h.addTask({ id: `w${n}`, title: `Waiting ${n++}`, priority: "normal" }, ++t);
+          // Drain: every agent finishes what it holds and keeps taking work until the board is empty.
+          for (let guard = 0; guard < 200; guard++) {
+            const running = h.getBoard(t).tasks.filter((x) => x.status === "running");
+            if (running.length === 0 && h.getBoard(t).tasks.every((x) => x.status === "done")) break;
+            for (const r of running) h.saveProgress(r.owner!, r.id, { stepId: "done", stepName: "done" }, ++t);
+            for (const a of agents) h.nextTask(a, ++t);
+          }
+          expect(h.getBoard(t).tasks.every((x) => x.status === "done")).toBe(true);
+        }
+        const waiting1202 = h.getBoard(t).alarms.filter((a) => a.code === 1202 && a.sentence.includes("must wait"));
+        expect(waiting1202).toHaveLength(floods.length);
+        h.close();
+      }),
+      RUNS,
+    );
+  });
+});

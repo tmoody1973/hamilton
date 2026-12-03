@@ -4,11 +4,11 @@
     {
       "name": "Protect Apollo source",
       "trigger": "PreToolUse",
-      "description": "Block writes inside reference/apollo-11 (checks the target path, not the text being written)",
+      "description": "Block writes inside reference/apollo-11. Checks the target path fields (not the text being written). Tested in apps/apollo/src/shift/guard-hook.test.ts.",
       "matcher": "fs_write|str_replace|fs_append|delete_file",
       "action": {
         "type": "command",
-        "command": "if grep -Eq '\"(path|file_path|filePath)\"[[:space:]]*:[[:space:]]*\"[^\"]*reference/apollo-11'; then echo 'Blocked: reference/apollo-11 is read-only NASA source.' >&2; exit 2; fi; exit 0"
+        "command": "if grep -Eq '\"(path|paths|file|file_path|filePath|target|targetPath|dest|destination|old_path|new_path)\"[[:space:]]*:[[:space:]]*(\\[[^]]*)?\"[^\"]*reference/apollo-11'; then echo 'Blocked: reference/apollo-11 is read-only NASA source.' >&2; exit 2; fi; exit 0"
       }
     }
   ]
