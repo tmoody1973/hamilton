@@ -104,6 +104,9 @@ export async function startService(opts: ServiceOptions): Promise<RunningService
 
   const server = createServer(async (req, res) => {
     const url = new URL(req.url ?? "/", "http://localhost");
+    // Kiro Crew's app proxy sends /apps/hamilton/api/<path> to the backend as /api/<path>.
+    // The open reads answer there too, so the job board page inside Crew can read the board. Writes do not.
+    if (req.method === "GET" && url.pathname.startsWith("/api/") && PUBLIC_READS.has(url.pathname.slice(4))) url.pathname = url.pathname.slice(4);
     try {
       if (req.method === "OPTIONS") {
         res.writeHead(204, {

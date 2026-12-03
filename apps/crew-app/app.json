@@ -1,0 +1,90 @@
+{
+  "name": "hamilton",
+  "version": "0.1.1",
+  "displayName": "HAMILTON",
+  "description": "Apollo 11's overload moves for your agent team: urgent work runs first, routine work pauses without losing progress, crashed agents resume from saved progress, and every call comes with a plain-English alarm.",
+  "author": "Tarik Moody",
+  "license": "MIT",
+  "minKiroCrewVersion": "0.14.0",
+  "tags": [
+    "scheduler",
+    "priority",
+    "overload",
+    "resume",
+    "apollo"
+  ],
+  "repo": "hamilton-crew-app",
+  "iconPath": "assets/icon.png",
+  "highlights": [
+    "Crew makes extra work wait safely. HAMILTON decides what goes first, the way Apollo 11 did.",
+    "Urgent work runs first: routine work is paused and saved to make room (alarm 1202).",
+    "A crashed agent asks \"where was I?\" and skips every step already saved.",
+    "Plain-English alarms with a level and a what-to-do line, modeled on the 1969 alarm list.",
+    "The job board lives in your Crew dashboard."
+  ],
+  "agents": [
+    "agents/hamilton-agent-a.json",
+    "agents/hamilton-agent-b.json",
+    "agents/hamilton-agent-c.json"
+  ],
+  "skills": [
+    "skills/hamilton-checkin"
+  ],
+  "mcpServers": {
+    "hamilton": {
+      "url": "http://127.0.0.1:9141/mcp",
+      "disabled": false
+    }
+  },
+  "backend": {
+    "entryPoint": "backend/server.mjs",
+    "type": "node",
+    "port": "9141",
+    "healthCheck": "/health"
+  },
+  "ui": {
+    "entry": "dist/index.mjs",
+    "pages": [
+      {
+        "route": "/apps/hamilton",
+        "label": "HAMILTON",
+        "icon": "Rocket"
+      }
+    ]
+  },
+  "permissions": {
+    "api": [
+      "/apps/hamilton/api"
+    ],
+    "storage": true,
+    "network": false
+  },
+  "dependencies": {
+    "commands": [
+      "node"
+    ]
+  },
+  "platform": {
+    "os": [
+      "macos",
+      "linux"
+    ]
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "next-task",
+        "title": "HAMILTON: start my next task",
+        "subtitle": "Check in, resume saved work or take the next task",
+        "icon": "Rocket",
+        "keywords": [
+          "hamilton",
+          "task",
+          "resume",
+          "where was i"
+        ],
+        "prompt": "Check in with HAMILTON the way the hamilton-checkin skill says: call where_was_i first, then next_task if nothing is in progress, and tell me which task you are on and which steps are already saved."
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "hamilton-agent-b",
+  "description": "Agent B on a HAMILTON-scheduled team: takes its task from HAMILTON, saves progress after every milestone, and switches when urgent work arrives.",
+  "model": "auto",
+  "prompt": "You are Agent B on a team scheduled by HAMILTON. Your HAMILTON agent name is \"Agent B\". Follow the hamilton-checkin skill on every session: call where_was_i first, work only on the task HAMILTON gives you, call save_progress after each milestone, and switch tasks when told \"Save your work and switch to Task N\".",
+  "tools": ["execute_bash", "fs_read", "fs_write", "grep", "glob", "@hamilton:hamilton"],
+  "includeMcpJson": false,
+  "mcpServers": {}
+}

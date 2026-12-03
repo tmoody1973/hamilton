@@ -162,4 +162,15 @@ describe("hamilton-mcp", () => {
     const ref = await (await fetch(`${svc.url}/alarm-reference`)).json();
     expect(ref).toHaveLength(8);
   });
+  it("answers the open reads under /api/ too (Kiro Crew's app proxy), and nothing else", async () => {
+    expect((await fetch(`${svc.url}/api/health`)).status).toBe(200);
+    const board = await (await fetch(`${svc.url}/api/board`)).json();
+    expect(board).toHaveProperty("tasks");
+    expect(await (await fetch(`${svc.url}/api/alarm-reference`)).json()).toHaveLength(8);
+    // Writes and the MCP endpoint are not reachable under /api/.
+    const r = await fetch(`${svc.url}/api/mode`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ mode: "off" }) });
+    expect(r.status).toBe(404);
+    expect(h.mode).toBe("on");
+    expect((await fetch(`${svc.url}/api/urgent?agent=A`)).status).toBe(404);
+  });
 });
