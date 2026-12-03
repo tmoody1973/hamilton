@@ -8,7 +8,8 @@ GOAL:    A judge sees HAMILTON working in the first 10 seconds, then understands
          remember it as "the Apollo newscast" and know how to try it.
 OUTPUT:  HyperFrames, 1440 x 1080 (4:3), 30 fps. After render, ffmpeg pillarboxes it to
          1920 x 1080 with black side bars, with the CRT pass (crt.sh).
-TIME:    2:57 = 177 s x 30 fps = 5,310 frames. Hard limit 3:00. Music (if any) ~100 BPM,
+TIME:    2:58 = 178 s x 30 fps = 5,340 frames. Hard limit 3:00. Timing below is set by
+         the real narration clips (hyperframes/hamilton-news/audio/*-final.wav). Music (if any) ~100 BPM,
          18 frames per beat, used only in the slate sting and the end card.
 ```
 
@@ -53,6 +54,22 @@ The medium is **a 1970 local-news broadcast on a CRT set**: studio title cards a
 - **Alarm bugs** blink with `steps(1)` at 4 Hz for 1.5 s, then hold on.
 - Something new every 2–4 s. One hero move per shot.
 
+## TIMING (set by the real narration, Dec 3)
+
+| Shot | Start | End | Voice clip | Voice length |
+| --- | --- | --- | --- | --- |
+| 1 Bulletin | 0:00.0 | 0:14.3 | vo01-bulletin (starts at 1.5 s) | 12.3 s |
+| 2 Title | 0:14.3 | 0:19.5 | vo02-title | 3.2 s |
+| 3 The problem | 0:19.5 | 0:38.0 | vo03-problem | 17.6 s |
+| 4 The fix, in full | 0:38.0 | 0:59.5 | vo04-switch | 19.8 s |
+| 6 Special report | 0:59.5 | 1:39.0 | vo06a, NASA 1202 clip (6.0 s), vo06b | 11.4 + 6.0 + 19.6 s |
+| 7 The proof | 1:39.0 | 2:05.5 | vo07-proof | 25.6 s |
+| 8 Built with Kiro | 2:05.5 | 2:28.5 | vo08-kiro | 22.3 s |
+| 9 Try it | 2:28.5 | 2:41.0 | vo09-try | 11.1 s |
+| 10 Sign-off | 2:41.0 | 2:58.0 | vo10-signoff, then "The Eagle has landed" | 12.7 s + 4 s |
+
+The frame ranges in the shot tables below were written before the voice existed. Where they disagree, this table wins. Each shot's inner beats keep their order and scale to fit.
+
 ## SHOTS
 
 Narration is the anchor voice (Gemini TTS, see `production-plan.md`). Numbers are written the way they should be said.
@@ -90,11 +107,9 @@ Sunburst card, brown rays rotating 40° over the shot. "HAMILTON" in Shrikhand a
 
 **VO 4 (about 50 words):** "That was a real Kiro agent, running in Kiro Crew. Its instructions never mention the fix. It saves a step, and HAMILTON's answer tells it to switch. It writes the fix, then goes back to its old task, and skips the step it already saved."
 
-### 5. THE CRASH (1:05–1:17, frames 1950–2310)
+### 5. THE CRASH: dropped (Dec 3)
 
-**Board replay (C3):** Agent C's ghost card "Waiting to resume", then the "With HAMILTON" panel with the fix done. Mustard bug: "200 s vs 640 s". Lower third: "Recorded demo · scripted agents".
-
-**VO 5 (about 28 words):** "If an agent crashes, its progress is saved. In our demo run, the fix is done in two hundred seconds instead of six hundred forty, and nothing is redone."
+Cut to keep the film under 3:00 once the real voice lengths were known. It was the weakest proof (scripted agents); the real Crew switch already shows nothing lost. The 200 s vs 640 s numbers stay on the site and on Devpost.
 
 ### 6. SPECIAL REPORT: MARGARET HAMILTON (1:17–1:41, frames 2310–3030)
 
@@ -145,7 +160,7 @@ Ink card. "HAMILTON" in Shrikhand at 190 px, then the promise in Righteous at 44
 
 ## Narration total
 
-About 345 words over 177 s, with room for the NASA clip and the opening tone. If the voice clips run long, shots stretch to fit, and the fallback cuts in `production-plan.md` apply.
+About 330 words, 155.9 s of voice after shortening pauses and an 8% speed-up (pitch kept). The NASA 1202 clip, the opening slate and the scene gaps fill the rest. If the voice clips run long, shots stretch to fit, and the fallback cuts in `production-plan.md` apply.
 
 ## BANNED
 
@@ -167,7 +182,6 @@ About 345 words over 177 s, with room for the NASA clip and the opening tone. If
 | 600 | Title card, "HAMILTON" fully landed, not moving |
 | 1050 | "Task 13 is still waiting…" readable, and the "scripted agents" caption |
 | 1700 | The agent back on its old task; "sped up 3×" caption |
-| 2150 | "200 s vs 640 s" and the "scripted agents" caption |
 | 2450 | Margaret Hamilton's photo, her name and dates readable |
 | 2700 | The descent film with the 01202 bug, and the NASA credit caption |
 | 3400 | The Referee scoreboard readable |

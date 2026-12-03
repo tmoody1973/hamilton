@@ -37,7 +37,6 @@ Captured at 1440×1080 (4:3) with the browser at 1440×1080 CSS pixels and 2× d
 | --- | --- | --- | --- | --- |
 | C1 | Front door: headline and story box | https://hamilton-green-five.vercel.app/ | 8 s | Slow scroll from the top to the three buttons |
 | C2 | Board replay, "Without HAMILTON" | `/board/?replay=./recordings/app2-demo.json`, slider at the fix's arrival | 8 s | Guide box closed first so the panels are high on the page |
-| C3 | Board replay, the crash and "With HAMILTON" | same, slider at the crash | 12 s | Agent C's ghost card, then the fix done |
 | C4 | `hamilton add` and `hamilton status` | real run against Crew's HAMILTON (`http://127.0.0.1:9141`) | text | The real output is saved to a file; Step 3 animates it as a terminal card |
 | C5 | **The Crew switch** | Crew dashboard, chat with `hamilton-agent-a`, next to the HAMILTON page | 2–4 min real time | Staged with `stage-switch-demo.sh --cli`. Uses Crew credits. Up to 3 takes. Sped up 3× in the edit. |
 | C6 | Crew HAMILTON page, the 1202 FULL light | Crew dashboard | 6 s | Recorded during C4/C5 |
@@ -99,6 +98,6 @@ Watch it once start to finish. Then follow `docs/checks/06-before-submit.md`: up
 | Lyria isn't available or sounds wrong | No music |
 | The voice sounds wrong after 3 tries | Use Gemini's closest prebuilt voice with the same style note, or Tarik reads the script |
 | Product text unreadable after the CRT pass | Use the light CRT strength, or none, on that scene |
-| Running out of time | Cut in this order: the crash replay (shot 5), then two of the five Kiro cards, then the "Try it" card. Never cut the bulletin (shot 1), the Margaret Hamilton report or the Referee. |
+| Running out of time | The crash replay is already cut. Next: two of the five Kiro cards, then the "Try it" card. Never cut the bulletin (shot 1), the Margaret Hamilton report or the Referee. |
 
 The Mission Desk scene was dropped to make room for the bulletin and the special report. The game is still linked from the site.
