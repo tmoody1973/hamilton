@@ -16,7 +16,18 @@ Kiro's public docs say a command hook's output is added to the agent's context. 
 
 ## Route 2 (only if route 1 fails)
 
-Rename `.kiro/hooks/interrupt-at-stop.json.disabled` to `interrupt-at-stop.json`, delete `interrupt-log.txt`, and run the same prompt. If the agent keeps working after it says it is finished and mentions Task 13, route 2 works.
+Rename `.kiro/hooks/interrupt-at-stop.json.disabled` to `interrupt-at-stop.json`, delete `interrupt-log.txt` and `.stop-fired`, and run the same prompt. The hook prints `{"decision":"block","reason":"..."}` once, which per Kiro's hook docs asks the agent for one more turn with that reason. If the agent keeps working after it says it is finished and mentions Task 13, route 2 works.
+
+## Results so far (Dec 2, 2026)
+
+| Surface | Route | Result | Evidence |
+| --- | --- | --- | --- |
+| Kiro Crew 0.14.1 | Route 1, workspace `PostToolUse` hook | **Fail (does not apply)**. The log stayed empty. Crew does not load a workspace's `.kiro/hooks`; its hooks live in `~/.kiro/crew/hooks.json`. Its docs also say `PostToolUse` output never reaches the model, only `AgentSpawn` and `UserPromptSubmit` output does. | kiro.dev/docs/crew/capabilities/hooks |
+| Kiro Crew 0.14.1 | Route 2, `Stop` hook | **Not tested.** A hand-written `~/.kiro/crew/hooks.json` was not picked up (no log line). Crew's dashboard Hooks page is the supported way to add one. The temporary file was removed. | — |
+| Kiro Crew 0.14.1 | Fallback: the instruction inside HAMILTON's tool answer | **Pass.** A real Crew agent (`hamilton-agent-a`), with a prompt that never mentioned urgent work, saved note 1. It read "Save your work and switch to Task t1-urgent" in the `save_progress` answer and called `next_task`. It did the urgent fix, then resumed its routine task, skipped the saved step and finished. No step ran twice. | Crew session `dashboard_chat-9-1796274931` |
+| Kiro IDE | Route 1 and 2 | **Not run yet.** Needs Tarik (below). | — |
+
+**Fix made along the way:** route 2 used to exit 1 with the message on stderr. Kiro's hook docs (agent stop) and Crew's code both say a Stop hook asks for another turn by exiting 0 and printing `{"decision":"block","reason":"..."}`. The script now does that, once per run.
 
 ## How to score it
 

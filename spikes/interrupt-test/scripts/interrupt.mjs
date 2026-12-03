@@ -2,7 +2,7 @@
 // Throwaway spike (Test 1). Logs everything Kiro sends it, then prints the message HAMILTON
 // would send. Used to find out whether hook output reaches the agent.
 // Usage: node scripts/interrupt.mjs <label> [--stop]
-import { appendFileSync, mkdirSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -22,9 +22,13 @@ appendFileSync(
 
 const message = "HAMILTON says: save your work and switch to Task 13.";
 if (stop) {
-  // On a Stop hook, exit 1 keeps the agent working, with stderr as the reason.
-  // Only fire once per session so the agent can actually finish.
-  console.error(message);
-  process.exit(process.env.INTERRUPT_ONCE_DONE ? 0 : 1);
+  // Stop hook, per kiro.dev/docs/hooks/types#agent-stop (and Kiro Crew's turn_spec_hooks): exit 0 and print
+  // {"decision":"block","reason":...} to ask for one more turn with the reason as the next message.
+  // Fire once per test run (marker file), so the agent can then finish.
+  const marker = join(here, "..", ".stop-fired");
+  if (existsSync(marker)) process.exit(0);
+  writeFileSync(marker, "1");
+  console.log(JSON.stringify({ decision: "block", reason: message }));
+  process.exit(0);
 }
 console.log(message);

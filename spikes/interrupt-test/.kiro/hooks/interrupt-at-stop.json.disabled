@@ -4,7 +4,7 @@
     {
       "name": "Interrupt line: when the agent tries to stop",
       "trigger": "Stop",
-      "description": "Test 1, route 2. Exit 1 should keep the agent working with the message as the reason. Rename this file to .json to try it.",
+      "description": "Test 1, route 2. Prints {\"decision\":\"block\",\"reason\":...} once, which should give the agent one more turn with the message. Rename this file to .json to try it.",
       "action": { "type": "command", "command": "node scripts/interrupt.mjs stop --stop", "timeout": 5 }
     }
   ]

@@ -93,9 +93,10 @@ We ran the unmodified Apollo 11 lunar module software (Luminary 099) in an emula
 | --- | --- | --- |
 | The urgent fix finishes in 200 s with HAMILTON vs 640 s without; 0 vs 2 steps redone after the crash | `packages/simsup/report.md` (`app2_demo`) | Scripted (no AI) |
 | A real Kiro agent in Kiro Crew checked in, took a task and saved it done by itself | `docs/build-log.md` | Real Kiro Crew agent |
+| A real Kiro Crew agent, told to switch only through HAMILTON's tool answer, paused its task, did the urgent fix and resumed without redoing a saved step | `spikes/interrupt-test/README.md` | Real Kiro Crew agent |
 | The 1969 software and HAMILTON make the same calls on the recorded overloads, except one difference on purpose | `apps/apollo/referee/comparison.json`, rebuilt and checked by tests | Real 1969 code in an emulator |
 
-Not yet checked: the interrupt line inside the Kiro IDE (`spikes/interrupt-test/`), and a non-Kiro MCP agent. Until those are tested, we don't claim them.
+Not yet checked: the interrupt-line hooks inside the Kiro IDE (`spikes/interrupt-test/`), and a non-Kiro MCP agent. Until those are tested, we don't claim them.
 
 ## How it was built
 
