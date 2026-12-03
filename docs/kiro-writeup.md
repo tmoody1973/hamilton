@@ -127,6 +127,10 @@ We don't have a recorded case of a property test being the first thing to find a
 - **Power** (`packages/hamilton-power`): the same MCP entry, skill and a steering rule, for Kiro IDE and CLI users who aren't on Crew. Honest status: built to the documented format, not yet installed in Kiro.
 - **Third-party Powers:** we didn't use any.
 
+## Limits
+
+The full list is in the README's "Limits" section. In short: agents must check in, switching happens only at check-ins (as in Apollo's `CCS NEWJOB`, without Apollo's interrupts), `start_step` keys protect outside effects only if the outside service checks them, it is not durable execution, it runs on one machine, and only Kiro agents were tested.
+
 ## What we would do next
 
 - Build a shared public HAMILTON with sign-up, a board and token per user, and abuse limits. Today the hosted one is a single demo board behind one write token.

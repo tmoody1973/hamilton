@@ -116,6 +116,25 @@ We ran the unmodified Apollo 11 lunar module software (Luminary 099) in an emula
 
 Not yet checked: a non-Kiro MCP agent. Until those are tested, we don't claim them.
 
+## Limits
+
+What HAMILTON does not do, so nobody has to find out the hard way:
+
+- **Agents have to check in.** HAMILTON can't stop an agent that never calls it. An agent that goes silent for 2 minutes is treated as crashed: its task is held with its progress saved and can go to another agent.
+- **It switches work only at check-ins, never in the middle of a step.** This copies Apollo. A 1969 job gave way only when its own code checked for higher-priority work (`CCS NEWJOB`, `Luminary099/INTERPRETER.agc` lines 81–82: "SEE IF A JOB OF HIGHER PRIORITY IS PRESENT, AND IF SO, CHANGE JOBS"). Apollo also had hardware interrupts and timed tasks. HAMILTON has neither, so a long step finishes before the urgent task starts.
+- **Outside effects are safe only if the outside service honors the key.** `start_step` hands out the same idempotency key on a retry. If the agent crashes after a refund but before saving, the retry stops a double refund only when the payment service checks that key (Stripe and Restate do).
+- **It is a scheduler, not durable execution.** HAMILTON saves what the agent tells it to save. It does not replay code the way Temporal or Restate do.
+- **One machine, one SQLite file.** The board survives restarts but not losing the disk. There is no cluster or failover.
+- **Tested with Kiro only.** Kiro IDE and Kiro Crew agents. Other MCP agents should work but are untested.
+- **The hosted service is one demo board** behind one write token. Everyone else runs their own.
+
+How it compares, from the vendors' own docs (checked Dec 3, 2026):
+
+- Inngest: priority "does not interrupt a step that is already executing" ([docs](https://www.inngest.com/docs/guides/priority)).
+- Restate: "rate limits and priorities planned next" ([docs](https://docs.restate.dev/foundations/key-concepts)).
+- Kiro Crew 0.14.1: mostly arrival order, with a fast lane for a waiting person and a manual `steer` interrupt, and no task importance levels ([docs/crew-check.md](docs/crew-check.md)).
+- No MCP tool we found combines urgent-first switching, saved progress and no agent rewrite. The closest, rhizome-mcp, has crash-safe claims and checkpoints but no switching we could see. That doesn't mean none exists. Our search notes are in [docs/product-research.md](docs/product-research.md).
+
 ## How it was built
 
 Every behavior started as a spec in `.kiro/specs/`. Each engine promise has a property-based test (fast-check). Steering keeps the promise wording, the honesty rules and the Apollo citations straight. Hooks rerun tests, SimSup and the Referee on save, and block edits to the Apollo source. Two custom agents check the work: `apollo-checker` verifies Apollo claims against the source, and `promise-reviewer` reviews changes against the promise. Every step, including every mistake caught along the way, is in [docs/build-log.md](docs/build-log.md).

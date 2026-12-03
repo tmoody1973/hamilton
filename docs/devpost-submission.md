@@ -107,6 +107,16 @@ Entirely in Kiro, over two days (December 2–3, 2026; every step is in `docs/bu
 
 The 1969 team's best idea wasn't speed. It was deciding ahead of time what matters most and saving progress so you can recover. That is just as true of AI agent teams. We also learned that reading the real source beats trusting the comments.
 
+## Limits (what it does not do)
+
+- **Agents have to check in.** HAMILTON can't stop an agent that never calls it. A silent agent's task is held with its progress saved after 2 minutes.
+- **It switches only at check-ins, never mid-step.** That is how Apollo worked too: a job gave way only when its own code checked for higher-priority work (`CCS NEWJOB`, `INTERPRETER.agc` lines 81–82). Apollo also had hardware interrupts. HAMILTON doesn't.
+- **Outside effects are safe only if the outside service honors the key** that `start_step` hands out.
+- **A scheduler, not durable execution.** It saves what the agent tells it to; it doesn't replay code like Temporal or Restate.
+- **One machine, one SQLite file. Tested with Kiro agents only.**
+
+Why it's still new: Inngest's docs say its priority "does not interrupt a step that is already executing." Restate lists "rate limits and priorities planned next." Kiro Crew runs waiting work mostly in arrival order. No MCP tool we found combines urgent-first switching, saved progress and no agent rewrite. That doesn't prove none exists.
+
 ## What's next for HAMILTON
 
 - **A shared public HAMILTON with an account and a board per user.** Today the hosted service at `https://hamilton.moodyco.dev` is one board protected by one write token, meant for our demos and the judges; everyone else runs their own (two minutes, or the Crew app). A real shared service needs sign-up, a separate board and token for each user, and limits against abuse.
