@@ -6,12 +6,13 @@ HAMILTON is a priority scheduler for AI agent teams, modeled on the software tha
 
 One rule ran through the whole build, set in steering: **never fake a result.** Many of the decisions below came from that rule.
 
-## Kiro surfaces: IDE and Crew
+## Kiro surfaces: IDE, Crew and CLI
 
 - **Kiro IDE** is where everything was designed and written. That covers the specs, the code, the tests, and reading the 1969 source. Most work happened in long sessions. Kiro read the mockups, wrote specs, built, ran the tests, took headless-browser screenshots of its own pages, and fixed what it saw.
 - **Kiro Crew** (0.14.1, installed with the official signed installer) is where HAMILTON was *used*. Crew ran real agents against HAMILTON's MCP service: a Crew agent checked in, took a task, and saved it as done by itself in 15 seconds. Crew also ran our custom agents (below) headless from the command line with a credit cap (`kirocrew chat --headless --budget`). That made agent checks cheap and repeatable.
 - **How they differed:** the IDE suited building, where every edit lands in front of you. Crew suited running, with agents, apps and a dashboard that keep going without you. Two things Crew did that the IDE doesn't: it refused to run HAMILTON's backend until the app was trusted by name, and it kept the app's data through an uninstall and reinstall.
-- **Not used:** Kiro Web, and the Kiro CLI itself. Crew brings its own engine, so the CLI wasn't needed.
+- **Kiro CLI** (3.8.1) was tested last, as a user would meet it. We wrote the setup from the Kiro docs first. Then `kiro-cli mcp add --name hamilton --url http://localhost:4141/mcp --scope workspace` connected a fresh folder, and a Kiro CLI agent took a task from HAMILTON, wrote the file and saved it done. The board logged "Agent A started" and "Agent A finished". It needed no code change. Our first try failed only because the instructions didn't say which folder `pnpm hamilton serve` runs in, so we fixed the instructions. Unattended runs and the switch message in the CLI are not tested yet.
+- **Not used:** Kiro Web.
 
 ## Spec-driven development
 

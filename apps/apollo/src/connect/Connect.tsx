@@ -98,7 +98,10 @@ pnpm -s hamilton status`}</Code>
           </p>
 
           <h4>Kiro CLI (Kiro in a terminal)</h4>
-          <p className="note"><b>Not tested yet.</b> This comes from the Kiro CLI docs. We have tested the Kiro IDE and Kiro Crew.</p>
+          <p className="note">
+            <b>Tested with Kiro CLI 3.8.1:</b> connecting and a full task (check in, do it, save it done). <b>Not tested yet:</b> the <code>!</code> commands and unattended runs below,
+            which come from the Kiro CLI docs.
+          </p>
           <p>Connect it with one command. It writes the same <code>.kiro/settings/mcp.json</code> the IDE reads, so copy the steering file above too.</p>
           <Code label="Terminal">{`kiro-cli mcp add --name hamilton --url http://localhost:4141/mcp --scope workspace
 kiro-cli chat`}</Code>

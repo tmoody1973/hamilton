@@ -156,7 +156,7 @@ It exits with 0 when it worked, 1 when HAMILTON couldn't do it, and 2 for a mist
 
 The [Kiro CLI](https://kiro.dev/docs/cli/setup) and HAMILTON's command-line tool fit together: Kiro agents work in terminals, and you add urgent work and watch the board from a terminal too.
 
-> **Not tested yet.** Everything in this section comes from the Kiro CLI docs (checked Dec 3, 2026). HAMILTON is tested with the Kiro IDE and Kiro Crew only. The test below takes about five minutes.
+> **Tested Dec 3, 2026 with Kiro CLI 3.8.1:** steps 1 and 3. `kiro-cli mcp add` connected a Kiro CLI agent to HAMILTON. Asked in chat, it called `next_task`, wrote the file, and saved the task done. The board logged "Agent A started" and "Agent A finished". **Not tested yet:** `!` commands inside the chat, unattended runs (step 4), the switch message reaching a Kiro CLI agent, and hooks. Those parts come from the Kiro CLI docs.
 
 **1. Connect Kiro to HAMILTON** (from your project folder, with `pnpm hamilton serve` running in the HAMILTON folder):
 
@@ -193,7 +193,7 @@ Run one per agent name (Agent A, B, C). Add urgent work with `hamilton add` from
 
 **Hooks in the Kiro CLI.** The Kiro CLI reads the same `.kiro/hooks/*.json` files. Its docs say a command hook's output reaches the agent at session start and when you send a message, not after a tool call. So a `SessionStart` hook that runs `pnpm -s hamilton status` would show the agent the board. Don't rely on an after-tool hook for "switch now". HAMILTON's own answer already carries it.
 
-**Five-minute test** (tell us what happens):
+**Five-minute test** (the one we ran):
 
 1. Install and sign in: `brew install kiro-cli` (or `curl -fsSL https://cli.kiro.dev/install | bash`), then run `kiro-cli` once.
 2. **Terminal 1, in the HAMILTON folder** (the `hamilton` command exists only there): `cd path/to/hamilton && pnpm hamilton serve`. Leave it running.
@@ -251,7 +251,9 @@ We ran the unmodified Apollo 11 lunar module software (Luminary 099) in an emula
 
 | In the Kiro IDE, a stop hook delivers "save your work and switch" and the agent reacts by itself; the after-tool hook runs but its output does not reach the agent | `spikes/interrupt-test/README.md` | Real Kiro IDE agent |
 
-Not yet checked: a non-Kiro MCP agent. Until those are tested, we don't claim them.
+| A real Kiro CLI agent (3.8.1), connected with `kiro-cli mcp add`, took a task from HAMILTON and saved it done | `docs/build-log.md` (Dec 3) | Real Kiro CLI agent |
+
+Not yet checked: a non-Kiro MCP agent, and a Kiro CLI agent being switched to urgent work. Until those are tested, we don't claim them.
 
 ## Limits
 
