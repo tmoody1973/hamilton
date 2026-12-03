@@ -123,6 +123,7 @@ Why it's still new: Inngest's docs say its priority "does not interrupt a step t
 
 - **A shared public HAMILTON with an account and a board per user.** Today the hosted service at `https://hamilton.moodyco.dev` is one board protected by one write token, meant for our demos and the judges; everyone else runs their own (two minutes, or the Crew app). A real shared service needs sign-up, a separate board and token for each user, and limits against abuse.
 
+- Test the Kiro CLI. The README has setup steps from the Kiro docs (`kiro-cli mcp add`, `!hamilton add` inside a chat, unattended agents with `--no-interactive`) and a five-minute test, but we haven't run it.
 - Test other MCP agents (Claude Code, Cursor).
 - Publish the Crew app to the Crew App Store.
 - Raise an alarm's level when the same alarm keeps repeating, the one stretch goal we listed but didn't build.

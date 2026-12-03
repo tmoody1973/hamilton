@@ -152,6 +152,55 @@ It exits with 0 when it worked, 1 when HAMILTON couldn't do it, and 2 for a mist
 
 **In a Kiro hook.** The sample app has one built on this ([`file-failing-tests.json`](apps/kiro-agents/sample-app/.kiro/hooks/file-failing-tests.json)). When you save a source or test file, it runs the tests. If any fail, it runs `hamilton add` to file one critical task, so the next agent to check in fixes the tests before its routine work. While that task is open, saving again files nothing, even after some of the tests are fixed. Open `apps/kiro-agents/sample-app` as its own Kiro workspace to use it.
 
+### With the Kiro CLI (Kiro in a terminal)
+
+The [Kiro CLI](https://kiro.dev/docs/cli/setup) and HAMILTON's command-line tool fit together: Kiro agents work in terminals, and you add urgent work and watch the board from a terminal too.
+
+> **Not tested yet.** Everything in this section comes from the Kiro CLI docs (checked Dec 3, 2026). HAMILTON is tested with the Kiro IDE and Kiro Crew only. The test below takes about five minutes.
+
+**1. Connect Kiro to HAMILTON** (from your project folder, with `pnpm hamilton serve` running):
+
+```bash
+kiro-cli mcp add --name hamilton --url http://localhost:4141/mcp --scope workspace
+```
+
+This writes `.kiro/settings/mcp.json`, the same file the Kiro IDE reads, so one setup works for both. For a HAMILTON with a write token, add the header in that file instead (the command has no header option):
+
+```json
+{ "mcpServers": { "hamilton": { "url": "https://hamilton.moodyco.dev/mcp", "headers": { "Authorization": "Bearer ${HAMILTON_TOKEN}" } } } }
+```
+
+The Kiro CLI doesn't read `.env` files, so `export HAMILTON_TOKEN=…` in the shell first.
+
+**2. Give the agent the check-in routine.** Copy [`SKILL.md`](apps/crew-app/skills/hamilton-checkin/SKILL.md) to `.kiro/steering/hamilton-checkin.md`. Steering files are read by the Kiro CLI as well as the IDE.
+
+**3. Work in a chat, and use HAMILTON without leaving it.** Start `kiro-cli chat`. A line that starts with `!` runs a shell command directly:
+
+```text
+> Check in with HAMILTON as Agent A and work on what it gives you.
+> !pnpm -s hamilton add "Fix: login accepts an empty password" --priority critical
+> !pnpm -s hamilton status
+```
+
+**4. Run agents unattended** (the "three agents overnight" setup). Each command runs one agent with no one at the keyboard, with only HAMILTON's tools pre-approved:
+
+```bash
+kiro-cli chat --v3 --no-interactive --trust-tools=@hamilton \
+  "Check in with HAMILTON as Agent A and work on what it gives you."
+```
+
+Run one per agent name (Agent A, B, C). Add urgent work with `hamilton add` from anywhere: you, a CI step, or the sample app's test-failure hook. The agent gets "Save your work and switch to Task N" in HAMILTON's answer the next time it saves a step. That route works in every Kiro surface we tested, because it needs no hook. An agent that edits files or runs commands needs Kiro's own tools trusted too: `--trust-tools=@hamilton,@builtin` trusts all of them, including shell commands, so use it only in a folder you can afford to lose. Trusting tools by server name (`@hamilton`) needs Kiro CLI 3.3.0 or newer.
+
+**Hooks in the Kiro CLI.** The Kiro CLI reads the same `.kiro/hooks/*.json` files. Its docs say a command hook's output reaches the agent at session start and when you send a message, not after a tool call. So a `SessionStart` hook that runs `pnpm -s hamilton status` would show the agent the board. Don't rely on an after-tool hook for "switch now". HAMILTON's own answer already carries it.
+
+**Five-minute test** (tell us what happens):
+
+1. Install and sign in: `brew install kiro-cli` (or `curl -fsSL https://cli.kiro.dev/install | bash`), then run `kiro-cli` once.
+2. In one terminal: `pnpm hamilton serve`. In a new empty folder: run the `mcp add` command from step 1 above, then `kiro-cli chat`. Type `/mcp` and check that `hamilton` is listed.
+3. In another terminal, from the HAMILTON folder: `pnpm -s hamilton add "Write notes.txt saying hello" --id 1`.
+4. In the chat: *"Call the HAMILTON tool next_task with agent Agent A, do the task, then call save_progress with step id done."* Approve the tool calls.
+5. Back in the other terminal, run `pnpm -s hamilton status`. Pass if it shows `Done: 1.`
+
 ### Use it with your own agents
 
 - **Kiro Crew:** install the Crew App, which bundles everything: `kirocrew app install https://github.com/tmoody1973/hamilton-crew-app` ([repo](https://github.com/tmoody1973/hamilton-crew-app)).

@@ -69,11 +69,14 @@ pnpm install
 pnpm hamilton serve`}</Code>
           <p>
             It listens at <code>http://localhost:4141/mcp</code>. Open <code>http://localhost:4141/board</code> to see the board, or run the job board page with{" "}
-            <code>pnpm --filter dashboard dev</code>. Add a task with:
+            <code>pnpm --filter dashboard dev</code>. In a second terminal, add a task and see the board:
           </p>
-          <Code label="Terminal">{`curl -X POST http://localhost:4141/tasks -H 'content-type: application/json' \\
-  -d '{"id":"1","title":"Fix the login bug","priority":"critical"}'`}</Code>
-          <p className="note">Priorities are <code>critical</code>, <code>normal</code> and <code>can_wait</code>.</p>
+          <Code label="Terminal">{`pnpm -s hamilton add "Fix the login bug" --priority critical
+pnpm -s hamilton status`}</Code>
+          <p className="note">
+            Priorities are <code>critical</code>, <code>normal</code> and <code>can_wait</code>. Every option, real example output and what each error means are in the{" "}
+            <a href={`${REPO}#the-command-line-tool-hamilton-add-hamilton-status`}>README</a>.
+          </p>
         </section>
 
         <section aria-labelledby="pick">
@@ -84,7 +87,7 @@ pnpm hamilton serve`}</Code>
           <Code label="Terminal">{`kirocrew app install ${CREW_APP}`}</Code>
           <p>Then enable it in Crew&rsquo;s App Store and say yes when Crew asks you to trust it (the app runs its own backend). Open a chat with <code>hamilton-agent-a</code> and say &ldquo;Check in with HAMILTON&rdquo;.</p>
 
-          <h4>Kiro IDE or Kiro CLI: add the MCP server</h4>
+          <h4>Kiro IDE: add the MCP server</h4>
           <p>Put this in your project&rsquo;s <code>.kiro/settings/mcp.json</code>, or install the HAMILTON Power from <a href={`${REPO}/tree/main/packages/hamilton-power`}>packages/hamilton-power</a>, which bundles it with the check-in instructions.</p>
           <Code label=".kiro/settings/mcp.json">{MCP_JSON}</Code>
           <p>
@@ -92,6 +95,22 @@ pnpm hamilton serve`}</Code>
             project&rsquo;s <code>.kiro/steering/</code> folder. For the &ldquo;switch to urgent work&rdquo; message to reach a busy Kiro agent, also copy the{" "}
             <a href={`${REPO}/tree/main/apps/kiro-agents/sample-app/.kiro/hooks`}>sample app&rsquo;s hooks</a> and{" "}
             <a href={`${REPO}/tree/main/apps/kiro-agents/sample-app/scripts`}>scripts</a>.
+          </p>
+
+          <h4>Kiro CLI (Kiro in a terminal)</h4>
+          <p className="note"><b>Not tested yet.</b> This comes from the Kiro CLI docs. We have tested the Kiro IDE and Kiro Crew.</p>
+          <p>Connect it with one command. It writes the same <code>.kiro/settings/mcp.json</code> the IDE reads, so copy the steering file above too.</p>
+          <Code label="Terminal">{`kiro-cli mcp add --name hamilton --url http://localhost:4141/mcp --scope workspace
+kiro-cli chat`}</Code>
+          <p>Inside the chat, a line that starts with <code>!</code> runs a command, so you can add urgent work without leaving it:</p>
+          <Code label="Kiro CLI chat">{`!pnpm -s hamilton add "Fix: login accepts an empty password" --priority critical
+!pnpm -s hamilton status`}</Code>
+          <p>To run agents with no one at the keyboard, one per agent name, with only HAMILTON&rsquo;s tools pre-approved:</p>
+          <Code label="Terminal">{`kiro-cli chat --v3 --no-interactive --trust-tools=@hamilton \\
+  "Check in with HAMILTON as Agent A and work on what it gives you."`}</Code>
+          <p>
+            The &ldquo;switch to urgent work&rdquo; message arrives in HAMILTON&rsquo;s own answer when the agent saves a step, so it needs no hook. Details and a five-minute test are in the{" "}
+            <a href={`${REPO}#with-the-kiro-cli-kiro-in-a-terminal`}>README</a>.
           </p>
 
           <h4>Any other agent that speaks MCP</h4>
