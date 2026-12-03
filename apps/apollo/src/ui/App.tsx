@@ -142,7 +142,10 @@ export function Desk({ shift, practice = false, autoStart = false, onPracticeDon
       // Before the alarm is read, the keyboard drives the DSKY: V 0 5 N 0 9 Enter.
       if (!state.rulebookOpen && state.readout.stage !== "shown") {
         const key = fromKeyboard(e);
-        if (key && el.tagName !== "BUTTON") {
+        // A typed key always goes to the DSKY, even when one of its keys has focus from a click. Only Enter on a button
+        // outside the DSKY keeps its usual meaning (press that button), so keyboard users can still use the page.
+        const onOtherButton = el.tagName === "BUTTON" && !el.closest(".dsky-unit");
+        if (key && !(key === "ENTR" && onOtherButton)) {
           e.preventDefault();
           play("key");
           send({ type: "KEY", key });

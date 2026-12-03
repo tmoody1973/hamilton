@@ -71,7 +71,14 @@ export function Dsky({ shift, state, onKey }: { shift: Shift; state: DeskState; 
         )}
       </div>
       {!restart && r.stage !== "shown" && (
-        <p className="dsky-hint">Read the alarm: <b>VERB 0 5 · NOUN 0 9 · ENTR</b>. <span className="note">Keyboard: V 0 5 N 0 9 Enter.</span></p>
+        <p className="dsky-hint" aria-live="polite">
+          {r.error
+            ? <><b>OPR ERR:</b> that entry was not VERB 05 NOUN 09. Start again with VERB.</>
+            : r.stage === "verb" ? <>Verb {r.verb || "_ _"}: now type <b>{r.verb.length < 2 ? "0 5" : "NOUN"}</b>.</>
+            : r.stage === "noun" ? <>Noun {r.noun || "_ _"}: now type <b>{r.noun.length < 2 ? "0 9" : "ENTR"}</b>.</>
+            : <>Read the alarm: <b>VERB 0 5 · NOUN 0 9 · ENTR</b>.</>}
+          {" "}<span className="note">Keyboard: V 0 5 N 0 9 Enter.</span>
+        </p>
       )}
       {shown && r.prog && <p className="dsky-hint note">RSET turns the PROG light off.</p>}
     </section>
