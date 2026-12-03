@@ -187,6 +187,11 @@ export async function startService(opts: ServiceOptions): Promise<RunningService
         h.setMode(b.mode, now());
         return send(res, 200, { ok: true, mode: b.mode });
       }
+      // Clear the board for a fresh demo take. A write: needs the token when one is set.
+      if (req.method === "POST" && url.pathname === "/reset") {
+        h.reset(now());
+        return send(res, 200, { ok: true });
+      }
       if (req.method === "POST" && url.pathname === "/capacity") {
         const b = (await readBody(req)) as { capacity?: number } | undefined;
         try {

@@ -42,6 +42,7 @@ describe("write token", () => {
       ["POST /tasks", () => post("/tasks", task)],
       ["POST /mode", () => post("/mode", { mode: "off" })],
       ["POST /capacity", () => post("/capacity", { capacity: 5 })],
+      ["POST /reset", () => post("/reset", {})],
       ["POST /save-point", () => post("/save-point", { agent: "A", task: "1", step: "s" })],
       ["GET /urgent", () => call("/urgent?agent=A")],
       ["POST /simsup/fire", () => post("/simsup/fire", { type: "flood" })],

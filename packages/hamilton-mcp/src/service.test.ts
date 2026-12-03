@@ -173,4 +173,11 @@ describe("hamilton-mcp", () => {
     expect(h.mode).toBe("on");
     expect((await fetch(`${svc.url}/api/urgent?agent=A`)).status).toBe(404);
   });
+  it("clears the board on POST /reset", async () => {
+    await post("/tasks", { id: "r1", title: "To be cleared", priority: "normal" });
+    expect((await post("/reset", {})).json).toEqual({ ok: true });
+    const board = await (await fetch(`${svc.url}/board`)).json();
+    expect(board.tasks).toHaveLength(0);
+    expect(board.mode).toBe("on");
+  });
 });

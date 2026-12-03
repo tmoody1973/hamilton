@@ -1,6 +1,6 @@
 {
   "name": "hamilton",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "displayName": "HAMILTON",
   "description": "Apollo 11's overload moves for your agent team: urgent work runs first, routine work pauses without losing progress, crashed agents resume from saved progress, and every call comes with a plain-English alarm.",
   "author": "Tarik Moody",
