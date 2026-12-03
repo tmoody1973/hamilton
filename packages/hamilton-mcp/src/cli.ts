@@ -4,14 +4,20 @@ import { CLIENT_USAGE, runClient } from "./client.js";
 import { IdleReset } from "./idle-reset.js";
 import { startService } from "./service.js";
 
-const [cmd, ...rest] = process.argv.slice(2);
+// No command means serve, so a bare `pnpm hamilton` still starts the service.
+const [cmd = "serve", ...rest] = process.argv.slice(2);
 if (cmd === "add" || cmd === "status") {
-  const result = await runClient(cmd, rest, {
-    url: (process.env.HAMILTON_URL ?? "http://localhost:4141").replace(/\/+$/, ""),
-    ...(process.env.HAMILTON_TOKEN ? { token: process.env.HAMILTON_TOKEN } : {}),
-    fetch,
-    now: Date.now,
-  });
+  let result;
+  try {
+    result = await runClient(cmd, rest, {
+      url: (process.env.HAMILTON_URL ?? "http://localhost:4141").replace(/\/+$/, ""),
+      ...(process.env.HAMILTON_TOKEN ? { token: process.env.HAMILTON_TOKEN } : {}),
+      fetch,
+      now: Date.now,
+    });
+  } catch (e) {
+    result = { code: 1, out: `Something went wrong talking to HAMILTON: ${(e as Error).message.replace(/\/\/[^/@\s]*@/g, "//")}` };
+  }
   (result.code === 0 ? console.log : console.error)(result.out);
   process.exit(result.code);
 }

@@ -80,7 +80,7 @@ pnpm -s hamilton status
 
 Set `HAMILTON_URL` to point at another HAMILTON (default `http://localhost:4141`) and `HAMILTON_TOKEN` if it needs the write token. `status` only reads, so it needs no token.
 
-The sample app has a Kiro hook built on this ([`file-failing-tests.json`](apps/kiro-agents/sample-app/.kiro/hooks/file-failing-tests.json)). When you save a source or test file, it runs the tests. If any fail, it files one critical task, so the next agent to check in fixes the tests before its routine work. Saving again while the same tests fail doesn't file a second task.
+The sample app has a Kiro hook built on this ([`file-failing-tests.json`](apps/kiro-agents/sample-app/.kiro/hooks/file-failing-tests.json)). When you save a source or test file, it runs the tests. If any fail, it files one critical task, so the next agent to check in fixes the tests before its routine work. While that task is open, saving again files nothing, even after some of the tests are fixed.
 
 ### Use it with your own agents
 
@@ -150,7 +150,7 @@ How it compares, from the vendors' own docs (checked Dec 3, 2026):
 
 ## How it was built
 
-Every behavior started as a spec in `.kiro/specs/`. Each engine promise has a property-based test (fast-check). Steering keeps the promise wording, the honesty rules and the Apollo citations straight. Hooks rerun tests, SimSup and the Referee on save, and block edits to the Apollo source. Two custom agents check the work: `apollo-checker` verifies Apollo claims against the source, and `promise-reviewer` reviews changes against the promise. Kiro's built-in code reviewer checked the CLI and the test-failure hook before they were pushed. Over two rounds it found 8 issues and none blocking, and we fixed all of them; details are in [docs/kiro-writeup.md](docs/kiro-writeup.md). Every step, including every mistake caught along the way, is in [docs/build-log.md](docs/build-log.md).
+Every behavior started as a spec in `.kiro/specs/`. Each engine promise has a property-based test (fast-check). Steering keeps the promise wording, the honesty rules and the Apollo citations straight. Hooks rerun tests, SimSup and the Referee on save, and block edits to the Apollo source. Two custom agents check the work: `apollo-checker` verifies Apollo claims against the source, and `promise-reviewer` reviews changes against the promise. Kiro's built-in code reviewer checked the CLI and the test-failure hook before they were pushed. Over three rounds it found 15 issues, none blocking, and we fixed all of them; details are in [docs/kiro-writeup.md](docs/kiro-writeup.md). Every step, including every mistake caught along the way, is in [docs/build-log.md](docs/build-log.md).
 
 ## Pre-existing code and assets
 

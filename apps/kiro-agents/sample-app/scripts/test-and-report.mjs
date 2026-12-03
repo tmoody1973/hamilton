@@ -2,16 +2,37 @@
 // Kiro runs this when a source or test file is saved (hook: .kiro/hooks/file-failing-tests.json).
 // It runs the tests. If any fail, it files ONE critical task on HAMILTON with `hamilton add`,
 // so the next agent to check in drops its routine work and fixes the tests.
-// The task id comes from the names of the failing tests, so saving again while the same
-// tests fail does not file a second task. If that task is already done and the same tests
-// break again, it files a new one.
+// One open "fix the tests" task at a time: while one is open, saving again (even after fixing
+// some of the tests) files nothing. Once it is done and tests fail again, it files the next one.
 // It never blocks the save: when anything goes wrong it says so and exits 0.
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { authHeaders, BASE, tryFetch } from "./hamilton-common.mjs";
+import { authHeaders, BASE } from "./hamilton-common.mjs";
+
+/**
+ * fetch and read the JSON body, all under one time limit (headers and body).
+ * Never throws: returns null when the service is down, stalls or sends no JSON.
+ */
+async function fetchJson(url, init = {}, ms = 3000) {
+  try {
+    const res = await fetch(url, { ...init, signal: AbortSignal.timeout(ms) });
+    const body = await res.json().catch(() => null);
+    return { ok: res.ok, status: res.status, body };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A test name made safe for a task title. Anyone who can edit a test controls its name, and
+ * agents read task titles, so: no control characters or line breaks, short, and quoted.
+ */
+function safeName(name) {
+  const clean = name.replace(/[\u0000-\u001f\u007f-\u009f]/g, " ").replace(/\s+/g, " ").replace(/"/g, "'").trim();
+  return `"${clean.length > 60 ? `${clean.slice(0, 57)}...` : clean}"`;
+}
 
 const appDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -53,26 +74,23 @@ function failingTests(tap) {
 }
 
 const failed = failingTests(run.stdout ?? "");
-const shownTests = failed.length > 0 ? failed.slice(0, 2).join("; ") : "the test run";
-const title = `Fix failing tests: ${shownTests}${failed.length > 2 ? ` and ${failed.length - 2} more` : ""}`.slice(0, 200);
-// If no test names could be read (a file failed to load, say), use a fixed id: raw TAP output
-// holds durations that change every run, and hashing it would file a new task on every save.
-const idSource = failed.length > 0 ? [...failed].sort().join("\n") : "unparsed-test-failure";
-const baseId = `fix-tests-${createHash("sha256").update(idSource).digest("hex").slice(0, 8)}`;
+const count = failed.length > 0 ? `${failed.length} failing` : "the test run failed";
+const names = failed.slice(0, 2).map(safeName).join("; ");
+const title = `Fix failing tests (${count})${names ? `: ${names}` : ""}${failed.length > 2 ? ` and ${failed.length - 2} more` : ""}`.slice(0, 200);
 
-// Look at the board (reading is open, so no token): is there an open task for these failures,
-// or only finished ones? A finished one means the tests broke again, so file a fresh task.
+// Look at the board (reading is open, so no token). An open fix-tests task means it is already
+// filed, even if the set of failing tests has changed since. Only finished ones: file the next.
+const baseId = "fix-tests";
 let id = baseId;
-const boardRes = await tryFetch(`${BASE}/board`, { headers: { accept: "application/json" } });
-if (boardRes?.ok) {
-  const board = await boardRes.json().catch(() => null);
-  const same = (board?.tasks ?? []).filter((t) => t.id === baseId || t.id.startsWith(`${baseId}-`));
-  const open = same.find((t) => t.status !== "done");
+const board = await fetchJson(`${BASE}/board`, { headers: { accept: "application/json" } });
+if (board?.ok && Array.isArray(board.body?.tasks)) {
+  const ours = board.body.tasks.filter((t) => t.id === baseId || /^fix-tests-\d+$/.test(t.id));
+  const open = ours.find((t) => t.status !== "done");
   if (open) {
     console.log(`Already filed as ${open.id}. HAMILTON has it.`);
     process.exit(0);
   }
-  if (same.length > 0) id = `${baseId}-${same.length + 1}`;
+  if (ours.length > 0) id = `${baseId}-${ours.length + 1}`;
 }
 
 // Use the hamilton CLI when this app sits inside the HAMILTON repo; otherwise talk HTTP directly.
@@ -84,9 +102,12 @@ if (existsSync(join(repo, "packages", "hamilton-mcp", "src", "cli.ts"))) {
     timeout: 20_000,
     env: { ...process.env, HAMILTON_URL: BASE },
   });
-  // If pnpm couldn't start (not installed, or pnpm.cmd on Windows), fall through to plain HTTP below.
-  if (!cli.error && cli.status !== null) {
-    const said = `${cli.stdout ?? ""}${cli.stderr ?? ""}`.replace(/^>.*\n/gm, "").replace(/.*ELIFECYCLE.*\n?/g, "").trim();
+  // Use the CLI's answer only if it is one of HAMILTON's own answers. If pnpm couldn't start
+  // (not installed, pnpm.cmd on Windows) or the CLI itself broke (deps missing), fall through
+  // to plain HTTP below.
+  const said = `${cli.stdout ?? ""}${cli.stderr ?? ""}`.replace(/^>.*\n/gm, "").replace(/.*ELIFECYCLE.*\n?/g, "").trim();
+  const hamiltonAnswered = /^(Added task|Not added:|Not sent:|HAMILTON refused|Can't reach HAMILTON)/m.test(said);
+  if (!cli.error && hamiltonAnswered) {
     console.log(said.includes("already on the board") ? `Already filed as ${id}. HAMILTON has it.` : said);
     process.exit(0);
   }
@@ -108,7 +129,7 @@ if (process.env.HAMILTON_TOKEN?.trim() && !tokenSafe) {
   );
   process.exit(0);
 }
-const res = await tryFetch(`${BASE}/tasks`, {
+const res = await fetchJson(`${BASE}/tasks`, {
   method: "POST",
   headers: { "content-type": "application/json", ...authHeaders() },
   body: JSON.stringify({ id, title, priority: "critical" }),
@@ -117,6 +138,6 @@ if (!res) {
   console.log(`Tests fail, but HAMILTON isn't reachable at ${where}. Nothing filed.`);
   process.exit(0);
 }
-const body = await res.json().catch(() => ({}));
+const body = res.body ?? {};
 if (body.ok) console.log(`Filed critical task ${id}: "${title}".`);
 else console.log(body.reason?.includes("already on the board") ? `Already filed as ${id}. HAMILTON has it.` : `Not filed: ${body.reason ?? res.status}`);

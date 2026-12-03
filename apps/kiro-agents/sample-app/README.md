@@ -8,6 +8,6 @@ Run the tests with `npm test`. Three tests fail on purpose: they are the bugs in
 
 - `check-in.json`: at session start, the agent asks HAMILTON where it was.
 - `ask-hamilton.json`: after each tool call and before stopping, it asks HAMILTON whether to switch to urgent work.
-- `file-failing-tests.json`: when a file in `src/` or `test/` is saved, it runs the tests (`scripts/test-and-report.mjs`). If any fail, it files one critical task with `hamilton add`. The task id comes from the failing test names, so saving again doesn't file a duplicate. If HAMILTON is down, it says so and the save goes through.
+- `file-failing-tests.json`: when a file in `src/` or `test/` is saved, it runs the tests (`scripts/test-and-report.mjs`). If any fail, it files one critical task with `hamilton add`. While that task is open, saving again files nothing; once it is done, the next failure files a new one. If HAMILTON is down, it says so and the save goes through.
 
 Open this folder as its own Kiro workspace so Kiro loads these hooks.

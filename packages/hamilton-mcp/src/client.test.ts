@@ -80,6 +80,13 @@ describe("hamilton add", () => {
     expect(safeForToken("not a url")).toBe(false);
   });
 
+  it("says plainly when a reply says ok but holds no task", async () => {
+    const odd = (async () => new Response(JSON.stringify({ ok: true }))) as unknown as typeof fetch;
+    const r = await runClient("add", ["x"], { url: "http://127.0.0.1:4141", fetch: odd, now: () => 0 });
+    expect(r.code).toBe(1);
+    expect(r.out).toContain("sent no task back");
+  });
+
   it("gives up on a service that never answers", async () => {
     const stall = ((_u: string, init: RequestInit) =>
       new Promise((_, reject) => init.signal!.addEventListener("abort", () => reject(init.signal!.reason)))) as unknown as typeof fetch;

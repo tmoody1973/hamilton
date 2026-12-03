@@ -139,6 +139,9 @@ export async function runAdd(args: string[], env: ClientEnv): Promise<CliOutput>
   }
   if (!body.ok) return { code: 1, out: `Not added: ${body.reason}` };
   const t = body.task;
+  if (!t || typeof t !== "object" || typeof t.id !== "string") {
+    return { code: 1, out: `${shownUrl(env.url)} said ok but sent no task back. Is that really HAMILTON?` };
+  }
   const where =
     t.status === "running"
       ? `${t.owner} is on it now.`
