@@ -1,3 +1,5 @@
+> **Superseded on Dec 3, 2026 by [`docs/video/script.md`](video/script.md).** This plan was written before the build and says things that turned out untrue (for example, the Referee plays recordings and does not run the software live). Kept for the record.
+
 # Video plan (under 3 minutes)
 
 One story: a person makes the 1969 call by hand, then today's AI agents get the same call made for them, then the real 1969 code checks the work. This plan assumes both tests in HANDOFF.md passed. Fallbacks are at the end.

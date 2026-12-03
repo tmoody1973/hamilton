@@ -24,7 +24,22 @@ export default function About() {
       <Header status="ABOUT" />
       <main id="main" tabIndex={-1} className="about">
         <p className="label">ABOUT</p>
-        <h2 className="about-title">Who HAMILTON is named for, and what it does</h2>
+        <h2 className="about-title">The problem, the person who solved it in 1969, and the proof</h2>
+
+        <section aria-labelledby="problem">
+          <h3 id="problem">The problem, in one minute</h3>
+          <p className="about-big">
+            It&rsquo;s 2 a.m. You left three AI agents working on your app. A security fix comes in, and every agent is busy. Without a scheduler, the fix waits behind
+            thirty routine tasks, and if an agent crashes it starts over. <b>With HAMILTON, the least important task is paused with its progress saved, the fix starts
+            at once, and nothing is lost.</b>
+          </p>
+          <p>
+            In our recorded demo run (scripted agents), the fix arrives with 30 tasks ahead of it. With HAMILTON it is done in 200 seconds; without, it takes 640, and the
+            crashed agent repeats 2 finished steps. With a real Kiro Crew agent, whose instructions never mentioned the urgent task, HAMILTON&rsquo;s answer told it to switch,
+            it did the fix, and then it picked its old task back up without redoing the step it had saved.
+          </p>
+          <p>Margaret Hamilton&rsquo;s team solved this exact problem in 1969.</p>
+        </section>
 
         <section aria-labelledby="mh">
           <h3 id="mh">Margaret Hamilton (1936–2026)</h3>

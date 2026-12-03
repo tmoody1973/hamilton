@@ -1,0 +1,104 @@
+# Devpost submission: HAMILTON
+
+Copy each section into the matching field on Devpost.
+
+## Project name
+HAMILTON
+
+## Tagline (under 200 characters)
+When your AI agents are all busy and something urgent arrives, HAMILTON puts it first, saves what was in progress, and loses nothing, the way Apollo 11's computer did in 1969.
+
+## Category and bonus prizes
+- **Category:** Resurrection
+- **Bonus:** Best Kiro Crew App, https://github.com/tmoody1973/hamilton-crew-app
+
+## Links
+- **Try it (no install):** https://hamilton-green-five.vercel.app
+- **Code:** https://github.com/tmoody1973/hamilton (MIT)
+- **Kiro Crew app:** https://github.com/tmoody1973/hamilton-crew-app
+- **How we used Kiro:** https://github.com/tmoody1973/hamilton/blob/main/docs/kiro-writeup.md
+- **Video:** (YouTube link)
+
+## Inspiration
+
+It's 2 a.m. A developer has left three Kiro agents working on an app. A security fix comes in, and every agent is busy with something routine. Without a scheduler, the fix waits its turn behind thirty other tasks. If an agent crashes halfway through, its replacement starts over and repeats work that was already done.
+
+Margaret Hamilton's team solved this problem in 1969. Minutes before Apollo 11 landed, its computer was asked to do more than it had time for and flashed alarm 1202. Her software didn't freeze. It dropped the less important jobs, restarted in a split second from a safe place, and kept steering, and the lander touched down. She also coined the term "software engineering". She died on September 30, 2026. HAMILTON is named for her.
+
+## What it does
+
+HAMILTON is a scheduler that AI agents check in with. It's a scheduling layer for agent teams, not a framework you rewrite your code into. Agents call four MCP tools: `next_task`, `save_progress`, `where_was_i` and `report_overload`. It makes four moves:
+
+- **Urgent work goes first.** When every agent is busy and more important work arrives, the least important task is paused with its progress saved, and its agent is told "Save your work and switch to Task N." The board raises alarm **1202**, as Apollo did.
+- **Crashes lose nothing.** A new session asks "where was I?" and skips every saved step. A step marked done never runs twice.
+- **Bad save points are caught.** A checkpoint that can't be trusted is dropped, and the task restarts from the last good one (alarm **1107**).
+- **Rate limits are respected.** An agent told "too many requests" gets no new work for 30 seconds (alarm **1105**).
+
+Every alarm is one plain-English sentence with a level and a "what to do" line, modeled on the 1969 alarm list.
+
+In our recorded demo run, the security fix arrives with 30 routine tasks ahead of it. With HAMILTON it starts at once and is done in 200 seconds. Without HAMILTON it waits behind all 30 and takes 640 seconds, and the crashed agent repeats 2 finished steps. *(Scripted agents, so the run is identical every time.)*
+
+**With real agents:**
+- **In Kiro Crew,** an agent whose instructions never mentioned the urgent task saved a step, read "Save your work and switch" in HAMILTON's answer, switched to the fix, and then resumed its old task without redoing the saved step.
+- **In the Kiro IDE,** the same message reaches a busy agent through a stop hook.
+
+**The resurrection, and the proof it's real.** We didn't stop at being "inspired by" Apollo. We ran the unmodified Apollo 11 lunar module program (Luminary 099) in the yaAGC emulator and overloaded it until it raised its own 1202. We read its job slots from memory, recorded 12 runs, and scored HAMILTON's real engine against them. The **Referee** page plays those recordings beside HAMILTON: every decision matches except one difference on purpose, because Apollo threw cleared work away and HAMILTON saves it.
+
+Along the way we found that our 1202 came from a flood of key presses, not radar, so we say so. We also found that the program searches 8 job slots, even though its own comment and constant say 7.
+
+**The Mission Desk** lets anyone, even a 14-year-old, feel the 1969 job:
+- Four cards explain how the computer juggled jobs, then a coach walks you through a practice alarm.
+- The DSKY's PROG light comes on, and you key VERB 0 5, NOUN 0 9, ENTR, as the crew did, to read the code.
+- You hear the real NASA audio: "It's a 1202." "We're Go on that alarm."
+
+## How we built it
+
+Entirely in Kiro, over two days (December 2–3, 2026; every step is in `docs/build-log.md`). It's a pnpm monorepo in TypeScript:
+- a pure engine with a SQLite board that survives restarts;
+- an MCP service on the official SDK;
+- SimSup, a failure injector with 8 attacks and 9 scenarios;
+- a job board;
+- the Mission Desk and Referee;
+- a Kiro Crew app and a Kiro Power.
+
+- **Specs:** 13 specs in EARS form. When a requirement changed (Apollo raised 1202 for *any* job with no free slot, not only when something was paused), the spec changed first, and the engine, tests and Referee followed.
+- **Property-based tests:** 22 (fast-check), including the brief's eight promises. We broke the engine on purpose to prove each property catches its bug.
+- **Steering:** the promise is word-for-word ("never reword"), "never fake a result", and the Apollo map loads only for engine files.
+- **Hooks:** 7. They rerun engine tests, SimSup and the Referee comparison on save, check every Apollo citation, and block edits to the 1969 source. Two more hooks in the sample app carry the interrupt line.
+- **Custom agents:**
+  - `apollo-checker` confirmed our Apollo claims line by line.
+  - `promise-reviewer` ran in Kiro Crew and returned "fix first". It found a stale test report, a missing property test and a weak guard hook, and we fixed all three.
+- **MCP:** HAMILTON *is* an MCP server, so any MCP agent can use it with one config entry.
+- **Kiro Crew:** an installable app with HAMILTON's backend, the tools, a check-in skill, three agents, a dashboard page with live warning lights, and a Cmd+K command. It installs straight from GitHub.
+
+## Challenges we ran into
+
+- **Making the old code tell the truth.** Our first alarm detector counted the DSKY's RSET key as a 1202. We printed before-and-after values and found five false alarms out of six. We also had job names wrong twice before any claim went out.
+- **The interrupt line.** Kiro's docs said an after-tool hook's output reaches the agent. In the IDE it runs but doesn't reach it, and Crew doesn't load workspace hooks at all. We tested three routes and kept the two that work: a stop hook in the IDE, and the instruction inside HAMILTON's own answer in Crew.
+- **Honesty under deadline.** The mockup promised "4 of 4 match". The data said otherwise until we fixed the engine, so the page showed "Differs" until it was really true.
+
+## Accomplishments that we're proud of
+
+- Running the real 1969 software and letting it grade our work.
+- A real Kiro Crew agent switching to urgent work by itself, with nothing in its prompt about it.
+- A game a first-time player can learn in two minutes, with no accessibility violations found by axe.
+
+## What we learned
+
+The 1969 team's best idea wasn't speed. It was deciding ahead of time what matters most and saving progress so you can recover. That is just as true of AI agent teams. We also learned that reading the real source beats trusting the comments.
+
+## What's next for HAMILTON
+
+- Test other MCP agents (Claude Code, Cursor).
+- Publish the Crew app to the Crew App Store.
+- Raise an alarm's level when the same alarm keeps repeating, the one stretch goal we listed but didn't build.
+
+## Built with
+TypeScript, Node.js (`node:sqlite`), Model Context Protocol (official TypeScript SDK), React, Vite, Vitest, fast-check, esbuild, Docker, Vercel, Kiro IDE, Kiro Crew, yaAGC/webAGC and yaYUL (Virtual AGC project, used only to make the recordings), the Apollo 11 source (public domain).
+
+## Pre-existing material (disclosed)
+- The Apollo 11 source is included unedited as a git submodule.
+- The emulator is downloaded by a setup script and not redistributed (GPL).
+- npm packages are listed in `package.json`.
+- The planning pack (brief, prompts, mockups) is in the first commit.
+- Images and audio are public domain (NASA, Draper Laboratory, the White House), credited where they appear.

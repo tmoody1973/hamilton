@@ -2,6 +2,8 @@
 
 HAMILTON is a priority scheduler for AI agent teams, modeled on the software that landed Apollo 11. It was built in Kiro from an empty folder. That covers an engine, an MCP service, a failure injector, a dashboard, a game, an emulator investigation of the real 1969 code, a Kiro Crew app and a Kiro Power. The full step-by-step record, mistakes included, is [`docs/build-log.md`](build-log.md). Every claim below points at a file in the repo.
 
+**Who it's for:** a developer running three Kiro agents overnight. When a security fix arrives and every agent is busy, HAMILTON pauses the least important task with its progress saved and starts the fix at once. It's a scheduling layer for agent teams, checked against the real Apollo 11 software. Apollo is the proof, not the pitch.
+
 One rule ran through the whole build, set in steering: **never fake a result.** Many of the decisions below came from that rule.
 
 ## Kiro surfaces: IDE and Crew
