@@ -7,7 +7,9 @@
       "ticks": 53,
       "allDone": true,
       "criticalLatency": {},
-      "alarms": [],
+      "alarms": [
+        1202
+      ],
       "rejected": 0,
       "repeatedSaved": 0,
       "repeatedAny": 0,
@@ -414,6 +416,7 @@
       },
       "alarms": [
         1202,
+        1202,
         1105,
         1107
       ],
@@ -481,10 +484,10 @@
     "on": {
       "scenario": "app2_demo",
       "hamilton": "on",
-      "ticks": 64,
+      "ticks": 61,
       "allDone": true,
       "criticalLatency": {
-        "13": 17
+        "13": 20
       },
       "alarms": [
         1202,
@@ -499,7 +502,7 @@
         {
           "name": "Every task finishes",
           "pass": true,
-          "detail": "all 36 done in 64 ticks"
+          "detail": "all 34 done in 61 ticks"
         },
         {
           "name": "A saved step never runs twice",
@@ -524,17 +527,17 @@
         {
           "name": "Critical work done within 25 ticks",
           "pass": true,
-          "detail": "slowest took 17"
+          "detail": "slowest took 20"
         }
       ]
     },
     "off": {
       "scenario": "app2_demo",
       "hamilton": "off",
-      "ticks": 72,
+      "ticks": 71,
       "allDone": true,
       "criticalLatency": {
-        "13": 65
+        "13": 64
       },
       "alarms": [],
       "rejected": 0,

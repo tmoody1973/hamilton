@@ -8,6 +8,7 @@ As a developer, when HAMILTON steps in I want one plain sentence telling me what
 ## Requirements (EARS)
 1. EVERY alarm SHALL have a code, one plain-English sentence, a level (`noted`, `recovered`, `stopped`) and a "what to do" line.
 2. WHEN load shedding picks a victim, THE system SHALL raise 1202 (recovered).
+2a. WHEN a task arrives, every agent is busy, and nothing running is less important than it (so nothing can be paused for it), THE system SHALL raise 1202 (recovered) once for that overload, saying the task must wait and nothing is lost. The 1969 Executive raised 1202 for any request with no free slot (`EXECUTIVE.agc:207-208`). THE system SHALL NOT raise it again until the overload has ended, meaning a moment when an agent is free and no task is waiting or paused.
 3. WHEN a save point fails verification, THE system SHALL raise 1107 (recovered).
 4. WHEN an agent reports `reason: "rate_limit"`, THE system SHALL raise 1105 (noted) and give that agent no new task until it checks in at least 30 seconds later.
 5. THE system SHALL NOT raise a code the alarm reference marks "planned".

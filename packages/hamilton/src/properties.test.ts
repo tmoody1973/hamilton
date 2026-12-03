@@ -250,3 +250,25 @@ describe("properties", () => {
     );
   });
 });
+
+describe("property: work that cannot pause anything waits, and says so once", () => {
+  it("any flood behind a full set of critical tasks raises exactly one 1202 and loses nothing", () => {
+    fc.assert(
+      fc.property(fc.integer({ min: 1, max: 5 }), fc.array(priority, { minLength: 1, maxLength: 20 }), (capacity, flood) => {
+        const h = new Hamilton({ path: ":memory:", capacity });
+        for (let i = 0; i < capacity; i++) {
+          h.addTask({ id: `run${i}`, title: `Running ${i}`, priority: "critical" }, i);
+          h.nextTask(`A${i}`, i);
+        }
+        flood.forEach((p, i) => h.addTask({ id: `w${i}`, title: `Waiting ${i}`, priority: p }, 100 + i));
+        const board = h.getBoard(200);
+        const alarms = board.alarms.filter((a) => a.code === 1202);
+        expect(alarms).toHaveLength(1);
+        expect(board.tasks.filter((t) => t.status === "running")).toHaveLength(capacity);
+        expect(board.tasks.filter((t) => t.status === "waiting")).toHaveLength(flood.length);
+        h.close();
+      }),
+      RUNS,
+    );
+  });
+});

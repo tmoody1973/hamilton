@@ -9,6 +9,9 @@ export function sentence1202(args: {
   return `All agents busy. "${args.urgentTitle}" arrived. ${args.agent} will pause "${args.victimTitle}" (progress saved) to take it. Safe to keep going.`;
 }
 
+export function sentence1202Waiting(args: { title: string }): string {
+  return `All agents busy. "${args.title}" must wait its turn, because nothing running is less important. Nothing is lost. Safe to keep going.`;
+}
 export function sentence1107(args: { title: string; resumeStepName: string | null }): string {
   const from = args.resumeStepName
     ? `the last good save point ("${args.resumeStepName}")`

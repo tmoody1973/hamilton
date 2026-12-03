@@ -50,7 +50,7 @@ describe("simsup", () => {
   });
 
   it("fails a scenario whose expectation is not met", () => {
-    const s = { ...scenarios.find((x) => x.name === "flood")!, expect: { alarms: [1202] } };
+    const s = { ...scenarios.find((x) => x.name === "flood")!, expect: { alarms: [1105] } };
     expect(runScenario(s, true).checks.some((c) => !c.pass)).toBe(true);
   });
 

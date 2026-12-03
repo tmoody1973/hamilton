@@ -5,6 +5,7 @@
 - Alarms and log entries are stored in SQLite and pushed to `subscribe` listeners.
 - Rate limit: `rate_limited_until = now + 30000` on the agent. A check-in before that time is still a heartbeat but does not lift the hold. A check-in after it clears the hold.
 
+- Waiting 1202 (2a): `shed` finds no victim and raises 1202 with its own sentence and "what to do" line. A board setting `overload` marks the episode so it fires once; it is cleared when a call ends with a free agent and no waiting or paused task. Level stays `recovered` so each code keeps one level in the reference.
 ## Correctness properties
 - Every alarm has all four parts (non-empty code, sentence, level, action), for any scenario.
 - A stopped alarm is never raised while its task is running (guarded in `raiseAlarm`; tested by direct attempt).
@@ -13,3 +14,4 @@
 
 ## Apollo
 Levels follow the 1969 list's markers: `*` abort with software restart (1201, 1202, 1203, 1210 are recovered), `**` more serious (1204 stopped), unmarked alarms are non-abortive (noted).
+- At most one 1202 per overload episode when nothing could be paused; and a task that waits is never lost.

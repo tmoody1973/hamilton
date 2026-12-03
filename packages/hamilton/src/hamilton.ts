@@ -3,7 +3,7 @@
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { LIVE_CODES, referenceFor } from "./alarm-reference.js";
-import { sentence1105, sentence1107, sentence1202 } from "./alarms.js";
+import { sentence1105, sentence1107, sentence1202, sentence1202Waiting } from "./alarms.js";
 import {
   PRIORITIES,
   type AddResult,
@@ -259,6 +259,12 @@ export class Hamilton {
     return (this.db.prepare("SELECT * FROM tasks ORDER BY seq").all() as Row[]).map((r) => this.toTask(r));
   }
 
+  /** An overload is over when an agent is free and no task is waiting or paused. */
+  private endOverloadIfOver(): void {
+    if (this.getMeta("overload") !== "1") return;
+    const waiting = Number((this.db.prepare("SELECT COUNT(*) AS n FROM tasks WHERE status IN ('waiting','paused')").get() as Row).n);
+    if (waiting === 0 && this.runningCount() < this.capacity) this.setMeta("overload", "0");
+  }
   private runningCount(): number {
     return Number((this.db.prepare("SELECT COUNT(*) AS n FROM tasks WHERE status='running'").get() as Row).n);
   }
@@ -539,7 +545,15 @@ export class Hamilton {
         BASE_PRIORITY[arrived.priority] > BASE_PRIORITY[t.priority] &&
         this.reservedTaskFor(t.owner) === null,
     );
-    if (candidates.length === 0) return;
+    if (candidates.length === 0) {
+      // Nothing can be paused for this task, so it waits. The 1969 Executive raised 1202 here too (no free core set).
+      // Once per overload, so a flood does not bury the board in alarms.
+      if (this.getMeta("overload") !== "1") {
+        this.setMeta("overload", "1");
+        this.raiseAlarm(1202, sentence1202Waiting({ title: arrived.title }), now, arrived.id, null, "Nothing. The task waits its turn and nothing is lost.");
+      }
+      return;
+    }
     candidates.sort((a, b) => this.effectivePriority(a, now) - this.effectivePriority(b, now) || b.seq - a.seq);
     const victim = candidates[0]!;
     this.db.prepare("UPDATE tasks SET reserved_for = ? WHERE id = ?").run(victim.owner, arrived.id);
@@ -589,7 +603,7 @@ export class Hamilton {
 
   // ------------------------------------------------------------- alarms, log
 
-  private raiseAlarm(code: number, sentence: string, now: number, taskId: string | null, agent: string | null): Alarm {
+  private raiseAlarm(code: number, sentence: string, now: number, taskId: string | null, agent: string | null, whatToDo?: string): Alarm {
     const ref = referenceFor(code);
     if (!ref || !LIVE_CODES.has(code)) throw new Error(`Alarm ${code} is not live and cannot be raised.`);
     if (ref.level === "stopped" && taskId && this.getTask(taskId)?.status === "running") {
@@ -597,7 +611,7 @@ export class Hamilton {
     }
     const info = this.db
       .prepare("INSERT INTO alarms (time,code,level,sentence,what_to_do,task_id,agent) VALUES (?,?,?,?,?,?,?)")
-      .run(now, code, ref.level, sentence, ref.whatToDo, taskId, agent);
+      .run(now, code, ref.level, sentence, whatToDo ?? ref.whatToDo, taskId, agent);
     const alarm: Alarm = {
       id: Number(info.lastInsertRowid),
       time: now,
@@ -605,7 +619,7 @@ export class Hamilton {
       display: ref.display,
       level: ref.level,
       sentence,
-      whatToDo: ref.whatToDo,
+      whatToDo: whatToDo ?? ref.whatToDo,
       taskId,
       agent,
     };
@@ -691,6 +705,7 @@ export class Hamilton {
     this.db.exec("BEGIN IMMEDIATE");
     try {
       const out = fn();
+      this.endOverloadIfOver();
       this.db.exec("COMMIT");
       this.depth--;
       const events = this.pending;

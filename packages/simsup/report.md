@@ -12,7 +12,7 @@ Each scenario runs twice against scripted agents (no AI): once with HAMILTON on,
 | rate_limit | PASS | n/a | n/a | 0 | 0 |
 | kill_hamilton | PASS | n/a | n/a | 0 | 0 |
 | all_at_once | PASS | 30s | 290s | 1 | 1 |
-| app2_demo | PASS | 170s | 650s | 0 | 2 |
+| app2_demo | PASS | 200s | 640s | 0 | 2 |
 
 ## flood
 
@@ -113,12 +113,12 @@ With HAMILTON off: everything finished in 380s, 1 steps redone, no alarms.
 
 The App 2 demo script: three agents on routine work, 30 more tasks flood in, the critical login fix arrives, the agent who takes it crashes right after saving 'tests written', and a new session carries on.
 
-- PASS: Every task finishes (all 36 done in 64 ticks)
+- PASS: Every task finishes (all 34 done in 61 ticks)
 - PASS: A saved step never runs twice (0 repeats)
 - PASS: Never more agents working than slots (peak 3 of 3)
 - PASS: Every attack landed (all applied)
 - PASS: Alarm 1202 raised (raised: 1202, 1202)
-- PASS: Critical work done within 25 ticks (slowest took 17)
+- PASS: Critical work done within 25 ticks (slowest took 20)
 
-With HAMILTON off: everything finished in 720s, 2 steps redone, no alarms.
+With HAMILTON off: everything finished in 710s, 2 steps redone, no alarms.
 

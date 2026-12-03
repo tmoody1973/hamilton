@@ -11,10 +11,11 @@ describe("replay mode (scripted agents, real MCP tools, real git commits)", () =
     // Everything finishes: 12 backlog + 30 flood + the urgent task.
     expect(r.board.tasks).toHaveLength(43);
     expect(r.board.tasks.every((t) => t.status === "done")).toBe(true);
-    // One alarm, 1202, about the urgent task, naming the agent that makes room.
-    expect(r.board.alarms.map((a) => a.code)).toEqual([1202]);
-    expect(r.alarms[0]).toContain("Fix: login accepts an empty password");
-    expect(r.alarms[0]).toContain("Agent C");
+    // Two 1202s: the flood waits (nothing running is less important), then the urgent fix pauses routine work.
+    expect(r.board.alarms.map((a) => a.code)).toEqual([1202, 1202]);
+    expect(r.board.alarms[0]!.sentence).toContain("must wait");
+    expect(r.board.alarms[1]!.sentence).toContain("Fix: login accepts an empty password");
+    expect(r.board.alarms[1]!.sentence).toContain("Agent C");
     // The urgent fix finishes quickly, well ahead of the flood.
     expect(doneTick(r, "13")).toBeLessThanOrEqual(16);
     // Agent C's new session asked "where was I?" and skipped the two saved steps.

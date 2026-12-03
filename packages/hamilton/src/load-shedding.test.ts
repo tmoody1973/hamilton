@@ -64,8 +64,43 @@ describe("load-shedding", () => {
     add(h, "1", "critical");
     h.nextTask("A", 0);
     add(h, "2", "critical", SEC);
-    expect(h.getBoard(SEC).alarms).toHaveLength(0);
     expect(h.getTask("2")!.reservedFor).toBeNull();
+    expect(h.getTask("1")!.status).toBe("running");
+    // It waits, and says so once (the 1969 Executive raised 1202 here too).
+    const alarms = h.getBoard(SEC).alarms;
+    expect(alarms).toHaveLength(1);
+    expect(alarms[0]!.code).toBe(1202);
+    expect(alarms[0]!.sentence).toContain("must wait");
+    expect(alarms[0]!.whatToDo).toContain("nothing is lost");
+  });
+
+  it("raises the waiting 1202 once per overload, and again after the overload has ended", () => {
+    const h = make(1);
+    add(h, "1", "normal");
+    h.nextTask("A", 0);
+    add(h, "2", "normal", SEC);
+    add(h, "3", "normal", 2 * SEC);
+    add(h, "4", "can_wait", 3 * SEC);
+    expect(h.getBoard(3 * SEC).alarms).toHaveLength(1);
+    // Work through everything: the overload ends when an agent is free and nothing waits.
+    for (const [id, t] of [["1", 4], ["2", 6], ["3", 8], ["4", 10]] as const) {
+      if (id !== "1") h.nextTask("A", (t - 1) * SEC);
+      h.saveProgress("A", id, { stepId: "done", stepName: "done" }, t * SEC);
+    }
+    add(h, "5", "normal", 20 * SEC);
+    h.nextTask("A", 20 * SEC);
+    add(h, "6", "normal", 21 * SEC);
+    expect(h.getBoard(21 * SEC).alarms.filter((a) => a.code === 1202)).toHaveLength(2);
+  });
+
+  it("does not raise the waiting 1202 when a more important task can pause something", () => {
+    const h = make(1);
+    add(h, "1", "can_wait");
+    h.nextTask("A", 0);
+    add(h, "2", "critical", SEC);
+    const a = h.getBoard(SEC).alarms;
+    expect(a).toHaveLength(1);
+    expect(a[0]!.sentence).toContain("will pause");
   });
 
   it("does nothing when a slot is free", () => {

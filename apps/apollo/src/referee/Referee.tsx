@@ -149,9 +149,8 @@ export default function Referee() {
           that the emulator's ROM is identical to the flown one.
         </p>
         <p className="ref-small">
-          Planned difference: Apollo cleared jobs the restart discarded; HAMILTON pauses and saves them. Known gap: in 1969, any request that found no free job slot raised
-          1202 (EXECUTIVE.agc:207-208), whatever its priority. HAMILTON raises 1202 only when more important work arrives and something is paused to make room. When equal or
-          less important work just has to wait, it stays silent. Where HAMILTON stays silent above, that is why.
+          Planned difference: Apollo cleared jobs the restart discarded; HAMILTON pauses and saves them. How 1202 lines up: in 1969, any request that found no free job slot raised 1202 (EXECUTIVE.agc:207-208), whatever its priority. HAMILTON
+          does the same: once per overload when work must wait, and again whenever it pauses routine work for something more important.
         </p>
         <details>
           <summary>How the translation works (assumptions)</summary>
