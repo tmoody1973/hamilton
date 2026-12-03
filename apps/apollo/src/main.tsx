@@ -5,6 +5,7 @@ import "./ui/styles.css";
 // The Referee is a separate page at #/referee, loaded only when asked for (it carries the recorded emulator runs).
 const Referee = lazy(() => import("./referee/Referee.js"));
 const About = lazy(() => import("./about/About.js"));
+const Connect = lazy(() => import("./connect/Connect.js"));
 function Root() {
   const [hash, setHash] = useState(location.hash);
   useEffect(() => {
@@ -12,6 +13,7 @@ function Root() {
     window.addEventListener("hashchange", on);
     return () => window.removeEventListener("hashchange", on);
   }, []);
+  if (hash.startsWith("#/use")) return <Suspense fallback={<p>Loading…</p>}><Connect /></Suspense>;
   if (hash.startsWith("#/about")) return <Suspense fallback={<p>Loading…</p>}><About /></Suspense>;
   if (hash.startsWith("#/referee")) return <Suspense fallback={<p>Loading the recordings…</p>}><Referee /></Suspense>;
   return <App />;

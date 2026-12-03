@@ -78,6 +78,52 @@ export default function About() {
           </p>
         </section>
 
+        <section aria-labelledby="agc">
+          <h3 id="agc">The computer her software ran on</h3>
+          <Figure
+            src="./about/agc-and-dsky.jpg"
+            alt="The Apollo Guidance Computer, a flat metal box, beside its display and keyboard unit, the DSKY."
+            caption="The Apollo Guidance Computer (left) and its display and keyboard, the DSKY (right)."
+            credit="Photo: Grabert, via German Wikipedia. Public domain."
+            page="https://commons.wikimedia.org/wiki/File:Agc_view.jpg"
+          />
+          <p className="about-big">
+            The Apollo Guidance Computer was <b>the first computer based on silicon integrated circuits</b>, the chips inside every computer and phone today. It was about
+            one cubic foot in size (28 liters) and held 4,100 chip packages. Its performance was comparable to the first home computers of the 1970s, such as the Apple II,
+            the TRS-80 and the Commodore PET.
+          </p>
+          <p>
+            It was designed at the MIT Instrumentation Laboratory and built by Raytheon. It had 2,048 words of memory it could write to, and its programs were stored in
+            36,864 words of <b>core rope memory</b>, made by weaving wires through and around tiny magnetic rings. A wire that went through a ring stored a 1, and a wire
+            that went around it stored a 0. The program was literally woven in.
+          </p>
+          <div className="about-row">
+            <Figure
+              src="./about/agc-core-rope.jpg"
+              alt="Close-up of core rope memory: thin wires threaded through rows of small magnetic rings."
+              caption="Core rope memory, where Apollo's programs were stored."
+              credit="Photo: Grabert, via German Wikipedia. Public domain."
+              page="https://commons.wikimedia.org/wiki/File:Agc_rope.jpg"
+            />
+            <Figure
+              src="./about/dsky-diagram.png"
+              alt="Labeled diagram of the DSKY: warning lights on the left, green number displays on the right, and a keypad with VERB, NOUN, digits, CLR, PRO, KEY REL, ENTR and RSET."
+              caption="How the crew talked to the computer: they keyed a VERB (an action) and a NOUN (what to act on), and read the answer in green digits. VERB 05 NOUN 09 showed the alarm codes."
+              credit="Diagram: Oona Räisänen and NASA. Public domain."
+              page="https://commons.wikimedia.org/wiki/File:Apollo_DSKY_interface.svg"
+            />
+          </div>
+          <p>
+            <b>Our connection:</b> the Referee runs the real Apollo 11 lunar module program, the same 36,864 words, in an emulator. It times the program with the
+            computer&rsquo;s real 11.72-microsecond memory cycle, overloads it until it raises a real 1202, and checks HAMILTON&rsquo;s decisions against it.{" "}
+            <a href="#/referee">See the Referee</a>.
+          </p>
+          <p className="note">
+            Sources for this section: <a href="https://en.wikipedia.org/wiki/Apollo_Guidance_Computer">Wikipedia, &ldquo;Apollo Guidance Computer&rdquo;</a> and <a href="https://en.wikipedia.org/wiki/Core_rope_memory">&ldquo;Core rope memory&rdquo;</a>.
+            VERB 05 and NOUN 09 are from the 1969 source (ASSEMBLY_AND_OPERATION_INFORMATION.agc, lines 170 and 295).
+          </p>
+        </section>
+
         <section aria-labelledby="what">
           <h3 id="what">What HAMILTON is</h3>
           <p>
@@ -91,7 +137,7 @@ export default function About() {
           </ul>
           <blockquote className="about-promise">{PROMISE}</blockquote>
           <p>
-            Try it: play the <a href="#/">Mission Desk</a>, see the <a href="#/referee">Referee</a> (the real 1969 code checking HAMILTON), or read the code on{" "}
+            Try it: play the <a href="#/">Mission Desk</a>, <a href="#/use">connect your own agents</a>, see the <a href="#/referee">Referee</a> (the real 1969 code checking HAMILTON), or read the code on{" "}
             <a href="https://github.com/tmoody1973/hamilton">GitHub</a>. It installs into Kiro Crew as an app:{" "}
             <a href="https://github.com/tmoody1973/hamilton-crew-app">hamilton-crew-app</a>.
           </p>

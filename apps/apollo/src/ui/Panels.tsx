@@ -42,6 +42,7 @@ export function Header({ status }: { status: string }) {
       <nav className="site-nav" aria-label="Pages">
         <a href="#/">Play</a>
         <a href="#/referee">Referee</a>
+        <a href="#/use">Use it</a>
         <a href="#/about">About</a>
       </nav>
       <p className="head-status">
