@@ -145,8 +145,10 @@ export async function runAdd(args: string[], env: ClientEnv): Promise<CliOutput>
   const where =
     t.status === "running"
       ? `${t.owner} is on it now.`
-      : t.priority === "critical"
-        ? "It goes first: the next agent to check in gets it."
+      : t.reservedFor
+        ? `Every agent is busy, so it goes to ${clean(t.reservedFor)} at its next check-in, and ${clean(t.reservedFor)}'s current task is paused with its progress saved.`
+        : t.priority === "critical"
+          ? "It goes first: the next agent to check in gets it."
         : "It is waiting in line.";
   return { code: 0, out: `Added task ${t.id} "${t.title}" as ${PRIORITY_WORDS[t.priority]}. ${where}` };
 }
@@ -192,7 +194,9 @@ export function formatStatus(b: Board): string {
         ? `paused, resumes from "${clean(t.savePoint?.stepName ?? "the start")}"`
         : t.status === "held"
           ? `held after ${clean(t.lastOwner ?? "its agent")} went silent, progress saved`
-          : "waiting";
+          : t.reservedFor
+            ? `waiting, goes to ${clean(t.reservedFor)} at its next check-in`
+            : "waiting";
     lines.push(`  ${clean(t.id)} "${clean(t.title)}" (${clean(PRIORITY_WORDS[t.priority])}, ${note})`);
   }
   lines.push("");

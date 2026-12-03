@@ -40,3 +40,10 @@
 .v-differs { color: #a11; font-weight: 700; }
 .ref a { color: #1f3a9e; }
 .ref :focus-visible { outline: 3px solid #1f3a9e; outline-offset: 2px; }
+
+.ref .ref-title { font-size: 30px; line-height: 1.2; margin: 4px 0 10px; }
+.ref-guide { background: #fff8e3; border-left: 5px solid #b8791c; border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+.ref-guide h2 { font-size: 20px; margin: 0 0 6px; }
+.ref-guide h3 { font-size: 17px; margin: 10px 0 4px; }
+.ref-guide p { margin: 0; }
+.ref-guide ol { list-style: decimal; margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 4px; }

@@ -70,18 +70,87 @@ pnpm test                       # about 290 tests, including 24 property-based t
 | Three scripted agents in a crisis | `pnpm demo:replay` (add `--off` for the same run with HAMILTON off) |
 | SimSup's failure scenarios | `pnpm --filter simsup report` → `packages/simsup/report.md` |
 
-### From the terminal
+### The command-line tool (`hamilton add`, `hamilton status`)
 
-With the service running, add work and see the board without an agent:
+Put work on the board and see what's happening from a terminal, without an agent. It talks to a running HAMILTON over HTTP, the same way agents do, so the job board updates as you type.
+
+**Install:** nothing extra. It comes with the repo. After the setup above (`git clone`, `pnpm install`), run it from the HAMILTON folder. The `-s` in `pnpm -s` stops pnpm from printing its own lines around the answer.
+
+**Start HAMILTON first** (in its own terminal):
 
 ```bash
-pnpm -s hamilton add "Fix: login accepts an empty password" --priority critical
+pnpm hamilton serve        # or just: pnpm hamilton
+```
+
+**Add a task:**
+
+```bash
+pnpm -s hamilton add "<title>" [--priority critical|normal|can_wait] [--id <id>]
+```
+
+- Put the title in quotes.
+- `--priority` (or `-p`) is `critical`, `normal` or `can_wait`. The default is `normal`.
+- `--id` is optional. Without it, the tool makes one up (`cli-` and a few letters and numbers). Use your own id (an issue number, say) when you want to refer to the task later.
+
+**See the board:**
+
+```bash
 pnpm -s hamilton status
 ```
 
-Set `HAMILTON_URL` to point at another HAMILTON (default `http://localhost:4141`) and `HAMILTON_TOKEN` if it needs the write token. `status` only reads, so it needs no token.
+**Example.** One agent is busy with routine work when a security fix comes in. This is real output:
 
-The sample app has a Kiro hook built on this ([`file-failing-tests.json`](apps/kiro-agents/sample-app/.kiro/hooks/file-failing-tests.json)). When you save a source or test file, it runs the tests. If any fail, it files one critical task, so the next agent to check in fixes the tests before its routine work. While that task is open, saving again files nothing, even after some of the tests are fixed.
+```text
+$ pnpm -s hamilton add "Update the README" --priority can_wait --id 14
+Added task 14 "Update the README" as can wait. It is waiting in line.
+
+$ pnpm -s hamilton add "Fix: login accepts an empty password" --priority critical --id 13
+Added task 13 "Fix: login accepts an empty password" as critical. Every agent is busy, so it goes to Agent A at its next check-in, and Agent A's current task is paused with its progress saved.
+
+$ pnpm -s hamilton status
+HAMILTON is on. 1 of 1 agents working.
+
+Working now:
+  Agent A: 14 "Update the README" (can wait)
+
+Next in line:
+  13 "Fix: login accepts an empty password" (critical, waiting, goes to Agent A at its next check-in)
+
+Done: 0.
+
+Latest alarms:
+  1202: All agents busy. "Fix: login accepts an empty password" arrived. Agent A will pause "Update the README" (progress saved) to take it. Safe to keep going.
+```
+
+**Point it at another HAMILTON** with two settings:
+
+| Setting | What it is | Default |
+| --- | --- | --- |
+| `HAMILTON_URL` | The HAMILTON to talk to | `http://localhost:4141` |
+| `HAMILTON_TOKEN` | The write token, if that HAMILTON has one. Only `add` needs it. | none |
+
+```bash
+HAMILTON_URL=https://hamilton.moodyco.dev pnpm -s hamilton status
+HAMILTON_URL=https://hamilton.moodyco.dev HAMILTON_TOKEN=<token> pnpm -s hamilton add "Write a hello note"
+```
+
+In Kiro Crew, the HAMILTON app's service runs at `http://127.0.0.1:9141`.
+
+**Keeping the token safe:** the token is sent only over `https` or to your own computer (`localhost`). `status` never sends it, because reading the board is open. A password inside `HAMILTON_URL` is never printed. Each request gives up after 10 seconds.
+
+**When something goes wrong:**
+
+| It says | What to do |
+| --- | --- |
+| `Can't reach HAMILTON at … Is it running?` | Start it with `pnpm hamilton serve`, or check `HAMILTON_URL`. |
+| `HAMILTON refused: this service needs the write token.` | Set `HAMILTON_TOKEN`. |
+| `Not added: Task 13 is already on the board.` | Use a different `--id`. HAMILTON's own reason is always passed on. |
+| `--priority must be one of: critical, normal, can_wait.` | Fix the option. Nothing was sent. |
+| `Not sent: … is plain http to another machine…` | Use an `https` address for a remote HAMILTON. |
+
+It exits with 0 when it worked, 1 when HAMILTON couldn't do it, and 2 for a mistake in the command, so scripts and hooks can check.
+
+**In a Kiro hook.** The sample app has one built on this ([`file-failing-tests.json`](apps/kiro-agents/sample-app/.kiro/hooks/file-failing-tests.json)). When you save a source or test file, it runs the tests. If any fail, it runs `hamilton add` to file one critical task, so the next agent to check in fixes the tests before its routine work. While that task is open, saving again files nothing, even after some of the tests are fixed. Open `apps/kiro-agents/sample-app` as its own Kiro workspace to use it.
 
 ### Use it with your own agents
 

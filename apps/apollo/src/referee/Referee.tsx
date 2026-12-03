@@ -1,4 +1,5 @@
 import { Lineage } from "../lineage/LineagePanel.js";
+import { Header } from "../ui/Panels.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import comparisonJson from "../../referee/comparison.json";
 import runsJson from "../../referee/emulator-runs.json";
@@ -52,13 +53,25 @@ export default function Referee() {
   const headline = h.alarm ? `${h.alarm.sentence}` : h.waiting.length ? "All agents busy. Extra work is waiting." : "Every task has an agent.";
 
   return (
-    <main className="ref">
+    <div className="desk about-page">
+    <Header status="REFEREE" />
+    <main id="main" tabIndex={-1} className="ref">
       <p className="ref-kicker">The Referee · the real 1969 code checks our work</p>
-      <h1>Same overload, two systems. Do they make the same calls?</h1>
-      <p className="ref-lede">
-        On the left, recordings of the actual Apollo 11 lunar module software (Luminary 099) running in an emulator. On the right, HAMILTON gets the same
-        load, translated into AI agent tasks. The scoreboard is computed from those two records.
-      </p>
+      <h2 className="ref-title">Same overload, two systems. Do they make the same calls?</h2>
+      <section className="ref-guide" aria-labelledby="ref-why">
+        <h2 id="ref-why">What this page is for</h2>
+        <p>
+          HAMILTON copies how the Apollo 11 computer handled overload. This page checks that claim against the real 1969 software instead of asking you to trust us.
+          We overloaded the original program in an emulator until it raised its own 1202 alarm, recorded what it did, gave HAMILTON the same load, and compared the
+          decisions. You don&rsquo;t need to read the old code: watch both sides fill up, then read the scoreboard.
+        </p>
+        <h3>How to use it</h3>
+        <ol>
+          <li><b>Pick a load</b> with the first slider: how fast keys are pressed. Fast key presses are what overloaded the 1969 program in our tests.</li>
+          <li><b>Press Play.</b> On the left, the 1969 computer&rsquo;s job slots fill up until it raises 1202. On the right, HAMILTON gets the same jobs as agent tasks.</li>
+          <li><b>Read the scoreboard</b> at the bottom. Each row is one decision, and it says whether both systems made the same call.</li>
+        </ol>
+      </section>
       <p className="ref-badge" role="note">Recorded, not running in your browser. Every number comes from <code>emulator-runs.json</code>.</p>
 
       <section className="ref-controls" aria-label="Overload controls">
@@ -165,5 +178,6 @@ export default function Referee() {
         <Lineage headingId="ref-lineage" />
       </section>
     </main>
+    </div>
   );
 }

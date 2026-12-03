@@ -127,6 +127,11 @@ describe("hamilton status", () => {
     expect(r.out).toContain("HAMILTON is on. 1 of 2 agents working.");
     expect(r.out).toContain('agent-a: r1 "Routine refactor" (normal, last saved: Renamed the helpers)');
     expect(r.out).toContain('c1 "Clean up docs" (can wait, waiting)');
+    h!.setCapacity(1);
+    const added = await runClient("add", ["Urgent fix", "--priority", "critical", "--id", "u1"], env());
+    expect(added.out).toContain("it goes to agent-a at its next check-in, and agent-a's current task is paused with its progress saved");
+    const after = await runClient("status", [], env());
+    expect(after.out).toContain('u1 "Urgent fix" (critical, waiting, goes to agent-a at its next check-in)');
   });
 
   it("never sends the token, even when it is set", async () => {
