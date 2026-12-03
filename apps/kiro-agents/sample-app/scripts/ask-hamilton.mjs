@@ -16,8 +16,10 @@ const answer = (await res.text()).trim();
 if (!answer) process.exit(0);
 
 if (stopMode) {
-  // Exit 1 on a Stop hook keeps the agent working, with this text as the reason.
-  console.error(`HAMILTON says: ${answer}.`);
-  process.exit(1);
+  // A Stop hook asks for one more turn by exiting 0 and printing {"decision":"block","reason":...}
+  // (kiro.dev/docs/hooks/types#agent-stop). Proven in the Kiro IDE in spikes/interrupt-test (Dec 3, 2026).
+  // It stops asking once the agent switches: HAMILTON's /urgent answer is then empty.
+  console.log(JSON.stringify({ decision: "block", reason: `HAMILTON says: ${answer}.` }));
+  process.exit(0);
 }
 console.log(`HAMILTON says: ${answer}.`);

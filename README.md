@@ -105,7 +105,9 @@ We ran the unmodified Apollo 11 lunar module software (Luminary 099) in an emula
 | A real Kiro Crew agent, told to switch only through HAMILTON's tool answer, paused its task, did the urgent fix and resumed without redoing a saved step | `spikes/interrupt-test/README.md` | Real Kiro Crew agent |
 | The 1969 software and HAMILTON make the same calls on the recorded overloads, except one difference on purpose | `apps/apollo/referee/comparison.json`, rebuilt and checked by tests | Real 1969 code in an emulator |
 
-Not yet checked: the interrupt-line hooks inside the Kiro IDE (`spikes/interrupt-test/`), and a non-Kiro MCP agent. Until those are tested, we don't claim them.
+| In the Kiro IDE, a stop hook delivers "save your work and switch" and the agent reacts by itself; the after-tool hook runs but its output does not reach the agent | `spikes/interrupt-test/README.md` | Real Kiro IDE agent |
+
+Not yet checked: a non-Kiro MCP agent. Until those are tested, we don't claim them.
 
 ## How it was built
 

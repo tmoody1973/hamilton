@@ -49,12 +49,16 @@ describe("ask-hamilton.mjs (the interrupt line)", () => {
     expect(r).toMatchObject({ code: 0, stdout: "" });
   });
 
-  it("in --stop mode exits 1 with the instruction on stderr, so Kiro keeps the agent working", async () => {
+  it("in --stop mode prints the documented block decision, so Kiro gives the agent one more turn", async () => {
     flagAgentC();
     const r = await ask(["--stop"], "Agent C");
-    expect(r.code).toBe(1);
-    expect(r.stderr).toContain("switch to Task 13");
-    expect((await ask(["--stop"], "Agent A")).code).toBe(0);
+    expect(r.code).toBe(0);
+    const out = JSON.parse(r.stdout);
+    expect(out.decision).toBe("block");
+    expect(out.reason).toContain("switch to Task 13");
+    const a = await ask(["--stop"], "Agent A");
+    expect(a.code).toBe(0);
+    expect(a.stdout.trim()).toBe("");
   });
 
   it("never breaks the agent when HAMILTON is down", async () => {
@@ -175,8 +179,8 @@ describe("against a hosted HAMILTON that needs a write token", () => {
   });
 
   it("the Stop route also needs the token, so it never keeps the agent working by mistake", async () => {
-    expect((await askAs("Agent C", undefined, ["--stop"])).code).toBe(0);
-    expect((await askAs("Agent C", TOKEN, ["--stop"])).code).toBe(1);
+    expect((await askAs("Agent C", undefined, ["--stop"])).stdout.trim()).toBe("");
+    expect(JSON.parse((await askAs("Agent C", TOKEN, ["--stop"])).stdout).decision).toBe("block");
   });
 
   it("records a git save point with the token, and says so plainly without it", async () => {

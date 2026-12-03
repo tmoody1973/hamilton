@@ -58,12 +58,10 @@ Five hooks in `.kiro/hooks/`, plus two in the sample app:
 
 **A hook that caught a problem in itself:** the Apollo guard blocked a README rewrite just because the README mentioned `reference/apollo-11`. Its pattern searched everything being written, not only where it was going. We narrowed it to the target path. The `promise-reviewer` agent then pointed out that the narrowed version knew only three names for a path field, so we widened it. `apps/apollo/src/shift/guard-hook.test.ts` now runs the hook's own command against 13 cases: writes into the source blocked under every field name, and files that only mention the folder allowed.
 
-**The interrupt line, tested:** HAMILTON has to tell a busy agent "save your work and switch" in the middle of its work. We built three routes and tested them in Kiro Crew with a real agent (`spikes/interrupt-test/README.md`):
-- **An after-tool hook** doesn't apply in Crew. Crew doesn't load a workspace's hooks, and its docs say after-tool output never reaches the model.
-- **A stop hook** wasn't picked up from a hand-written config, so it remains untested in Crew. Testing it led us to fix the script's format to the documented `{"decision":"block","reason":...}`.
-- **The instruction inside HAMILTON's own tool answer passed.** A real Crew agent, never told about the urgent work, read "Save your work and switch to Task t1-urgent" in a `save_progress` answer. It switched, did the fix, then resumed its paused task without redoing the saved step.
-
-So the route that works in Crew needs no hook at all. In the Kiro IDE, the hook routes are still to be run.
+**The interrupt line, tested in both the IDE and Crew** (`spikes/interrupt-test/README.md`). HAMILTON has to tell a busy agent "save your work and switch" in the middle of its work. We tested three routes:
+- **After-tool hook, in the Kiro IDE: Partial.** It ran after every file write, but its output never reached the agent. The session record has no trace of the message. This matches Kiro's hook tool, not the public docs, which say the output reaches the agent.
+- **Stop hook, in the Kiro IDE: Pass.** When the agent tried to finish, the hook printed `{"decision":"block","reason":"HAMILTON says: save your work and switch to Task 13."}`. The agent took another turn by itself, said its work was saved, and went looking for Task 13. Getting there took a fix: our first version exited 1, as an old note suggested. Kiro's docs and Crew's source both say exit 0 with that JSON. The sample app's real hook now uses this format, with tests.
+- **The instruction inside HAMILTON's tool answer, in Kiro Crew: Pass.** A real Crew agent, never told about urgent work, read "Save your work and switch to Task t1-urgent" in a `save_progress` answer. It switched, did the fix, and resumed its paused task without redoing the saved step. Crew doesn't load a workspace's hooks, so in Crew this route needs no hook at all.
 
 ## MCP
 
@@ -129,7 +127,6 @@ We don't have a recorded case of a property test being the first thing to find a
 
 ## What we would do next
 
-- Run the interrupt-line hook routes inside the Kiro IDE (the tool-answer route already passed in Crew).
 - Install the Power in Kiro to prove it loads.
 - Run the spec vs. chat-only comparison on purpose, and record it.
 - Have the agents building HAMILTON check in with HAMILTON, using it on itself.

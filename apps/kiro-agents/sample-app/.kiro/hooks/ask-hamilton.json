@@ -14,7 +14,7 @@
     {
       "name": "Ask HAMILTON: anything urgent? (before stopping)",
       "trigger": "Stop",
-      "description": "Second route for the interrupt line, in case post-tool output does not reach the agent. Exit 1 keeps the agent working.",
+      "description": "Second route for the interrupt line, the one that reaches the agent in the Kiro IDE (Test 1). Prints {\"decision\":\"block\",\"reason\":...} so the agent takes one more turn and switches.",
       "action": {
         "type": "command",
         "command": "node scripts/ask-hamilton.mjs --stop",
