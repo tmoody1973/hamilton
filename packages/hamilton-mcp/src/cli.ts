@@ -1,11 +1,24 @@
 import { Hamilton } from "hamilton";
 import { simsupRoutes } from "simsup";
+import { CLIENT_USAGE, runClient } from "./client.js";
 import { IdleReset } from "./idle-reset.js";
 import { startService } from "./service.js";
 
-const [cmd] = process.argv.slice(2);
+const [cmd, ...rest] = process.argv.slice(2);
+if (cmd === "add" || cmd === "status") {
+  const result = await runClient(cmd, rest, {
+    url: (process.env.HAMILTON_URL ?? "http://localhost:4141").replace(/\/+$/, ""),
+    ...(process.env.HAMILTON_TOKEN ? { token: process.env.HAMILTON_TOKEN } : {}),
+    fetch,
+    now: Date.now,
+  });
+  (result.code === 0 ? console.log : console.error)(result.out);
+  process.exit(result.code);
+}
 if (cmd !== "serve") {
   console.error("Usage: pnpm hamilton serve");
+  console.error(CLIENT_USAGE.replace("Usage:\n", "       ").replace("Environment:", "Client environment:"));
+  console.error("");
   console.error("Environment:");
   console.error("  PORT                           default 4141");
   console.error("  HAMILTON_HOST                  default 127.0.0.1 (use 0.0.0.0 inside a container; needs the write token)");

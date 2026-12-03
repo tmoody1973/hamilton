@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "File failing tests with HAMILTON",
+      "trigger": "PostFileSave",
+      "description": "On save of a source or test file, run the tests. If any fail, file one critical task with `hamilton add` so the next agent to check in fixes them first.",
+      "matcher": "(src|test)/.*\\.js$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/test-and-report.mjs",
+        "timeout": 60
+      }
+    }
+  ]
+}

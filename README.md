@@ -69,6 +69,19 @@ pnpm test                       # about 240 tests, including property-based test
 | Three scripted agents in a crisis | `pnpm demo:replay` (add `--off` for the same run with HAMILTON off) |
 | SimSup's failure scenarios | `pnpm --filter simsup report` → `packages/simsup/report.md` |
 
+### From the terminal
+
+With the service running, add work and see the board without an agent:
+
+```bash
+pnpm -s hamilton add "Fix: login accepts an empty password" --priority critical
+pnpm -s hamilton status
+```
+
+Set `HAMILTON_URL` to point at another HAMILTON (default `http://localhost:4141`) and `HAMILTON_TOKEN` if it needs the write token. `status` only reads, so it needs no token.
+
+The sample app has a Kiro hook built on this ([`file-failing-tests.json`](apps/kiro-agents/sample-app/.kiro/hooks/file-failing-tests.json)). When you save a source or test file, it runs the tests. If any fail, it files one critical task, so the next agent to check in fixes the tests before its routine work. Saving again while the same tests fail doesn't file a second task.
+
 ### Use it with your own agents
 
 - **Kiro Crew:** install the Crew App, which bundles everything: `kirocrew app install https://github.com/tmoody1973/hamilton-crew-app` ([repo](https://github.com/tmoody1973/hamilton-crew-app)).

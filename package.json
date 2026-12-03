@@ -10,7 +10,7 @@
   "scripts": {
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
-    "hamilton": "pnpm --filter hamilton-mcp run serve",
+    "hamilton": "pnpm --silent --filter hamilton-mcp run cli",
     "demo:replay": "pnpm --filter kiro-agents run demo:replay",
     "build:server": "esbuild packages/hamilton-mcp/src/cli.ts --bundle --platform=node --format=esm --target=node24 --outfile=dist/server/hamilton-server.mjs --banner:js=\"import { createRequire as __hamiltonRequire } from 'node:module'; const require = __hamiltonRequire(import.meta.url);\" --log-level=warning",
     "build:site": "sh scripts/build-site.sh"
