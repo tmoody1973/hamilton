@@ -25,7 +25,7 @@ export function Grid(p: GridProps) {
   const record = shift.records[state.index]!;
   return (
     <div className="grid">
-      <Instruments shift={shift} state={state} sound={p.sound} onSound={p.onSound} />
+      <Instruments shift={shift} state={state} sound={p.sound} onSound={p.onSound} onKey={p.onKey} />
       {state.rulebookOpen ? (
         <div className="book-wrap"><Rulebook shift={shift} state={state} onClose={p.onClose} initialTab={p.bookTab} /></div>
       ) : (
@@ -37,8 +37,12 @@ export function Grid(p: GridProps) {
             ) : (
               <>
                 <div aria-live="polite"><AlarmRecord shift={shift} state={state} /></div>
-                <Checks record={record} state={state} cost={shift.checkCost} onCheck={p.onCheck} />
-                <FindingSelect value={state.finding} onChange={p.onFinding} />
+                {state.readout.stage === "shown" && (
+                  <>
+                    <Checks record={record} state={state} cost={shift.checkCost} onCheck={p.onCheck} />
+                    <FindingSelect value={state.finding} onChange={p.onFinding} />
+                  </>
+                )}
                 <p className="row steps"><span>{STEPS}</span><span>FUEL KEEPS DRAINING.</span></p>
               </>
             )}

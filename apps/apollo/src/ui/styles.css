@@ -58,7 +58,7 @@ kbd { font: inherit; opacity: 0.6; }
 .fuel.bingo-final { background: #dba08f; } .fuel.bingo-final .bar-fill { background: var(--red); }
 
 /* grid */
-.grid { display: grid; grid-template-columns: 270px 1fr 290px; gap: 18px; align-items: stretch; }
+.grid { display: grid; grid-template-columns: 340px 1fr 290px; gap: 18px; align-items: stretch; }
 .panel { background: var(--panel); border-radius: 14px; padding: 20px 22px; box-shadow: 0 1px 0 #fff inset, 0 3px 10px rgba(40, 50, 40, 0.12); display: flex; flex-direction: column; gap: 14px; }
 .panel-title { font-size: 12px; letter-spacing: 0.16em; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--line); font-weight: 400; }
 .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -294,3 +294,33 @@ main { display: flex; flex-direction: column; gap: 18px; outline: none; }
 @media (min-width: 901px) and (min-height: 600px) {
   .bottom { position: sticky; bottom: 8px; z-index: 5; }
 }
+
+/* ---- The DSKY (drawn from scratch; layout and lamp colors after the real unit) ---- */
+.dsky-unit { background: linear-gradient(160deg, #c9ccc6, #a9ada6); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 10px; box-shadow: inset 0 1px 0 #eef0ea, 0 3px 8px rgba(0,0,0,.18); }
+.dsky-top { display: grid; grid-template-columns: 1fr 1.05fr; gap: 8px; }
+.dsky-lamps { background: #8f948c; border-radius: 6px; padding: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.lamp { font: 600 9px/1.1 "Arial Narrow", "Helvetica Neue", Arial, sans-serif; letter-spacing: .04em; text-align: center; min-height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 3px; background: #6f746c; color: #2b2f2a; }
+.lamp-white.on { background: #f4f3ec; color: #1b1d1a; box-shadow: 0 0 8px rgba(255,255,240,.85); }
+.lamp-yellow.on { background: #f3c33b; color: #2a1f00; box-shadow: 0 0 10px rgba(243,195,59,.9); }
+.dsky-display { background: #161b17; border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; color: #6ef59a; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; }
+.seg-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; }
+.seg-box { display: flex; flex-direction: column; align-items: flex-end; }
+.seg-box small { font: 600 8px/1 Arial, sans-serif; color: #161b17; background: #6ef59a; padding: 1px 3px; border-radius: 2px; letter-spacing: .05em; }
+.seg-box b { font-size: 22px; font-weight: 400; letter-spacing: .08em; min-width: 2.2ch; text-align: right; text-shadow: 0 0 6px rgba(110,245,154,.6); white-space: pre; }
+.comp-acty { font: 600 8px/1.1 Arial, sans-serif; color: #1d2a20; background: #2c4a35; padding: 3px 4px; border-radius: 2px; }
+.comp-acty.on { background: #6ef59a; color: #10200f; }
+.seg-reg { font-size: 22px; letter-spacing: .1em; text-align: right; border-top: 1px solid #2c3a30; padding-top: 2px; text-shadow: 0 0 6px rgba(110,245,154,.6); min-height: 30px; }
+.dsky-keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.dkey { min-height: 40px; background: #26282a; color: #f1f1ec; border: 0; border-radius: 6px; font: 700 10px/1.05 Arial, sans-serif; letter-spacing: .04em; cursor: pointer; box-shadow: 0 2px 0 #0d0e0f; }
+.dkey.num { font-size: 16px; font-weight: 400; }
+.dkey:active { transform: translateY(1px); box-shadow: none; }
+.dkey:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.dsky-hint { font-size: 13px; line-height: 1.45; background: #fff8e3; border-radius: 6px; padding: 6px 8px; }
+.paper-covered { text-align: left; }
+.covered-lamp { display: inline-block; margin: 18px 0 6px; font: 700 22px/1 Arial, sans-serif; letter-spacing: .12em; background: #f3c33b; color: #2a1f00; padding: 14px 22px; border-radius: 6px; box-shadow: 0 0 18px rgba(243,195,59,.8); }
+.coach-dsky [data-coach="dsky"] { outline: 4px solid #e3a21a; outline-offset: 6px; border-radius: 8px; box-shadow: 0 0 0 10px rgba(227, 162, 26, 0.18); }
+@media (prefers-reduced-motion: reduce) { .dkey:active { transform: none; } }
+/* Unlit lamps stay readable (contrast 4.5:1 or more). */
+.lamp { background: #8a8f87; color: #0c0e0b; }
+.comp-acty { background: #2c4a35; color: #cfe6d5; }
+.comp-acty.on { background: #6ef59a; color: #0c1a0c; }

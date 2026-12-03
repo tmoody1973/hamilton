@@ -52,3 +52,10 @@ Tarik could not tell how to play. Target reader: a 14-year-old who has never hea
 6. Jargon on the main screen SHALL be replaced or explained: "propellant" becomes fuel, "bingo marks" becomes low-fuel marks, the four steps use everyday verbs.
 7. THE SYSTEM SHALL have an About page (`#/about`) explaining what HAMILTON is and who Margaret Hamilton was: she led the team that wrote Apollo's on-board flight software, she coined the term "software engineering", her team's error detection and recovery is why the Apollo 11 landing survived its 1202 alarms, and she died on September 30, 2026. It SHALL use only images whose license allows it, each with its credit and license shown, and SHALL cite Wikipedia. Every fact SHALL come from a cited source.
 8. All of the above SHALL pass the axe audit with no violations at desktop and at 390 px, and SHALL be playable with the keyboard only.
+
+## Step 5: the DSKY (Dec 3, 2026)
+
+9. WHEN an alarm record arrives THE SYSTEM SHALL light the DSKY's PROG lamp and cover the record, as the 1969 software lit the program alarm light without displaying the code (`ALARM_AND_ABORT.agc` line 48).
+10. WHEN the player keys VERB 0 5, NOUN 0 9, ENTR (verb 05: display three numbers, line 170; noun 09: alarm codes, line 295) THE SYSTEM SHALL show the code in register 1 and uncover the record. A wrong entry SHALL light OPR ERR. RSET SHALL turn the PROG lamp off.
+11. GO and ABORT SHALL stay disabled until the alarm is read. A completed program re-entry SHALL count as reading it.
+12. The DSKY SHALL be the only keypad on the page, usable by mouse and keyboard (V, N, digits, Enter, Backspace, R), with the real key and lamp layout, drawn from scratch (no yaDSKY code or art, which is GPL).

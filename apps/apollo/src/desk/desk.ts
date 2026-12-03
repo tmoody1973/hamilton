@@ -2,6 +2,7 @@
 // `at`, the seconds of play since the shift started, so a play-through can be replayed exactly.
 import { evaluate, citationText, rulesInForce, secondsSinceSameCode } from "./rules.js";
 import { initialKeypad, pressKey, type Key, type KeypadState } from "./keypad.js";
+import { initialReadout, pressReadout, type ReadoutState } from "./readout.js";
 import { CHECK_NAMES, type CheckName, type CheckResult, type Finding, type Shift, type Verdict } from "./types.js";
 
 export interface FiledRecord {
@@ -66,6 +67,8 @@ export interface DeskState {
   /** Set while a restart is in progress: GO, ABORT and SIGN & FILE are disabled. */
   restart: Restart | null;
   reentries: Reentry[];
+  /** The DSKY alarm readout for the current record (VERB 05 NOUN 09 ENTR). The screen covers the record until it is shown. */
+  readout: ReadoutState;
 }
 
 export type Action =
@@ -97,12 +100,14 @@ export function initialState(shift: Shift): DeskState {
     rulebookOpens: 0,
     restart: null,
     reentries: [],
+    readout: initialReadout(),
   };
 }
 
 /** A record has just arrived. If a continuity bulletin in force calls for it, start the restart. */
 function arrive(shift: Shift, s: DeskState): DeskState {
   const record = shift.records[s.index]!;
+  s = { ...s, readout: initialReadout() };
   if (!evaluate(shift, s.index).needsReentry) return { ...s, restart: null };
   return { ...s, restart: { recordId: record.id, deadline: s.now + shift.restartWindow, keypad: initialKeypad(), late: false } };
 }
@@ -150,11 +155,12 @@ export function reduce(shift: Shift, prev: DeskState, action: Action): DeskState
       return s;
 
     case "KEY": {
-      if (!s.restart) return s;
+      if (!s.restart) return { ...s, readout: pressReadout(s.readout, action.key) };
       const keypad = pressKey(s.restart.keypad, action.key);
       if (keypad.stage !== "accepted") return { ...s, restart: { ...s.restart, keypad } };
       const seconds = s.now - s.arrivedNow;
-      return { ...s, restart: null, reentries: [...s.reentries, { recordId: s.restart.recordId, seconds, late: s.restart.late }] };
+      // The restart screen already showed the alarm code, so the readout counts as done.
+      return { ...s, restart: null, readout: { ...s.readout, stage: "shown", error: false }, reentries: [...s.reentries, { recordId: s.restart.recordId, seconds, late: s.restart.late }] };
     }
 
     case "CHECK": {

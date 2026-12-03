@@ -5,6 +5,8 @@ import { evaluate, rulesInForce, secondsSinceSameCode } from "../desk/rules.js";
 import { CHECK_NAMES, FINDINGS, type CheckName, type Finding, type Shift, type ShiftRecord, type Verdict } from "../desk/types.js";
 import { fmtClock, fmtNumber, fmtSigned } from "./format.js";
 import { RestartNote } from "./Restart.js";
+import { Dsky } from "./Dsky.js";
+import type { Key } from "../desk/keypad.js";
 import { PLAIN_ALARM, PLAIN_CHECK, PLAIN_LEVEL, PLAIN_MARK, PLAIN_SET_BY, quickRules } from "../desk/plain.js";
 
 export const APOLLO_REPO = "https://github.com/chrislgarry/apollo-11";
@@ -91,7 +93,7 @@ export function TopStrip({ shift, state }: { shift: Shift; state: DeskState }) {
   );
 }
 
-export function Instruments({ shift, state, sound, onSound }: { shift: Shift; state: DeskState; sound: boolean; onSound: () => void }) {
+export function Instruments({ shift, state, sound, onSound, onKey }: { shift: Shift; state: DeskState; sound: boolean; onSound: () => void; onKey?: (k: Key) => void }) {
   const record = shift.records[state.index]!;
   const t = record.telemetry;
   const prevIdx = (() => {
@@ -104,7 +106,8 @@ export function Instruments({ shift, state, sound, onSound }: { shift: Shift; st
   const continuity = evaluate(shift, state.index).needsReentry;
   return (
     <aside className="panel instruments" aria-label="Instruments">
-      <h2 className="panel-title">01 / INSTRUMENTS</h2>
+      <h2 className="panel-title">01 / DSKY AND INSTRUMENTS</h2>
+      <Dsky shift={shift} state={state} onKey={onKey ?? (() => {})} />
       <dl className="gauges">
         <div><dt>ALTITUDE</dt><dd>{fmtNumber(t.altitude)} <small>FT</small></dd></div>
         <div><dt>DESCENT</dt><dd>{fmtSigned(t.descent)} <small>FT/S</small></dd></div>
@@ -143,6 +146,18 @@ export function AlarmRecord({ shift, state }: { shift: Shift; state: DeskState }
   const record = shift.records[state.index]!;
   const gap = secondsSinceSameCode(shift, state.index);
   const href = `${APOLLO_REPO}/blob/${shift.apolloCommit}/Luminary099/${record.source.file}#L${record.source.line}`;
+  if (state.readout.stage !== "shown") {
+    return (
+      <article className="paper paper-covered" aria-labelledby="read-title" data-coach="record">
+        <span className="tape" aria-hidden="true" />
+        <p className="paper-head"><span>GUIDANCE COMPUTER / ALARM RECORD</span><span>LM · LUMINARY 099</span></p>
+        <p className="covered-lamp" aria-hidden="true">PROG</p>
+        <h2 id="read-title" className="alarm-name">The PROG light is on. An alarm came in.</h2>
+        <p className="plain">The computer does not show which alarm by itself. Read it the way the Apollo crew did: on the DSKY, press <b>VERB 0 5</b>, <b>NOUN 0 9</b>, <b>ENTR</b>.</p>
+        <p className="note">On a keyboard: type V 0 5 N 0 9, then Enter. VERB 05 means &ldquo;show three numbers&rdquo; and NOUN 09 means &ldquo;alarm codes&rdquo; (1969 source, ASSEMBLY_AND_OPERATION_INFORMATION.agc lines 170 and 295). The fuel keeps draining while you read.</p>
+      </article>
+    );
+  }
   return (
     <article className="paper" aria-labelledby="alarm-code" data-coach="record">
       <span className="tape" aria-hidden="true" />
@@ -346,10 +361,10 @@ export function Bottom({
         )}
       </div>
       <div className="verdict" data-coach="verdict">
-        <p className="label" id="verdict-label">SELECT VERDICT / {state.selected ? `${state.selected} SELECTED` : "NOT YET FILED"}</p>
+        <p className="label" id="verdict-label">SELECT VERDICT / {state.readout.stage !== "shown" && !state.restart ? "READ THE ALARM FIRST" : state.selected ? `${state.selected} SELECTED` : "NOT YET FILED"}</p>
         <div className="seg" role="group" aria-labelledby="verdict-label">
           {(["GO", "ABORT"] as const).map((v) => (
-            <button key={v} type="button" className={`seg-btn ${state.selected === v ? "on" : ""}`} aria-pressed={state.selected === v} disabled={state.rulebookOpen || !!state.restart} onClick={() => onSelect(state.selected === v ? null : v)}>
+            <button key={v} type="button" className={`seg-btn ${state.selected === v ? "on" : ""}`} aria-pressed={state.selected === v} disabled={state.rulebookOpen || !!state.restart || state.readout.stage !== "shown"} onClick={() => onSelect(state.selected === v ? null : v)}>
               {v}
             </button>
           ))}

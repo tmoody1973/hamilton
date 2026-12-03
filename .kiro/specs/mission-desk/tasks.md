@@ -22,3 +22,4 @@ Open items: SPEC-01 controls trial not run (plain buttons used). Hosted deployme
 - [x] Record plain line, level line, plain evidence and checks; quick rules panel; sticky verdict bar; jargon pass
 - [x] About page with public-domain images and credits; header links Play / Referee / About
 - [x] axe at 1440 and 390, keyboard-only practice run, fresh-player walkthrough screenshots
+- [x] Step 5: DSKY readout (pure state machine + property test), DSKY panel, record cover, verdict gate, one keypad, coach step, axe clean

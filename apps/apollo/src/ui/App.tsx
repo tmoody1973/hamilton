@@ -122,11 +122,22 @@ export function Desk({ shift, practice = false, autoStart = false, onPracticeDon
         }
         return;
       }
+      // Before the alarm is read, the keyboard drives the DSKY: V 0 5 N 0 9 Enter.
+      if (!state.rulebookOpen && state.readout.stage !== "shown") {
+        const key = fromKeyboard(e);
+        if (key && el.tagName !== "BUTTON") {
+          e.preventDefault();
+          play("key");
+          send({ type: "KEY", key });
+          return;
+        }
+      }
       const k = e.key.toLowerCase();
       if (k === "escape" && state.rulebookOpen) return close();
       if (k === "l") return state.rulebookOpen ? close() : open("sheet");
       if (k === "b") return open("bulletins");
       if (state.rulebookOpen) return;
+      if (state.readout.stage !== "shown") return;
       if (k === "g") send({ type: "SELECT", verdict: state.selected === "GO" ? null : "GO" });
       if (k === "a") send({ type: "SELECT", verdict: state.selected === "ABORT" ? null : "ABORT" });
       if (k === "enter" && el.tagName !== "BUTTON" && state.selected) {
@@ -171,7 +182,7 @@ export function Desk({ shift, practice = false, autoStart = false, onPracticeDon
           <h2 id="intro-title">The real shift: {shift.records.length} alarms</h2>
           <p>You are a flight controller during the landing. Alarms from Apollo&rsquo;s computer arrive one at a time. For each one:</p>
           <ol>
-            <li><b>Read</b> the alarm and its clues. The most important clue is whether steering is still flying.</li>
+            <li><b>Read</b> the alarm on the DSKY (VERB 0 5, NOUN 0 9, ENTR), then its clues. The most important clue is whether steering is still flying.</li>
             <li><b>Check the rules.</b> The quick rules on the right always tell you the call. Checks cost fuel, but a check you skip still counts.</li>
             <li><b>Pick</b> GO or ABORT. You can change your mind.</li>
             <li><b>Sign &amp; file.</b> Then it is final.</li>

@@ -19,10 +19,13 @@ function toRecord(n: number): ReturnType<typeof play> {
   return play(SHIFT_01, actions);
 }
 
-const started = play(SHIFT_01, [{ type: "START", at: 0 }]);
+const fresh = play(SHIFT_01, [{ type: "START", at: 0 }]);
+/** The record after the player has read it on the DSKY (VERB 05 NOUN 09 ENTR). */
+const read = (s: ReturnType<typeof play>) => (s.restart ? s : { ...s, readout: { ...s.readout, stage: "shown" as const } });
+const started = read(fresh);
 const noop = () => {};
 const grid = (state = started) =>
-  renderToString(<Grid shift={SHIFT_01} state={state} sound={false} onSound={noop} onOpen={noop} onClose={noop} onCheck={noop} onFinding={noop} />);
+  renderToString(<Grid shift={SHIFT_01} state={read(state)} sound={false} onSound={noop} onOpen={noop} onClose={noop} onCheck={noop} onFinding={noop} />);
 
 describe("the desk screen", () => {
   it("shows the real record: five-digit code, 1969 name, set-by, mark, source line and a link at the pinned commit", () => {
@@ -98,15 +101,18 @@ describe("the desk screen", () => {
     expect(grid(toRecord(4))).not.toContain("BULLETIN");
   });
 
-  it("shows the restart screen with the full keypad and the V37 prompt", () => {
+  it("shows the restart screen, the V37 prompt, and the DSKY keypad with the RESTART light on", () => {
     const r9 = toRecord(8);
     expect(r9.restart).not.toBeNull();
     const html = grid(r9);
     expect(html).toContain("RESTART");
     expect(html).toContain("PROGRAM INTERRUPTED. RE-ENTER THE PHASE.");
     expect(html).toContain("V37 _ _");
-    for (const k of ["VERB", "NOUN", "CLR", "ENTR", "KEY REL", "RSET", "PRO", "HELP"]) expect(html).toContain(`>${k}</button>`);
-    expect((html.match(/class="key kp/g) ?? []).length).toBe(20);
+    // One keypad on the page: the DSKY's 19 real keys.
+    for (const k of ["VERB", "NOUN", "CLR", "ENTR", "RSET", "PRO"]) expect(html).toContain(`>${k}</button>`);
+    expect(html).toContain("KEY<br/>REL");
+    expect((html.match(/class="dkey/g) ?? []).length).toBe(19);
+    expect(html).toContain("lamp lamp-yellow on\">RESTART");
     // The alarm evidence and the checks are not on the page during a restart.
     expect(html).not.toContain("ATTACHED EVIDENCE");
     expect(html).not.toContain("RUN CHECK");
@@ -227,5 +233,25 @@ describe("end of shift", () => {
     expect(st.citations.length).toBeGreaterThan(0);
     expect(html).toContain("Citation 1:");
     expect(html).toContain("cited (the rules supported ABORT)");
+  });
+});
+
+describe("the DSKY alarm readout", () => {
+  const html = renderToString(<Grid shift={SHIFT_01} state={fresh} sound={false} onSound={noop} onOpen={noop} onClose={noop} onCheck={noop} onFinding={noop} />);
+  it("covers the record with the PROG light until the player keys VERB 05 NOUN 09 ENTR", () => {
+    expect(html).toContain("The PROG light is on. An alarm came in.");
+    expect(html).toContain("VERB 0 5");
+    expect(html).toContain("lamp lamp-yellow on\">PROG");
+    expect(html).not.toContain("01202");
+    expect(html).not.toContain("EXECUTIVE OVERFLOW");
+    expect(html).not.toContain("RUN CHECK");
+  });
+  it("shows the code in register 1 once read", () => {
+    expect(grid(started)).toContain('class="seg-reg">01202');
+  });
+  it("keeps GO and ABORT disabled until the alarm is read", () => {
+    const b = renderToString(<Bottom shift={SHIFT_01} state={fresh} onSelect={noop} onSign={noop} />);
+    expect(b).toContain("READ THE ALARM FIRST");
+    expect((b.match(/class="seg-btn[^"]*"[^>]*disabled=""/g) ?? []).length).toBe(2);
   });
 });

@@ -1,6 +1,6 @@
 import { fiveDigits } from "../desk/alarms.js";
 import type { DeskState } from "../desk/desk.js";
-import { KEYS, lcdLine, REQUIRED_PROGRAM, REQUIRED_VERB, type Key } from "../desk/keypad.js";
+import { lcdLine, REQUIRED_PROGRAM, REQUIRED_VERB, type Key } from "../desk/keypad.js";
 import type { Shift } from "../desk/types.js";
 import { APOLLO_REPO } from "./Panels.js";
 import { fmtClock } from "./format.js";
@@ -30,11 +30,8 @@ export function RestartScreen({ shift, state, onKey }: { shift: Shift; state: De
         <p className={`dsky-lcd ${r.keypad.error ? "err" : r.keypad.stage === "accepted" ? "ok" : ""}`} role="status" aria-label={`Display: ${lcdLine(r.keypad)}`}>
           {lcdLine(r.keypad)}
         </p>
-        <div className="keys" role="group" aria-label="Keypad">
-          {KEYS.map((k) => (
-            <button key={k} type="button" className={`key kp ${k === "ENTR" ? "key-enter" : ""}`} onClick={() => onKey(k)}>{k}</button>
-          ))}
-        </div>
+        <p className="note">Use the DSKY keypad on the left, or your keyboard: V 3 7 Enter, then 6 5 Enter. H shows help.</p>
+        <button type="button" className="linkish" onClick={() => onKey("HELP")}>Show the key sequence</button>
         {r.keypad.help && <p className="dsky-help">VERB → {REQUIRED_VERB} → ENTR, then {REQUIRED_PROGRAM} → ENTR.</p>}
       </div>
       <p className="paper-foot dark">

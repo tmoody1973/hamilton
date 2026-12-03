@@ -3,7 +3,7 @@ import type { DeskState } from "./desk.js";
 import type { Shift } from "./types.js";
 
 /** Which part of the screen the coach points at. Matches data-coach="..." on the desk. */
-export type CoachTarget = "record" | "evidence" | "checks" | "rules" | "verdict" | "sign" | null;
+export type CoachTarget = "dsky" | "record" | "evidence" | "checks" | "rules" | "verdict" | "sign" | null;
 
 export interface CoachStep {
   id: string;
@@ -16,10 +16,17 @@ export interface CoachStep {
 
 export const COACH_STEPS: readonly CoachStep[] = [
   {
+    id: "read",
+    target: "dsky",
+    title: "The PROG light is on",
+    text: "The yellow PROG light means the computer raised an alarm, but it does not say which. Read it the way the crew did: on the DSKY, press VERB, 0, 5, NOUN, 0, 9, then ENTR. (Keyboard: V 0 5 N 0 9 Enter.)",
+    doneWhen: (s) => s.readout.stage === "shown" || s.filed.length > 0,
+  },
+  {
     id: "code",
     target: "record",
     title: "This is an alarm",
-    text: "The big number is the alarm code from Apollo's computer: 1202. Under it is its real 1969 name, and under that, what it means in plain words.",
+    text: "The DSKY now shows 01202, and so does this record. Under the code is its real 1969 name, and under that, what it means in plain words.",
   },
   {
     id: "steering",
