@@ -6,4 +6,4 @@
 - [x] Page at `#/referee`, link from the end screen, axe clean, phone width
 - [x] Hook: rerun the Referee test when `packages/hamilton/**` is saved
 - [ ] Decide whether to chase the 03304/20000 priority readings
-- [ ] Build the planned live alarm for 1203 (would turn "Differs" rows into matches)
+- [ ] Decide whether HAMILTON should raise 1202 (noted) when work must wait with every agent busy, as the 1969 Executive did for any request with no free slot. 1203 is a different alarm (waitlist overflow) and does not fit.
