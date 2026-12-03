@@ -254,3 +254,43 @@ kbd { font: inherit; opacity: 0.6; }
 }
 
 main { display: flex; flex-direction: column; gap: 18px; outline: none; }
+
+/* ---- Step 4: first-time player (plain words, how-it-works cards, coach, quick rules) ---- */
+.site-nav { display: flex; gap: 6px; flex-wrap: wrap; align-self: center; }
+.site-nav a { color: var(--ink); text-decoration: none; letter-spacing: 0.12em; font-size: 13px; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 8px; }
+.site-nav a:hover { background: var(--panel); }
+.plain { margin: 10px 0 4px; font-size: 16px; line-height: 1.5; max-width: 60ch; }
+.plain-level { margin: 0 0 10px; font-size: 15px; line-height: 1.5; }
+.plain-level b { text-transform: uppercase; letter-spacing: 0.06em; }
+.lvl-line-stopped { color: var(--red); }
+.meta-plain { margin-top: 4px; }
+.evidence li > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.ev-plain { font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--muted); font-weight: 400; }
+.ev-bad { color: var(--red); }
+.quick { background: #fff8e3; border: 2px solid var(--amber); border-radius: 10px; padding: 14px 16px; }
+.quick ol { list-style: decimal; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; margin: 10px 0; font-size: 15px; line-height: 1.45; }
+.quick-go { font-size: 16px; }
+.hiw { max-width: 720px; }
+.hiw h2:focus { outline: none; }
+.hiw-pic { width: 100%; max-width: 520px; height: auto; align-self: center; }
+.hiw p { font-size: 18px; }
+.hiw .label { font-size: 12px; }
+.hiw-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hiw-nav .sign-btn { width: auto; padding: 0 22px; }
+.hiw-dots { display: flex; gap: 8px; }
+.hiw-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: block; }
+.hiw-dots i.on { background: var(--ink); }
+.key-next { font-weight: 700; }
+.coach { background: #fff8e3; border: 2px solid var(--amber); border-radius: 12px; padding: 16px 22px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 3px 12px rgba(120, 80, 10, 0.18); }
+.coach h2 { font-size: 22px; letter-spacing: 0.02em; }
+.coach p { font-size: 17px; line-height: 1.5; }
+.coach-buttons { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+/* The part of the desk the coach is pointing at. */
+.coach-record [data-coach="record"], .coach-evidence [data-coach="evidence"], .coach-checks [data-coach="checks"],
+.coach-rules [data-coach="rules"], .coach-verdict [data-coach="verdict"], .coach-sign [data-coach="sign"] {
+  outline: 4px solid #e3a21a; outline-offset: 6px; border-radius: 8px; box-shadow: 0 0 0 10px rgba(227, 162, 26, 0.18);
+}
+/* GO, ABORT and SIGN & FILE stay on screen on a laptop-sized window. */
+@media (min-width: 901px) and (min-height: 600px) {
+  .bottom { position: sticky; bottom: 8px; z-index: 5; }
+}

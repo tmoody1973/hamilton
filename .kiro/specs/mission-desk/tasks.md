@@ -14,3 +14,11 @@ Step 3
 - [x] 3.2 Phone layout, sound switch, keyboard and screen-reader pass
 
 Open items: SPEC-01 controls trial not run (plain buttons used). Hosted deployment of the game and dashboard together. The 'finding' dropdown is recorded-only pending Tarik's decision.
+
+## Step 4: first-time player and About page
+- [x] Plain-English module (alarm meanings, levels, set-by, quick rules) with tests: every rulebook code and set-by covered; quick rules list exactly the rule kinds in force
+- [x] How-it-works cards (4), skippable
+- [x] Practice case: separate one-record shift, clock paused, coach state machine (pure, tested), coach panel with highlighted target
+- [x] Record plain line, level line, plain evidence and checks; quick rules panel; sticky verdict bar; jargon pass
+- [x] About page with public-domain images and credits; header links Play / Referee / About
+- [x] axe at 1440 and 390, keyboard-only practice run, fresh-player walkthrough screenshots

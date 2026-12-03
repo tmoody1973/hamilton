@@ -3,6 +3,7 @@ import type { Key } from "../desk/keypad.js";
 import type { CheckName, Finding, Shift, Verdict } from "../desk/types.js";
 import { AlarmRecord, Checks, FindingSelect, Instruments, Notes, Rulebook } from "./Panels.js";
 import { RestartScreen } from "./Restart.js";
+import { STEPS } from "../desk/plain.js";
 
 export interface GridProps {
   shift: Shift;
@@ -38,7 +39,7 @@ export function Grid(p: GridProps) {
                 <div aria-live="polite"><AlarmRecord shift={shift} state={state} /></div>
                 <Checks record={record} state={state} cost={shift.checkCost} onCheck={p.onCheck} />
                 <FindingSelect value={state.finding} onChange={p.onFinding} />
-                <p className="row steps"><span>INSPECT → CONSULT → SELECT → SIGN</span><span>FUEL KEEPS DRAINING.</span></p>
+                <p className="row steps"><span>{STEPS}</span><span>FUEL KEEPS DRAINING.</span></p>
               </>
             )}
           </section>

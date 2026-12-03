@@ -8,11 +8,80 @@ import { Grid } from "./Grid.js";
 import { Bottom, Header, TopStrip } from "./Panels.js";
 import { beep } from "./sound.js";
 import { useDesk } from "./useDesk.js";
+import { COACH_STEPS, coachHint, coachIndex, practiceShift } from "../desk/coach.js";
+import { HowItWorks } from "./HowItWorks.js";
+import type { DeskState } from "../desk/desk.js";
+import type { Shift } from "../desk/types.js";
+import type { ReactNode } from "react";
 
-const shift = parseShift(shiftJson);
+export const SHIFT = parseShift(shiftJson);
+export const PRACTICE = practiceShift(SHIFT);
 
+/** The whole game: how-it-works cards, a coached practice alarm, then the real shift. `?play` goes straight to the shift. */
 export function App() {
-  const { state, send } = useDesk(shift);
+  const skip = typeof location !== "undefined" && new URLSearchParams(location.search).has("play");
+  const [stage, setStage] = useState<"cards" | "practice" | "shift">(skip ? "shift" : "cards");
+  if (stage === "cards") return <Shell><HowItWorks onDone={() => setStage("practice")} onSkip={() => setStage("shift")} /></Shell>;
+  if (stage === "practice") return <Desk key="practice" shift={PRACTICE} practice autoStart onPracticeDone={() => setStage("shift")} />;
+  return <Desk key="shift" shift={SHIFT} autoStart={stage === "shift" && !skip} />;
+}
+
+function Shell({ children }: { children: ReactNode }) {
+  return (
+    <div className="desk">
+      <Header status="BRIEFING" />
+      <main id="main" tabIndex={-1}>{children}</main>
+      <footer className="legal">AUTHORED SCENARIO · ILLUSTRATIVE TELEMETRY · NOT AFFILIATED WITH NASA</footer>
+    </div>
+  );
+}
+
+function Coach({ state, step, onNext, onSkip }: { state: DeskState; step: number; onNext: () => void; onSkip: () => void }) {
+  const s = COACH_STEPS[step]!;
+  const hint = coachHint(state);
+  return (
+    <section className="coach" aria-labelledby="coach-title">
+      <p className="label">PRACTICE · STEP {step + 1} OF {COACH_STEPS.length} · THE FUEL IS PAUSED</p>
+      <h2 id="coach-title">{s.title}</h2>
+      <p aria-live="polite">{hint ?? s.text}</p>
+      <p className="coach-buttons">
+        {s.doneWhen ? <span className="note">Do it on the desk below. The coach moves on by itself.</span> : <button type="button" className="key key-next" onClick={onNext}>NEXT →</button>}
+        <button type="button" className="linkish" onClick={onSkip}>Skip practice</button>
+      </p>
+    </section>
+  );
+}
+
+function PracticeDone({ state, onStart }: { state: DeskState; onStart: () => void }) {
+  const f = state.filed[0];
+  return (
+    <section className="card intro" aria-labelledby="done-title">
+      <h2 id="done-title">{f?.supported ? "That's the whole job." : "Practice done."}</h2>
+      <p>
+        {f?.supported
+          ? "You read the alarm, checked the clue that matters, used the rules and filed GO. That was the right call."
+          : "The rules supported GO here: steering was flying and nothing disagreed. In the real shift, a call the rules do not support is a procedure citation."}
+      </p>
+      <p>The real shift has {SHIFT.records.length} alarms. Some are other codes, one says steering is lost, and some checks disagree. The fuel drains the whole time. Five wrong calls and the shift ends.</p>
+      <button type="button" className="sign-btn start" onClick={onStart} autoFocus>START THE REAL SHIFT</button>
+    </section>
+  );
+}
+
+export function Desk({ shift, practice = false, autoStart = false, onPracticeDone }: { shift: Shift; practice?: boolean; autoStart?: boolean; onPracticeDone?: () => void }) {
+  const { state, send } = useDesk(shift, { paused: practice });
+  const [coachStep, setCoachStep] = useState(0);
+  const step = practice ? coachIndex(coachStep, state) : COACH_STEPS.length;
+  const target = practice && state.phase === "review" && step < COACH_STEPS.length ? COACH_STEPS[step]!.target : null;
+  useEffect(() => {
+    if (autoStart && state.phase === "intro") send({ type: "START" });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Bring the part the coach points at into view.
+  useEffect(() => {
+    if (!target) return;
+    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    document.querySelector(`[data-coach="${target}"]`)?.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+  }, [target]);
   const [sound, setSound] = useState(false);
   const openBtn = useRef<HTMLElement | null>(null);
   const [bookTab, setBookTab] = useState<"sheet" | "bulletins">("sheet");
@@ -90,25 +159,24 @@ export function App() {
     if (state.phase === "review") document.getElementById("review-desk")?.focus();
   }, [state.index, state.phase]);
 
-  const status = state.phase === "review" ? "SHIFT IN PROGRESS" : state.phase === "intro" ? "BRIEFING" : "SHIFT ENDED";
-
+  const status = practice ? "PRACTICE" : state.phase === "review" ? "SHIFT IN PROGRESS" : state.phase === "intro" ? "BRIEFING" : "SHIFT ENDED";
   return (
-    <div className="desk">
+    <div className={`desk${target ? ` coach-${target}` : ""}`}>
       <p className="sr-only" role="status" aria-live="polite">{announcement}</p>
       <Header status={status} />
       <main id="main" tabIndex={-1}>
 
       {state.phase === "intro" && (
         <section className="card intro" aria-labelledby="intro-title">
-          <h2 id="intro-title">Training shift. Console 01.</h2>
-          <p>You are a flight controller during a lunar descent. Alarm records arrive one at a time. For each one:</p>
+          <h2 id="intro-title">The real shift: {shift.records.length} alarms</h2>
+          <p>You are a flight controller during the landing. Alarms from Apollo&rsquo;s computer arrive one at a time. For each one:</p>
           <ol>
-            <li><b>Inspect</b> the record and its attached evidence.</li>
-            <li><b>Consult</b> the rulebook, and run the checks you think are worth their propellant.</li>
-            <li><b>Select</b> GO or ABORT. You can change your mind.</li>
-            <li><b>Sign &amp; file.</b> You cannot take it back.</li>
+            <li><b>Read</b> the alarm and its clues. The most important clue is whether steering is still flying.</li>
+            <li><b>Check the rules.</b> The quick rules on the right always tell you the call. Checks cost fuel, but a check you skip still counts.</li>
+            <li><b>Pick</b> GO or ABORT. You can change your mind.</li>
+            <li><b>Sign &amp; file.</b> Then it is final.</li>
           </ol>
-          <p>The clock runs and propellant drains the whole time, including while you read the rulebook.</p>
+          <p>The fuel drains the whole time. Five wrong calls and the shift ends.</p>
           <p className="note">
             The alarm codes, names and source lines are real, from NASA&rsquo;s 1969 Luminary 099 source. The rules, telemetry, checks and radio text are written for this game.
             The real landing had five alarms. These {shift.records.length} records are a training shift, not the real landing.
@@ -120,6 +188,7 @@ export function App() {
       {state.phase === "review" && (
         <>
           <TopStrip shift={shift} state={state} />
+          {practice && step < COACH_STEPS.length && <Coach state={state} step={step} onNext={() => setCoachStep(step + 1)} onSkip={() => onPracticeDone?.()} />}
           <Grid
             shift={shift}
             state={state}
@@ -136,7 +205,8 @@ export function App() {
         </>
       )}
 
-      {state.phase === "ended" && <EndScreen shift={shift} state={state} onAgain={() => location.reload()} />}
+      {state.phase === "ended" && practice && <PracticeDone state={state} onStart={() => onPracticeDone?.()} />}
+      {state.phase === "ended" && !practice && <EndScreen shift={shift} state={state} onAgain={() => location.reload()} />}
 
       </main>
       <footer className="legal">AUTHORED SCENARIO · ILLUSTRATIVE TELEMETRY · NOT AFFILIATED WITH NASA</footer>

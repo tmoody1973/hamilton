@@ -54,7 +54,7 @@ describe("the desk screen", () => {
     expect(html).not.toContain("GUIDANCE: STILL FLYING");
     expect(html).not.toContain("FIRST ARRIVAL OF THIS CODE");
     expect(html).toContain("INSTRUMENTS");
-    expect(html).toContain("PROPELLANT REMAINING");
+    expect(html).toContain("FUEL LEFT");
     // The book still says which case it is for.
     expect(html).toMatch(/alarm (<!-- -->)?01202/);
   });

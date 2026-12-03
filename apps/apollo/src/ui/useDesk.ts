@@ -9,10 +9,10 @@ type Input = Action extends infer A ? (A extends { at: number } ? Omit<A, "at"> 
  * each input is stamped with seconds of play since the shift started.
  * `?freeze` stops the clock (for screenshots).
  */
-export function useDesk(shift: Shift): { state: DeskState; send: (a: Input) => void } {
+export function useDesk(shift: Shift, opts: { paused?: boolean } = {}): { state: DeskState; send: (a: Input) => void } {
   const [state, setState] = useState<DeskState>(() => initialState(shift));
   const t0 = useRef<number | null>(null);
-  const frozen = useMemo(() => new URLSearchParams(location.search).has("freeze"), []);
+  const frozen = useMemo(() => !!opts.paused || new URLSearchParams(location.search).has("freeze"), [opts.paused]);
 
   const at = useCallback((): number => {
     if (t0.current === null) return 0;

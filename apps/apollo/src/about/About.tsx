@@ -1,0 +1,106 @@
+import { Header } from "../ui/Panels.js";
+import "./about.css";
+
+// Facts: https://en.wikipedia.org/wiki/Margaret_Hamilton_(software_engineer), read Dec 2-3, 2026.
+// Images: Wikimedia Commons, public domain (see credits on each figure).
+const WIKI = "https://en.wikipedia.org/wiki/Margaret_Hamilton_(software_engineer)";
+const PROMISE = "Whatever the load and wherever the crash, the critical job finishes and saved progress is never lost.";
+
+function Figure({ src, alt, caption, credit, page, wide = false }: { src: string; alt: string; caption: string; credit: string; page: string; wide?: boolean }) {
+  return (
+    <figure className={`about-fig${wide ? " wide" : ""}`}>
+      <img src={src} alt={alt} loading="lazy" />
+      <figcaption>
+        {caption}
+        <span className="credit">{credit} · <a href={page}>Wikimedia Commons</a></span>
+      </figcaption>
+    </figure>
+  );
+}
+
+export default function About() {
+  return (
+    <div className="desk about-page">
+      <Header status="ABOUT" />
+      <main id="main" tabIndex={-1} className="about">
+        <p className="label">ABOUT</p>
+        <h2 className="about-title">Who HAMILTON is named for, and what it does</h2>
+
+        <section aria-labelledby="mh">
+          <h3 id="mh">Margaret Hamilton (1936–2026)</h3>
+          <Figure
+            wide
+            src="./about/hamilton-listings.jpg"
+            alt="Margaret Hamilton in 1969, standing beside a stack of printed computer listings as tall as she is."
+            caption="Margaret Hamilton in 1969, standing next to the printed listings of the software she and her MIT team wrote for the Apollo program."
+            credit="Photo: Draper Laboratory, 1969; restored by Adam Cuerden. Public domain."
+            page="https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_-_restoration.jpg"
+          />
+          <p>
+            Margaret Hamilton led the team that wrote the software for Apollo&rsquo;s on-board computers. She directed the Software Engineering Division at the MIT
+            Instrumentation Laboratory, which built the flight software for NASA&rsquo;s Apollo Guidance Computer.
+          </p>
+          <p className="about-big">
+            She <b>coined the term &ldquo;software engineering.&rdquo;</b> At the time, software was so new that it was not yet a field of its own. She used the name so that
+            software would be treated as real engineering, alongside the hardware. In her words, she began to use the term &ldquo;to distinguish it from hardware and other kinds of engineering.&rdquo;
+          </p>
+          <h4>How her work saved the Apollo 11 landing</h4>
+          <p>
+            On July 20, 1969, minutes before landing on the Moon, the computer started flashing alarms: 1202, then 1201. It was being asked to do more work than it had time
+            for. Because of how Hamilton&rsquo;s team built it, the software did not freeze. It dropped the less important jobs and kept the most important ones running,
+            including steering. Her team had also designed the &ldquo;priority displays&rdquo; that showed the astronauts these alarms.
+          </p>
+          <p>
+            In mission control, engineer Jack Garman recognized the alarms and called &ldquo;Go!&rdquo; The crew kept going, and the lander touched down.
+          </p>
+          <div className="about-row">
+            <Figure
+              src="./about/hamilton-command-module.jpg"
+              alt="Margaret Hamilton seated inside an Apollo command module."
+              caption="Hamilton, lead Apollo flight software engineer, in the Apollo command module."
+              credit="Photo: NASA. Public domain."
+              page="https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_in_action.jpg"
+            />
+            <Figure
+              src="./about/hamilton-medal-of-freedom.jpg"
+              alt="President Barack Obama placing the Presidential Medal of Freedom around Margaret Hamilton's neck."
+              caption="On November 22, 2016, President Barack Obama awarded her the Presidential Medal of Freedom for her work on Apollo's flight software."
+              credit="Photo: The White House. Public domain."
+              page="https://commons.wikimedia.org/wiki/File:Hamilton_Medal_of_Freedom_from_Obama.jpg"
+            />
+          </div>
+          <p>
+            She was born on August 17, 1936, in Paoli, Indiana, and graduated from Earlham College. She died on September 30, 2026, in Cambridge, Massachusetts, at the age of 90.
+          </p>
+          <p className="note">
+            Apollo&rsquo;s job scheduler (the &ldquo;Executive&rdquo;) was designed by J. Halcombe Laning, and Hamilton&rsquo;s team used it to build the flight software.
+            Source for this section: <a href={WIKI}>Wikipedia, &ldquo;Margaret Hamilton (software engineer)&rdquo;</a>.
+          </p>
+        </section>
+
+        <section aria-labelledby="what">
+          <h3 id="what">What HAMILTON is</h3>
+          <p>
+            Today, teams of AI agents write code together. Like Apollo&rsquo;s computer, they get overloaded: too many tasks at once, something urgent arrives, an agent
+            crashes in the middle of a job. HAMILTON gives them Apollo&rsquo;s moves:
+          </p>
+          <ul className="about-list">
+            <li><b>Urgent work goes first.</b> When every agent is busy, the least important task is paused, with its progress saved.</li>
+            <li><b>Nothing is lost in a crash.</b> A new agent asks &ldquo;where was I?&rdquo; and skips every step already done.</li>
+            <li><b>Plain-English alarms.</b> Every decision comes with a short note, using codes modeled on the 1969 alarm list, like 1202.</li>
+          </ul>
+          <blockquote className="about-promise">{PROMISE}</blockquote>
+          <p>
+            Try it: play the <a href="#/">Mission Desk</a>, see the <a href="#/referee">Referee</a> (the real 1969 code checking HAMILTON), or read the code on{" "}
+            <a href="https://github.com/tmoody1973/hamilton">GitHub</a>. It installs into Kiro Crew as an app:{" "}
+            <a href="https://github.com/tmoody1973/hamilton-crew-app">hamilton-crew-app</a>.
+          </p>
+          <p className="note">
+            HAMILTON is a tribute. It is not affiliated with Margaret Hamilton&rsquo;s family, her company, MIT, Draper or NASA. Built for the Kiroween 2026 hackathon with Kiro.
+          </p>
+        </section>
+      </main>
+      <footer className="legal">PHOTOS: PUBLIC DOMAIN, VIA WIKIMEDIA COMMONS · NOT AFFILIATED WITH NASA</footer>
+    </div>
+  );
+}

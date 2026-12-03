@@ -39,3 +39,16 @@ A short game in `apps/apollo` (Vite + React, no AI, no server). The player is a 
 
 ## Open question for Tarik
 The mockups show "YOUR FINDING / PLAYER SELECTED" with a dropdown. HANDOFF does not describe it. Built as recorded-only (shown in the log, not scored). Say if it should do more.
+
+## Step 4: easy for a first-time player (Dec 3, 2026)
+
+Tarik could not tell how to play. Target reader: a 14-year-old who has never heard of the Apollo computer.
+
+1. BEFORE the shift THE SYSTEM SHALL offer four short cards explaining how the Apollo computer handled overload (job slots, importance, the 1202 overload and restart, and what GO and ABORT mean), each with one picture and at most three sentences. A player SHALL be able to skip them.
+2. AFTER the cards THE SYSTEM SHALL run one practice case with no fuel drain, where a coach points at one thing at a time (the alarm code, the steering clue, a check, the quick rules, GO, SIGN & FILE). The coach SHALL move on when the player does the thing, not only when they press Next. A practice case SHALL NOT count toward the shift's score.
+3. EVERY alarm record SHALL keep its real 1969 code, name, set-by and source line, and SHALL add a plain-English line saying what it means and what level it is.
+4. THE quick rules SHALL always be visible during review, listing exactly the rules in force for that record, in plain words, and ending "Otherwise: GO". They SHALL never disagree with the scoring rules.
+5. GO, ABORT and SIGN & FILE SHALL be visible without scrolling on a 1440 x 900 screen.
+6. Jargon on the main screen SHALL be replaced or explained: "propellant" becomes fuel, "bingo marks" becomes low-fuel marks, the four steps use everyday verbs.
+7. THE SYSTEM SHALL have an About page (`#/about`) explaining what HAMILTON is and who Margaret Hamilton was: she led the team that wrote Apollo's on-board flight software, she coined the term "software engineering", her team's error detection and recovery is why the Apollo 11 landing survived its 1202 alarms, and she died on September 30, 2026. It SHALL use only images whose license allows it, each with its credit and license shown, and SHALL cite Wikipedia. Every fact SHALL come from a cited source.
+8. All of the above SHALL pass the axe audit with no violations at desktop and at 390 px, and SHALL be playable with the keyboard only.
