@@ -29,7 +29,21 @@ export interface Task {
   waitingSince: number;
   completedSteps: string[];
   savePoint: SavePoint | null;
+  /** A step that was started (start_step) but never saved. It may or may not have taken effect. */
+  pendingStep: PendingStep | null;
 }
+export interface PendingStep {
+  stepId: string;
+  stepName: string;
+  /** The same for every attempt of this step. Pass it to the outside service so a repeat is ignored. */
+  idempotencyKey: string;
+  startedAt: number;
+  attempts: number;
+}
+export type StartResult =
+  | { kind: "go"; idempotencyKey: string | null; attempt: number; retry: boolean }
+  | { kind: "done" }
+  | { kind: "refused"; reason: string };
 
 export interface Agent {
   name: string;

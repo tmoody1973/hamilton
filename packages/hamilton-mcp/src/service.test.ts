@@ -32,16 +32,37 @@ async function post(path: string, body: unknown) {
 }
 
 describe("hamilton-mcp", () => {
-  it("offers four tools with plain-English descriptions", async () => {
+  it("offers five tools with plain-English descriptions", async () => {
     const c = await connect();
     const { tools } = await c.listTools();
-    expect(tools.map((t) => t.name).sort()).toEqual(["next_task", "report_overload", "save_progress", "where_was_i"]);
+    expect(tools.map((t) => t.name).sort()).toEqual(["next_task", "report_overload", "save_progress", "start_step", "where_was_i"]);
     const where = tools.find((t) => t.name === "where_was_i")!;
     expect(where.description).toContain("Call this first if you are starting a session and may have been working on something before.");
     for (const t of tools) expect((t.description ?? "").length).toBeGreaterThan(40);
     await c.close();
   });
 
+  it("start_step: a crash between a refund and its save is reported to the next session, with the same key", async () => {
+    await post("/tasks", { id: "r1", title: "Refund order 42", priority: "normal" });
+    const a = await connect();
+    await a.callTool({ name: "next_task", arguments: { agent: "Agent R" } });
+    const first = textOf(await a.callTool({ name: "start_step", arguments: { agent: "Agent R", task_id: "r1", step_id: "refund", step_name: "Refund issued" } }));
+    const key = /idempotency key (hamilton-[0-9a-f]+)/.exec(first)?.[1];
+    expect(first).toMatch(/^Go\. Use idempotency key hamilton-/);
+    await a.close();
+    // Agent R crashes after the refund call, before save_progress. A new session asks where it was.
+    const b = await connect();
+    const where = textOf(await b.callTool({ name: "where_was_i", arguments: { agent: "Agent R" } }));
+    expect(where).toContain('step "Refund issued" (refund) was started but never saved');
+    expect(where).toContain(key!);
+    const again = textOf(await b.callTool({ name: "start_step", arguments: { agent: "Agent R", task_id: "r1", step_id: "refund", step_name: "Refund issued" } }));
+    expect(again).toContain("attempt 2");
+    expect(again).toContain(key!);
+    await b.callTool({ name: "save_progress", arguments: { agent: "Agent R", task_id: "r1", step_id: "refund", step_name: "Refund issued" } });
+    const done = textOf(await b.callTool({ name: "start_step", arguments: { agent: "Agent R", task_id: "r1", step_id: "refund", step_name: "Refund issued" } }));
+    expect(done).toBe("Step refund is already done and saved. Skip it.");
+    await b.close();
+  });
   it("walks the loop: next task, save, crash, where was I", async () => {
     await post("/tasks", { id: "7", title: "Add login tests", priority: "normal" });
     const a = await connect();

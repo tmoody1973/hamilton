@@ -84,7 +84,7 @@ describe("write token", () => {
     await expect(bad.connect(new StreamableHTTPClientTransport(url))).rejects.toThrow();
     const good = new Client({ name: "x", version: "0" });
     await good.connect(new StreamableHTTPClientTransport(url, { requestInit: { headers: { authorization: `Bearer ${TOKEN}` } } }));
-    expect((await good.listTools()).tools).toHaveLength(4);
+    expect((await good.listTools()).tools).toHaveLength(5);
     await good.close();
   });
 

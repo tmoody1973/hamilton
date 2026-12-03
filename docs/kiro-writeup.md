@@ -67,7 +67,7 @@ Five hooks in `.kiro/hooks/`, plus two in the sample app:
 
 ## MCP
 
-HAMILTON *is* an MCP server: one shared service at `/mcp` with four tools (`next_task`, `save_progress`, `where_was_i`, `report_overload`). It is built on the official MCP TypeScript SDK and tested with a real MCP client.
+HAMILTON *is* an MCP server: one shared service at `/mcp` with five tools (`next_task`, `save_progress`, `where_was_i`, `report_overload`, and `start_step`, added after an outside review pointed out the side-effect window). It is built on the official MCP TypeScript SDK and tested with a real MCP client.
 
 **What MCP made possible:** HAMILTON needs nothing from an agent except that it can call tools. The same service serves:
 - the sample app's agents,
@@ -118,7 +118,7 @@ We don't have a recorded case of a property test being the first thing to find a
 
 - **Crew App** ([tmoody1973/hamilton-crew-app](https://github.com/tmoody1973/hamilton-crew-app)): bundles everything a Crew team needs.
   - HAMILTON's service as the app backend, its board kept in the app's data folder;
-  - the four MCP tools;
+  - the five MCP tools;
   - the check-in skill and the three agents;
   - a dashboard page with live warning lights;
   - a Cmd+K command.

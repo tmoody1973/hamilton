@@ -9,7 +9,7 @@ const MCP_JSON = `{
   "mcpServers": {
     "hamilton": {
       "url": "http://localhost:4141/mcp",
-      "autoApprove": ["next_task", "save_progress", "where_was_i", "report_overload"]
+      "autoApprove": ["next_task", "save_progress", "where_was_i", "report_overload", "start_step"]
     }
   }
 }`;
@@ -46,6 +46,7 @@ export default function Connect() {
               <tr><td><code>next_task</code></td><td>&ldquo;What should I work on?&rdquo; HAMILTON hands out the most important waiting task.</td></tr>
               <tr><td><code>save_progress</code></td><td>&ldquo;I finished this step.&rdquo; Saves a checkpoint, optionally with a git commit. Use the step id <code>done</code> when the task is finished.</td></tr>
               <tr><td><code>where_was_i</code></td><td>&ldquo;I just started. Was I in the middle of something?&rdquo; Returns the task and every step already done, so nothing runs twice.</td></tr>
+              <tr><td><code>start_step</code></td><td>&ldquo;I&rsquo;m about to do something outside the code: a refund, an email, a deploy.&rdquo; Returns an idempotency key that stays the same if the step is retried, so a service that honors keys (Stripe, for example) ignores a repeat after a crash. If the step was already saved, it says skip it.</td></tr>
               <tr><td><code>report_overload</code></td><td>&ldquo;A service told me <i>too many requests</i>.&rdquo; HAMILTON holds that agent back for at least 30 seconds (alarm 1105).</td></tr>
             </tbody>
           </table>
@@ -101,7 +102,8 @@ pnpm hamilton serve`}</Code>
           <ol className="about-list about-ol">
             <li>At the start of every session, call <code>where_was_i</code>. If it returns a task, continue it and skip the steps it lists. Otherwise call <code>next_task</code>.</li>
             <li>Work only on the task HAMILTON gave you.</li>
-            <li>After each milestone, commit (if you use git) and call <code>save_progress</code>. Before and after any step that changes the outside world, such as a refund, an email or a deploy, save too.</li>
+            <li>After each milestone, commit (if you use git) and call <code>save_progress</code>.</li>
+            <li>Before any step that changes the outside world, such as a refund, an email or a deploy, call <code>start_step</code> and pass its key to that service. If HAMILTON says a step &ldquo;was started but never saved&rdquo;, it may already have happened: retry with the same key, or check first.</li>
             <li>On &ldquo;too many requests&rdquo;, call <code>report_overload</code> with the reason <code>rate_limit</code>.</li>
             <li>When any answer says &ldquo;Save your work and switch to Task N&rdquo;, save and call <code>next_task</code>.</li>
             <li>When the task is finished, call <code>save_progress</code> with the step id <code>done</code>, then <code>next_task</code>.</li>

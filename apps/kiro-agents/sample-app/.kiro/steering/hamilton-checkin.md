@@ -3,7 +3,7 @@ inclusion: always
 ---
 # Check in with HAMILTON
 
-HAMILTON is the scheduler for this team of agents. It decides which task you work on. Use its four tools (`next_task`, `save_progress`, `where_was_i`, `report_overload`).
+HAMILTON is the scheduler for this team of agents. It decides which task you work on. Use its five tools (`next_task`, `save_progress`, `where_was_i`, `report_overload`, `start_step`). Before any step that changes something outside this repo, call `start_step` and use the key it returns.
 
 Your agent name is the text in the file `.hamilton-agent` at the repo root. Use it as the `agent` argument every time.
 

@@ -18,7 +18,9 @@ import {
   type Mode,
   type NextResult,
   type Priority,
-  type SavePoint,
+  type PendingStep,
+  SavePoint,
+  StartResult,
   type SaveResult,
   type Status,
   type Task,
@@ -63,6 +65,15 @@ CREATE TABLE IF NOT EXISTS save_points (
   checksum TEXT NOT NULL,
   PRIMARY KEY (task_id, idx)
 );
+CREATE TABLE IF NOT EXISTS step_starts (
+  task_id TEXT NOT NULL,
+  step_id TEXT NOT NULL,
+  step_name TEXT NOT NULL,
+  agent TEXT NOT NULL,
+  started_at INTEGER NOT NULL,
+  attempts INTEGER NOT NULL,
+  PRIMARY KEY (task_id, step_id)
+);
 CREATE TABLE IF NOT EXISTS alarms (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   time INTEGER NOT NULL,
@@ -83,6 +94,10 @@ CREATE TABLE IF NOT EXISTS log (
 );
 `;
 
+/** Stable idempotency key for one step of one task: the same on every attempt, in every session, after any restart. */
+export function idempotencyKey(taskId: string, stepId: string): string {
+  return "hamilton-" + createHash("sha256").update(JSON.stringify(["step", taskId, stepId])).digest("hex").slice(0, 24);
+}
 function checksum(taskId: string, idx: number, stepId: string, stepName: string, commit: string | null, time: number): string {
   return createHash("sha256")
     .update(JSON.stringify([taskId, idx, stepId, stepName, commit, time]))
@@ -162,7 +177,7 @@ export class Hamilton {
    */
   reset(now: number): void {
     this.mutate(() => {
-      for (const table of ["save_points", "alarms", "log", "tasks", "agents"]) this.db.exec(`DELETE FROM ${table}`);
+      for (const table of ["save_points", "step_starts", "alarms", "log", "tasks", "agents"]) this.db.exec(`DELETE FROM ${table}`);
       this.setMeta("mode", "on");
       this.log(now, "mode", "The demo board was cleared. HAMILTON is on.", null, null);
     });
@@ -234,7 +249,51 @@ export class Hamilton {
       waitingSince: Number(row.waiting_since),
       completedSteps: sps.map((s) => s.step_id as string),
       savePoint: last ? this.toSavePoint(last) : null,
+      pendingStep: this.pendingStepFor(id),
     };
+  }
+
+  private pendingStepFor(taskId: string): PendingStep | null {
+    const r = this.db.prepare("SELECT * FROM step_starts WHERE task_id = ? ORDER BY started_at, step_id LIMIT 1").get(taskId) as Row | undefined;
+    if (!r) return null;
+    return {
+      stepId: r.step_id as string,
+      stepName: r.step_name as string,
+      idempotencyKey: idempotencyKey(taskId, r.step_id as string),
+      startedAt: Number(r.started_at),
+      attempts: Number(r.attempts),
+    };
+  }
+
+  /**
+   * Apollo: PHASE_TABLE_MAINTENANCE.agc PHASCHNG (comment at 84-86) records a program's phase before it runs a
+   * restartable section, so a restart resumes at the recorded phase. start_step records the step the same way,
+   * before the step runs, so a crash in the middle is known afterwards.
+   *
+   * Call before a step that changes the outside world (a refund, an email, a deploy).
+   * Returns a key that is the same for every attempt, so a service that honors idempotency keys
+   * ignores a repeat. This closes the window between a side effect and its save point.
+   */
+  startStep(agent: string, taskId: string, step: { stepId: string; stepName: string }, now: number): StartResult {
+    return this.mutate(() => {
+      this.touch(agent, now);
+      this.sweepInner(now);
+      const task = this.getTask(taskId);
+      if (!task) return { kind: "refused" as const, reason: `There is no task ${taskId}.` };
+      if (task.owner !== agent || task.status !== "running") return { kind: "refused" as const, reason: `${agent} is not holding task ${taskId}.` };
+      if (typeof step?.stepId !== "string" || step.stepId.trim() === "" || step.stepId === "done") {
+        return { kind: "refused" as const, reason: "A step needs a step id (and \"done\" is not a step)." };
+      }
+      if (this.mode === "off") return { kind: "go" as const, idempotencyKey: null, attempt: 1, retry: false };
+      if (task.completedSteps.includes(step.stepId)) return { kind: "done" as const };
+      const prev = this.db.prepare("SELECT attempts FROM step_starts WHERE task_id = ? AND step_id = ?").get(taskId, step.stepId) as Row | undefined;
+      const attempt = prev ? Number(prev.attempts) + 1 : 1;
+      this.db
+        .prepare("INSERT INTO step_starts (task_id,step_id,step_name,agent,started_at,attempts) VALUES (?,?,?,?,?,?) ON CONFLICT(task_id,step_id) DO UPDATE SET agent=excluded.agent, attempts=excluded.attempts")
+        .run(taskId, step.stepId, step.stepName ?? step.stepId, agent, now, attempt);
+      if (prev) this.log(now, "resumed", `${agent} is retrying "${step.stepName ?? step.stepId}" on "${task.title}" (attempt ${attempt}) with the same key, so the outside service can ignore a repeat.`, taskId, agent);
+      return { kind: "go" as const, idempotencyKey: idempotencyKey(taskId, step.stepId), attempt, retry: !!prev };
+    });
   }
 
   private toSavePoint(r: Row): SavePoint {
@@ -491,7 +550,9 @@ export class Hamilton {
         }
       }
 
+      this.db.prepare("DELETE FROM step_starts WHERE task_id = ? AND step_id = ?").run(taskId, step.stepId);
       if (finishing) {
+        this.db.prepare("DELETE FROM step_starts WHERE task_id = ?").run(taskId);
         this.db.prepare("UPDATE tasks SET status='done', owner=NULL WHERE id=?").run(taskId);
         this.log(now, "done", `${agent} finished "${task.title}".`, taskId, agent);
       } else if (this.mode === "on") {

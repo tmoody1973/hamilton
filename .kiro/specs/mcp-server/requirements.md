@@ -4,7 +4,7 @@ The HAMILTON engine as one shared MCP service in `packages/hamilton-mcp`, at `ht
 
 ## Requirements (EARS)
 1. THE service SHALL run as one process with one engine, so every agent that connects sees the same board.
-2. THE service SHALL offer four tools: `next_task`, `save_progress`, `where_was_i`, `report_overload`, with the inputs and outputs in `docs/brief.md`.
+2. THE service SHALL offer four tools: `next_task`, `save_progress`, `where_was_i`, `report_overload`, with the inputs and outputs in `docs/brief.md`. (Dec 3, 2026: a fifth, `start_step`, added by spec `side-effects`.)
 3. EVERY tool description SHALL be plain English. `where_was_i` SHALL say: "Call this first if you are starting a session and may have been working on something before."
 4. EVERY tool call SHALL count as a check-in for the agent named in it.
 5. `report_overload` SHALL take an optional reason; `rate_limit` raises alarm 1105.

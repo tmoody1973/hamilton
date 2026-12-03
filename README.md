@@ -18,7 +18,7 @@ Named for Margaret Hamilton (1936–2026). She led the team at the MIT Instrumen
 
 ## What HAMILTON does
 
-HAMILTON is a scheduler that agents check in with. It is not a framework you rewrite your code into. Agents call four MCP tools:
+HAMILTON is a scheduler that agents check in with. It is not a framework you rewrite your code into. Agents call five MCP tools:
 
 | Tool | What the agent is asking |
 | --- | --- |
@@ -26,6 +26,7 @@ HAMILTON is a scheduler that agents check in with. It is not a framework you rew
 | `save_progress` | "I finished this step" (optionally with a git commit) |
 | `where_was_i` | "I just started. Was I in the middle of something?" |
 | `report_overload` | "A service told me *too many requests*." |
+| `start_step` | "I'm about to do something outside the code (a refund, an email, a deploy)." Returns an idempotency key that stays the same if the step is retried. |
 
 From those calls it makes four moves:
 
@@ -77,7 +78,7 @@ pnpm test                       # about 240 tests, including property-based test
 | Piece | Where | What it is |
 | --- | --- | --- |
 | Engine | `packages/hamilton` | Plain TypeScript, no AI. Priority, load shedding, save points, alarms. Time is passed in, so tests can replay any moment. |
-| MCP service | `packages/hamilton-mcp` | One shared HTTP service: the four tools, a live event stream, `/urgent`, a git save-point route, and a write token for hosting. |
+| MCP service | `packages/hamilton-mcp` | One shared HTTP service: the five tools, a live event stream, `/urgent`, a git save-point route, and a write token for hosting. |
 | SimSup | `packages/simsup` | The failure injector: 8 attacks (flood, urgent, crash, bad data, bad save, rate limit, killing HAMILTON, all at once) and 9 scenarios, run with HAMILTON on and off. |
 | Dashboard | `packages/dashboard` | The job board: agents, tasks, alarms, the plain-English log and the alarm reference page. |
 | Mission Desk and Referee | `apps/apollo` | App 1. The game, and the Referee (below). |

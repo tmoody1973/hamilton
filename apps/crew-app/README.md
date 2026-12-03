@@ -11,7 +11,7 @@ Named for Margaret Hamilton (1936–2026), who led the team at the MIT Instrumen
 ## What it adds to Crew
 
 - **HAMILTON's service**, started by Crew when the app is enabled. It keeps the job board in the app's data folder, so it survives restarts and updates.
-- **Four tools for your agents:** `next_task`, `save_progress`, `where_was_i`, `report_overload`.
+- **Five tools for your agents:** `next_task`, `save_progress`, `where_was_i`, `report_overload`, `start_step`.
 - **A check-in skill** (`hamilton-checkin`) that teaches the routine: ask "where was I?" at the start, save after each milestone, switch when told, report "too many requests".
 - **Agents A, B and C**, set up to work that way.
 - **A HAMILTON page** in the dashboard: the job board, warning lights (COMP ACTY, 1202 FULL, 1105 RATE, HELD) driven by the live board, the latest plain-English alarm and what HAMILTON did.

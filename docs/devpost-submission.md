@@ -27,7 +27,7 @@ Margaret Hamilton's team solved this problem in 1969. Minutes before Apollo 11 l
 
 ## What it does
 
-HAMILTON is a scheduler that AI agents check in with. It's a scheduling layer for agent teams, not a framework you rewrite your code into. Agents call four MCP tools: `next_task`, `save_progress`, `where_was_i` and `report_overload`. It makes four moves:
+HAMILTON is a scheduler that AI agents check in with. It's a scheduling layer for agent teams, not a framework you rewrite your code into. Agents call five MCP tools: `next_task`, `save_progress`, `where_was_i`, `report_overload` and `start_step`. It makes four moves:
 
 - **Urgent work goes first.** When every agent is busy and more important work arrives, the least important task is paused with its progress saved, and its agent is told "Save your work and switch to Task N." The board raises alarm **1202**, as Apollo did.
 - **Crashes lose nothing.** A new session asks "where was I?" and skips every saved step. A step marked done never runs twice.

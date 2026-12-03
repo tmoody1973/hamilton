@@ -36,10 +36,10 @@ describe("app.json follows the Kiro Crew manifest rules (kiro.dev/docs/crew/apps
       expect(agent.prompt).toContain("hamilton-checkin");
     }
   });
-  it("has a check-in skill that names all four tools", () => {
+  it("has a check-in skill that names all five tools", () => {
     const skill = readFileSync(join(root, "skills/hamilton-checkin/SKILL.md"), "utf8");
     expect(skill).toMatch(/^---\nname: hamilton-checkin\ndescription: .+\n/);
-    for (const tool of ["next_task", "save_progress", "where_was_i", "report_overload"]) expect(skill).toContain(tool);
+    for (const tool of ["next_task", "save_progress", "where_was_i", "report_overload", "start_step"]) expect(skill).toContain(tool);
   });
   it("declares its Cmd+K command the documented way (id, title, prompt)", () => {
     for (const c of manifest.contributes.commands) for (const k of ["id", "title", "prompt"]) expect(typeof c[k]).toBe("string");
