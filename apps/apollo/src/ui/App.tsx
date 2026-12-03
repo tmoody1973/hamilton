@@ -7,6 +7,8 @@ import { parseShift } from "../desk/shift.js";
 import { Grid } from "./Grid.js";
 import { Bottom, Header, TopStrip } from "./Panels.js";
 import { beep } from "./sound.js";
+import { ClipCaption } from "./ClipCaption.js";
+import { playClip, setSoundPref, soundPref } from "./clips.js";
 import { useDesk } from "./useDesk.js";
 import { COACH_STEPS, coachHint, coachIndex, practiceShift } from "../desk/coach.js";
 import { HowItWorks } from "./HowItWorks.js";
@@ -62,6 +64,8 @@ function PracticeDone({ state, onStart }: { state: DeskState; onStart: () => voi
           ? "You read the alarm, checked the clue that matters, used the rules and filed GO. That was the right call."
           : "The rules supported GO here: steering was flying and nothing disagreed. In the real shift, a call the rules do not support is a procedure citation."}
       </p>
+      <p>On the real 1202, this is what Houston told the crew:</p>
+      <ClipCaption id="goOnThatAlarm" />
       <p>The real shift has {SHIFT.records.length} alarms. Some are other codes, one says steering is lost, and some checks disagree. The fuel drains the whole time. Five wrong calls and the shift ends.</p>
       <button type="button" className="sign-btn start" onClick={onStart} autoFocus>START THE REAL SHIFT</button>
     </section>
@@ -82,7 +86,14 @@ export function Desk({ shift, practice = false, autoStart = false, onPracticeDon
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     document.querySelector(`[data-coach="${target}"]`)?.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
   }, [target]);
-  const [sound, setSound] = useState(false);
+  const [sound, setSoundState] = useState(soundPref);
+  const setSound = (on: boolean) => { setSoundPref(on); setSoundState(on); };
+  // The real recordings play only when the sound switch is on. Their transcripts are always on screen.
+  useEffect(() => {
+    if (!sound || state.phase !== "ended") return;
+    if (practice && state.filed[0]?.verdict === "GO") playClip("goOnThatAlarm");
+    if (!practice && state.endedBy === "complete") playClip("eagleHasLanded");
+  }, [state.phase]); // eslint-disable-line react-hooks/exhaustive-deps
   const openBtn = useRef<HTMLElement | null>(null);
   const [bookTab, setBookTab] = useState<"sheet" | "bulletins">("sheet");
   const play = (k: "key" | "alarm" | "file") => sound && beep(k);

@@ -1,3 +1,4 @@
+import { ClipCaption } from "./ClipCaption.js";
 import { useEffect, useRef } from "react";
 import { fiveDigits } from "../desk/alarms.js";
 import { summarize, type DeskState } from "../desk/desk.js";
@@ -54,6 +55,7 @@ export function EndScreen({ shift, state, replayUrl = DEFAULT_REPLAY_URL, onAgai
   return (
     <section className="card end" aria-labelledby="end-title">
       <h2 id="end-title" ref={heading} tabIndex={-1}>{TITLE[state.endedBy ?? "complete"]}</h2>
+      {state.endedBy === "complete" && <ClipCaption id="eagleHasLanded" label="Hear the real landing call" />}
       <ul className="stats">
         <li><b>{sum.calls}</b> calls made ({sum.goCalls} GO, {sum.abortCalls} ABORT)</li>
         <li><b>{sum.supported}</b> supported by the rules in force</li>

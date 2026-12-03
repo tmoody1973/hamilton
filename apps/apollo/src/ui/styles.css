@@ -324,3 +324,9 @@ main { display: flex; flex-direction: column; gap: 18px; outline: none; }
 .lamp { background: #8a8f87; color: #0c0e0b; }
 .comp-acty { background: #2c4a35; color: #cfe6d5; }
 .comp-acty.on { background: #6ef59a; color: #0c1a0c; }
+.clip { margin: 4px 0; display: flex; flex-direction: column; gap: 8px; background: #1f2823; color: #e8f0e4; border-radius: 10px; padding: 14px 16px; }
+.clip blockquote { display: flex; flex-direction: column; gap: 4px; font-size: 17px; line-height: 1.45; }
+.clip-who { color: #9fe3b4; font-size: 14px; letter-spacing: .04em; }
+.clip figcaption { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.clip figcaption .note { color: #c7d3c9; font-size: 12px; }
+.clip-play { color: var(--ink); }

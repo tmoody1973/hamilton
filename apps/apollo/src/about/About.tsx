@@ -74,7 +74,9 @@ export default function About() {
           </p>
           <p className="note">
             Apollo&rsquo;s job scheduler (the &ldquo;Executive&rdquo;) was designed by J. Halcombe Laning, and Hamilton&rsquo;s team used it to build the flight software.
-            Source for this section: <a href={WIKI}>Wikipedia, &ldquo;Margaret Hamilton (software engineer)&rdquo;</a>.
+            Source for this section: <a href={WIKI}>Wikipedia, &ldquo;Margaret Hamilton (software engineer)&rdquo;</a>. The game&rsquo;s three voice clips are NASA&rsquo;s own
+            recordings of the landing (public domain), from the Public Affairs loop, clip courtesy John Stoll at NASA Johnson, via the{" "}
+            <a href="https://apollojournals.org/alsj/a11/a11.landing.html">Apollo Lunar Surface Journal</a>.
           </p>
         </section>
 

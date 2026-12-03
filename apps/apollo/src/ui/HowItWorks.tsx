@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ClipCaption } from "./ClipCaption.js";
 
 // Four short cards: how Apollo's computer handled overload, and what the player decides.
 // Facts: 8 job slots ("core sets") from EXECUTIVE.agc (the search covers eight sets; see docs/apollo-facts.md);
@@ -51,6 +52,7 @@ const CARDS = [
       "When every slot is full and one more job asks for a hand, the computer raises alarm 1202: \"I'm overloaded.\"",
       "It drops the least important jobs, restarts in a split second, and keeps steering. Margaret Hamilton's team built it to do exactly that.",
     ],
+    clip: "alarm1202" as const,
   },
   {
     title: "Your job: GO or ABORT",
@@ -85,6 +87,7 @@ export function HowItWorks({ onDone, onSkip }: { onDone: () => void; onSkip: () 
       <h2 id="hiw-title" ref={heading} tabIndex={-1}>{card.title}</h2>
       {card.pic}
       {card.text.map((t) => <p key={t}>{t}</p>)}
+      {"clip" in card && card.clip && <ClipCaption id={card.clip} label="Hear the real 1202 call from the landing" />}
       <div className="hiw-nav">
         <button type="button" className="key" onClick={() => setI(i - 1)} disabled={i === 0}>← BACK</button>
         <p className="hiw-dots" aria-hidden="true">{CARDS.map((_, k) => <i key={k} className={k === i ? "on" : ""} />)}</p>
