@@ -8,7 +8,7 @@ GOAL:    A judge sees HAMILTON working in the first 10 seconds, then understands
          remember it as "the Apollo newscast" and know how to try it.
 OUTPUT:  HyperFrames, 1440 x 1080 (4:3), 30 fps. After render, ffmpeg pillarboxes it to
          1920 x 1080 with black side bars, with the CRT pass (crt.sh).
-TIME:    2:58 = 178 s x 30 fps = 5,340 frames. Hard limit 3:00. Timing below is set by
+TIME:    3:00 = 180 s x 30 fps = 5,400 frames (the tribute fits by trimming the Try it card by 1 s and moving the Eagle clip into the tribute). Hard limit 3:00. Timing below is set by
          the real narration clips (hyperframes/hamilton-news/audio/*-final.wav). Music (if any) ~100 BPM,
          18 frames per beat, used only in the slate sting and the end card.
 ```
@@ -66,8 +66,9 @@ The medium is **a 1970 local-news broadcast on a CRT set**: studio title cards a
 | 6 Special report | 0:59.5 | 1:39.0 | vo06a, NASA 1202 clip (6.0 s), vo06b | 11.4 + 6.0 + 19.6 s |
 | 7 The proof | 1:39.0 | 2:05.5 | vo07-proof | 25.6 s |
 | 8 Built with Kiro | 2:05.5 | 2:28.5 | vo08-kiro | 22.3 s |
-| 9 Try it | 2:28.5 | 2:41.0 | vo09-try | 11.1 s |
-| 10 Sign-off | 2:41.0 | 2:58.0 | vo10-signoff, then "The Eagle has landed" | 12.7 s + 4 s |
+| 9 Try it | 2:28.5 | 2:40.0 | vo09-try | 11.1 s |
+| 10 Sign-off | 2:40.0 | 2:53.0 | vo10-signoff | 12.7 s |
+| 11 Tribute | 2:53.0 | 3:00.0 | none; "The Eagle has landed" | 7.2 s |
 
 The frame ranges in the shot tables below were written before the voice existed. Where they disagree, this table wins. Each shot's inner beats keep their order and scale to fit.
 
@@ -124,7 +125,7 @@ Cut to keep the film under 3:00 once the real voice lengths were known. It was t
 | 13.4–16.4 s | **NASA descent film**, alarm bug "PROG ALARM 01202" blinks. Caption: "NASA 16 mm descent film and air-to-ground audio, July 20, 1969. Public domain." | | **Real NASA audio** `apollo11-1202.mp3`: "Program alarm." |
 | 16.4–19.4 s | **The game's DSKY (C9):** PROG light on, VERB 05 NOUN 09 keyed, **01202** in green. Caption: "Mission Desk, the HAMILTON game". | | the same NASA clip: "It's a 1202." |
 | 19.4–24.0 s | **The DSKY diagram**, cropped to the lights and displays, with a mustard ring on the **PROG** light and its label "Program condition light". Credit: "Diagram: Oona Räisänen and NASA. Public domain." | "PROG LIGHT = ALARM" | VO 6b starts: "…that computer was overloaded…" |
-| 24.0–33.0 s | **The command-module photo**, then the **Medal of Freedom** photo. Lower third: "Coined the term 'software engineering'". | | VO 6b continues |
+| 24.0–33.0 s | **The command-module photo** (1969, smiling in the seat). Lower third: "Coined the term 'software engineering'". | | VO 6b continues |
 | 33.0–39.5 s | Back to the listings photo, held. | | VO 6b ends: "She died this September, at ninety." |
 
 The special report stays 39.5 s; nothing else moves. The descent film gets 3 s instead of 6.
@@ -165,7 +166,19 @@ Ink card. "HAMILTON" in Shrikhand at 190 px, then the promise in Righteous at 44
 
 **VO 10:** "Whatever the load and wherever the crash, the critical job finishes and saved progress is never lost. That's the report. Good night."
 
-**Sound:** `apollo11-eagle-has-landed.mp3` ("The Eagle has landed"), quiet, under the end card after the VO. The music bed (if any) sits 18 dB under the voice.
+**Sound:** the narration only. The Eagle clip moves to the tribute.
+
+### 11. TRIBUTE: MARGARET HAMILTON (2:53–3:00, 7 s)
+
+The last image of the film. No narration.
+
+- **Picture:** the 2016 Medal of Freedom photo (`stills/hamilton-medal-of-freedom.jpg`), President Obama placing the medal on her. A slow push from 1.0× to 1.1× toward her face over the whole shot. Full CRT look.
+- **Words** (Righteous, cream on a 70 % ink band across the lower fifth, appearing at 1.0 s and holding):
+  - "MARGARET HAMILTON · 1936–2026"
+  - "Thank you."
+- **Sound:** the real NASA "…Tranquility Base here. The Eagle has landed." (7.2 s), from the start of the shot.
+- **Credit** (small, bottom right): "Photo: The White House, 2016. Public domain."
+- **End:** a 24-frame iris-out to black on the last second.
 
 ## Narration total
 
@@ -198,5 +211,6 @@ About 330 words, 155.9 s of voice after shortening pauses and an 8% speed-up (pi
 | 3650 | The `CCS NEWJOB` line readable |
 | 4300 | The stat card: 15, 24, 9, 22 |
 | 4700 | All three commands readable |
-| 5200 | The promise, word for word |
+| 2:50 | The promise, word for word |
+| 2:57 | The tribute: the Medal of Freedom photo, her name, dates and "Thank you." readable |
 | every product shot | Light CRT only; text sharp at 1080p |
