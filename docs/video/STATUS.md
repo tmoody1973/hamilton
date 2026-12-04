@@ -1,6 +1,6 @@
-# Video: where it stands (Dec 4, 2026, 07:10 PT)
+# Video: where it stands (Dec 4, 2026, 07:10 CT)
 
-Read this first if you're picking up the video in a new chat. The plan is [`SPEC.md`](SPEC.md) (shots and timing) and [`production-plan.md`](production-plan.md) (steps and honesty rules). Deadline: Devpost, **Dec 4, 2:00 pm PT**; target a finished file by 10:00 am.
+Read this first if you're picking up the video in a new chat. The plan is [`SPEC.md`](SPEC.md) (shots and timing) and [`production-plan.md`](production-plan.md) (steps and honesty rules). Deadline: Devpost, **Dec 4, 2:00 pm PT = 4:00 pm CT** (this Mac runs on Central time, and times in these notes are Central). Target: finished file by 12:00 noon CT, submit by about 2:00 pm CT.
 
 ## Done
 

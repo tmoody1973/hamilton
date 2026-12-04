@@ -2,7 +2,7 @@
 
 How the video gets made by agents, in order, and what stays real. The shot-by-shot brief is in [`SPEC.md`](SPEC.md). The words are in [`script.md`](script.md).
 
-**Deadline:** Devpost, Thursday Dec 4, 2026, 2:00 pm PT. Target: final file by **Dec 4, 10:00 am PT**, so there is time to watch it, upload it and submit.
+**Deadline:** Devpost, Thursday Dec 4, 2026, 2:00 pm PT. Target: final file by **12:00 noon CT (10:00 am PT)**, so there is time to watch it, upload it and submit by about 2:00 pm CT.
 
 ## Decisions (Tarik, Dec 3)
 

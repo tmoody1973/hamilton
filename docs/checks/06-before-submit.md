@@ -1,6 +1,6 @@
 # Check 6: before you press Submit (15 minutes)
 
-**Deadline: Thursday, December 4, 2026, 2:00 pm Pacific.** Aim to submit by noon, because Devpost can be slow near the deadline.
+**Deadline: Thursday, December 4, 2026, 2:00 pm Pacific = 4:00 pm Central.** Aim to submit by about 2:00 pm Central, because Devpost can be slow near the deadline.
 
 ## The video
 
