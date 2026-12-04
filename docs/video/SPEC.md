@@ -55,18 +55,27 @@ The medium is **a 1970 local-news broadcast on a CRT set**: studio title cards a
 - **Alarm bugs** blink with `steps(1)` at 4 Hz for 1.5 s, then hold on.
 - Something new every 2–4 s. One hero move per shot.
 
+## FOOTAGE FOR SHOTS 1 AND 4 (Dec 4)
+
+The real switch was filmed as two synced recordings of take 8, not a Crew chat window (the agent ran unattended, `kirocrew chat --headless`):
+
+- left: the real terminal, filmed by VHS: `hamilton add …` and its answer, then `hamilton status` showing Agent A on Task 13 and Task 14 "paused, resumes from 'Wrote notes/4.txt'" (`c4-terminal-take8.mp4`);
+- right: the live job board on Crew's HAMILTON at the same moment: the 1202 alarm, "Agent A paused … to take …", the fix done, the notes picked up from saved progress (`c5-live-board-take8.mp4`).
+
+Captions: shot 1 "Real HAMILTON in Kiro Crew · a real Kiro agent, running unattended". Shot 4 "Real Kiro Crew agent · live HAMILTON board · sped up 2×". Pronunciation note: the narration files spell Kiro as "Keero" so the voice says it right; the words on screen always say Kiro.
+
 ## TIMING (set by the real narration, Dec 3)
 
 | Shot | Start | End | Voice clip | Voice length |
 | --- | --- | --- | --- | --- |
 | 1 Bulletin | 0:00.0 | 0:14.3 | vo01-bulletin (starts at 1.5 s) | 12.3 s |
 | 2 Title | 0:14.3 | 0:19.5 | vo02-title | 3.2 s |
-| 3 The problem | 0:19.5 | 0:38.0 | vo03-problem | 17.6 s |
+| 3 The problem | 0:19.5 | 0:38.5 | vo03-problem | 18.6 s |
 | 4 The fix, in full | 0:38.0 | 0:59.5 | vo04-switch | 19.8 s |
 | 6 Special report | 0:59.5 | 1:39.0 | vo06a, NASA 1202 clip (6.0 s), vo06b | 11.4 + 6.0 + 19.6 s |
 | 7 The proof | 1:39.0 | 2:05.5 | vo07-proof | 25.6 s |
-| 8 Built with Kiro | 2:05.5 | 2:28.5 | vo08-kiro | 22.3 s |
-| 9 Try it | 2:28.5 | 2:40.0 | vo09-try | 11.1 s |
+| 8 Built with Kiro | 2:05.5 | 2:28.5 | vo08-kiro | 22.4 s |
+| 9 Try it | 2:28.5 | 2:40.0 | vo09-try | 10.7 s |
 | 10 Sign-off | 2:40.0 | 2:53.0 | vo10-signoff | 12.7 s |
 | 11 Tribute | 2:53.0 | 3:00.0 | none; "The Eagle has landed" | 7.2 s |
 
@@ -100,7 +109,7 @@ Sunburst card, brown rays rotating 40° over the shot. "HAMILTON" in Shrikhand a
 - 660–840: **Front door (C1)**, slow push on the story box.
 - 840–1200: **Board replay, "Without HAMILTON" (C2)**: push in on "Task 13 is still waiting, behind … other tasks". Lower third: "Recorded demo · scripted agents".
 
-**VO 3 (about 37 words):** "You're running three Kiro agents overnight. One is halfway through a routine refactor when a security fix comes in. Without a scheduler, the fix waits behind thirty routine tasks, and an agent that crashes starts over."
+**VO 3 (about 37 words):** "You're running three Kiro agents overnight. One is halfway through a routine refactor when a security fix comes in. Without a scheduler, the fix waits in line behind the routine work, and a crashed agent starts over."
 
 ### 4. THE FIX, IN FULL (0:40–1:05, frames 1200–1950)
 
@@ -148,7 +157,7 @@ The special report stays 39.5 s; nothing else moves. The descent film gets 3 s i
 - 3750–4080: Five real code cards, about 2 s each (C10): a spec beside its property test, `product.md` ("Never fake a result"), the failing-tests hook, Kiro's code reviewer findings, `kirocrew app install`. Each shows its file path in VT323.
 - 4080–4410: Stat card in the test's tile style: **15** specs, **24** property tests, **9** hooks, **22** code-review fixes. Then a strip below: "Kiro IDE · Kiro Crew · Kiro CLI".
 
-**VO 8 (about 47 words):** "Kiro built every piece. Fifteen specs, enforced by twenty-four property tests. Steering kept it honest. Hooks rerun the nineteen sixty-nine comparison on every save. Kiro's code reviewer found twenty-two issues, and we fixed every one. It runs in the Kiro IDE, Kiro Crew, and the Kiro CLI."
+**VO 8 (about 47 words):** "Kiro built every piece: fifteen specs, and twenty-four property tests. Steering kept it honest, and hooks rerun the nineteen sixty-nine check whenever the engine changes. Kiro's code reviewer found twenty-two issues, and we fixed them all. It runs in the Kiro IDE, Crew, and CLI."
 
 ### 9. TRY IT (2:27–2:43, frames 4410–4890)
 
@@ -158,7 +167,7 @@ Cream card. Three VT323 lines appear one by one, each with a Righteous label:
 - "File urgent work": `hamilton add "Fix the login bug" --priority critical`
 - "Or in Kiro Crew": `kirocrew app install …/hamilton-crew-app`
 
-**VO 9 (about 27 words):** "If you run AI agents, try it. One command connects your agents. One command files urgent work. Or install it in Kiro Crew as an app."
+**VO 9 (about 27 words):** "If you run AI agents, try it. One MCP command connects them. One HAMILTON command files urgent work. Or install the Kiro Crew app."
 
 ### 10. SIGN-OFF (2:43–2:57, frames 4890–5310)
 
