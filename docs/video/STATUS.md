@@ -20,6 +20,9 @@ Read this first if you're picking up the video in a new chat. The plan is [`SPEC
 - **DSKY shot** `assets/captures/c9-dsky.mp4`: PROG light, V05 N09 ENTR, 01202. Goes in the special report over the last 3 s of the NASA 1202 audio (Tarik agreed).
 - Fixed in the product: the job board showed a real service's times as "29939815:47"; it now shows the time of day (test added).
 
+- **Take 8 (use this one): the real CLI on camera.** VHS (charmbracelet/vhs) typed and ran the real `hamilton add` and `hamilton status` in an amber terminal while the real Crew agent worked: `assets/captures/c4-terminal-take8.mp4` (18.6 s) and the live board at the same moment, `assets/captures/c5-live-board-take8.mp4`. `status` caught the switch live: Agent A on Task 13, Task 14 "paused, resumes from Wrote notes/4.txt". Tape: `tools/terminal.tape`.
+- **Try it line re-read** to name MCP and the HAMILTON command (vo09, 11.7 s, take 3 in use; takes 1-3 on Tarik's Desktop to pick from).
+
 ## History: the Crew switch takes (C5)
 
 Script: `sh hyperframes/hamilton-news/tools/take-switch.sh <take-number>`. It stages Crew's HAMILTON (one slot, a five-note release-notes task), films the live board, starts the real Crew agent `hamilton-agent-a` headless (15-credit cap), files the urgent fix with `hamilton add` once the agent starts, and stops when it finishes.
