@@ -43,6 +43,7 @@ The medium is **a 1970 local-news broadcast on a CRT set**: studio title cards a
 - **The 1202 light:** the real "1202 FULL" warning light on Crew's HAMILTON page. When it's re-drawn as a bug, it's a DSKY-amber VT323 box labeled "PROG ALARM 01202".
 - **The switch:** the real Crew chat line "Save your work and switch to Task 13".
 - **Margaret Hamilton:** the real 1969 photo of her beside the printed listings (public domain), and her name and dates in a lower third.
+- **The real DSKY:** NASA's photo of an Apollo DSKY, and the labeled diagram with the PROG light ringed. Then the game's DSKY reads as a copy of the real one. Credits in `hyperframes/hamilton-news/assets/stills/CREDITS.md`.
 - **The 1969 code:** a real line from the Lineage panel, `CCS NEWJOB … SEE IF A JOB OF HIGHER PRIORITY IS PRESENT, AND IF SO, CHANGE JOBS.`
 
 ## MOTION
@@ -115,10 +116,18 @@ Cut to keep the film under 3:00 once the real voice lengths were known. It was t
 
 | Frames | Picture | Words on screen | Sound |
 | --- | --- | --- | --- |
-| 2310–2370 | Segment card: "SPECIAL REPORT" in Shrikhand on red `#c8442f`, the bar wipe in | "SPECIAL REPORT" | |
-| 2370–2580 | **The 1969 photo** of Margaret Hamilton beside the listings, a slow push from 1.0× to 1.15× toward her face. Lower third: "MARGARET HAMILTON · 1936–2026". | name and dates | VO 6a |
-| 2580–2790 | **NASA descent film** (`apollo11-descent-a.mp4`, then `-b`). Alarm bug "PROG ALARM 01202" blinks. Caption: "NASA 16 mm descent film and air-to-ground audio, July 20, 1969. Public domain." | | **Real NASA audio:** `apollo11-1202.mp3`, "Program alarm." / "It's a 1202." VO pauses for it. |
-| 2790–3030 | **The command-module photo**, then the listings photo again. Lower third: "Coined the term 'software engineering'". | | VO 6b |
+| Beat | Picture | Words on screen | Sound |
+| --- | --- | --- | --- |
+| 0.0–2.0 s | Segment card: "SPECIAL REPORT" in Shrikhand on red `#c8442f`, the bar wipe in | "SPECIAL REPORT" | |
+| 2.0–8.0 s | **The 1969 photo** of Margaret Hamilton beside the listings, slow push 1.0× to 1.15× toward her face. Lower third: "MARGARET HAMILTON · 1936–2026". | name and dates | VO 6a starts |
+| 8.0–13.4 s | **The NASA DSKY photo** (`stills/dsky-photo-nasa.jpg`), slow push toward the PROG light, on the words "Apollo's on-board computer". Lower third: "The Apollo computer's display and keyboard (DSKY)". Small credit: "NASA / Dennis Taylor. Public domain." | | VO 6a ends |
+| 13.4–16.4 s | **NASA descent film**, alarm bug "PROG ALARM 01202" blinks. Caption: "NASA 16 mm descent film and air-to-ground audio, July 20, 1969. Public domain." | | **Real NASA audio** `apollo11-1202.mp3`: "Program alarm." |
+| 16.4–19.4 s | **The game's DSKY (C9):** PROG light on, VERB 05 NOUN 09 keyed, **01202** in green. Caption: "Mission Desk, the HAMILTON game". | | the same NASA clip: "It's a 1202." |
+| 19.4–24.0 s | **The DSKY diagram**, cropped to the lights and displays, with a mustard ring on the **PROG** light and its label "Program condition light". Credit: "Diagram: Oona Räisänen and NASA. Public domain." | "PROG LIGHT = ALARM" | VO 6b starts: "…that computer was overloaded…" |
+| 24.0–33.0 s | **The command-module photo**, then the **Medal of Freedom** photo. Lower third: "Coined the term 'software engineering'". | | VO 6b continues |
+| 33.0–39.5 s | Back to the listings photo, held. | | VO 6b ends: "She died this September, at ninety." |
+
+The special report stays 39.5 s; nothing else moves. The descent film gets 3 s instead of 6.
 
 **VO 6a (about 20 words):** "Special report. In nineteen sixty-nine, Margaret Hamilton led the MIT team that wrote the software for Apollo's on-board computer."
 
@@ -183,6 +192,7 @@ About 330 words, 155.9 s of voice after shortening pauses and an 8% speed-up (pi
 | 1050 | "Task 13 is still waiting…" readable, and the "scripted agents" caption |
 | 1700 | The agent back on its old task; "sped up 3×" caption |
 | 2450 | Margaret Hamilton's photo, her name and dates readable |
+| 2100+ | The NASA DSKY photo with its credit, then the diagram with the PROG light ringed |
 | 2700 | The descent film with the 01202 bug, and the NASA credit caption |
 | 3400 | The Referee scoreboard readable |
 | 3650 | The `CCS NEWJOB` line readable |
