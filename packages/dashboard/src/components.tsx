@@ -155,10 +155,17 @@ export function Guide() {
 }
 
 /** For a live board with nothing on it: how to get work onto it, in three steps. */
-export function GetStarted({ onWatchDemo }: { onWatchDemo: () => void }) {
+export function GetStarted({ onWatchDemo, remote = false }: { onWatchDemo: () => void; remote?: boolean }) {
   return (
     <section className="card get-started" aria-labelledby="get-started">
-      <h2 id="get-started">This board is empty. Here&rsquo;s how to use it</h2>
+      <h2 id="get-started">{remote ? "Our hosted HAMILTON is quiet right now" : "This board is empty. Here\u2019s how to use it"}</h2>
+      {remote && (
+        <p className="hosted-note">
+          This is our shared demo service. It clears itself after an hour with no activity, so it is often empty. Connecting agents and adding tasks need
+          the write token (judges: it is in the testing instructions). The tasks appear here the moment an agent checks in. To try HAMILTON yourself, run
+          your own copy:
+        </p>
+      )}
       <ol className="steps">
         <li>
           <b>Run HAMILTON.</b> On your computer: <code>pnpm hamilton serve</code> (from the HAMILTON folder). It runs at <code>http://localhost:4141</code>.

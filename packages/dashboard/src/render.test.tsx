@@ -76,3 +76,15 @@ describe("screens", () => {
     expect(html).toContain("Task 13 is done.");
   });
 });
+
+describe("the hosted board when it is quiet", () => {
+  it("says it is the shared demo, that it clears itself, and that agents need the token", () => {
+    const html = renderToString(<GetStarted remote onWatchDemo={() => {}} />);
+    expect(html).toContain("Our hosted HAMILTON is quiet right now");
+    expect(html).toContain("clears itself after an hour");
+    expect(html).toContain("write token");
+  });
+  it("keeps the plain heading on your own board", () => {
+    expect(renderToString(<GetStarted onWatchDemo={() => {}} />)).toContain("This board is empty");
+  });
+});

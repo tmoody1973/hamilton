@@ -46,10 +46,11 @@ export function App() {
       <nav className="tabs" aria-label="Pages">
         <a href="#/" className={!onReference ? "tab active" : "tab"}>Job board</a>
         <a href="#/alarms" className={onReference ? "tab active" : "tab"}>Alarm reference</a>
+        <a href="/" className="tab">&larr; HAMILTON home</a>
       </nav>
 
       {source === "replay" && !FORCE_REPLAY && (
-        <p className="notice">No live HAMILTON was found at this address, so this is a recorded run of the demo script. Start it with <code>pnpm hamilton serve</code> to see the live board.</p>
+        <p className="notice">This is a recorded run of the demo script: three scripted agents, a flood of work, an urgent fix and a crash. To watch your own agents live, run <code>pnpm hamilton serve</code> on your computer and open its board.</p>
       )}
 
       {onReference ? (
@@ -80,7 +81,7 @@ export function App() {
             </section>
           )}
           {source === "live" && view.tasks.length === 0 && view.agents.length === 0 && (
-            <GetStarted onWatchDemo={() => setSource("replay")} />
+            <GetStarted remote={IS_REMOTE} onWatchDemo={() => setSource("replay")} />
           )}
           <AlarmBanner view={view} />
           <Guide />

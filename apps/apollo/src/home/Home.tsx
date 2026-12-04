@@ -36,7 +36,7 @@ export default function Home() {
           </a>
           <a className="door" href="#/desk">
             <span className="door-title">Play Mission Desk</span>
-            <span className="door-text">Learn the idea the Apollo way: call GO or NO GO on the alarms of the Apollo 11 landing. It teaches itself in a few minutes.</span>
+            <span className="door-text">Learn the idea the Apollo way: call GO or ABORT on the alarms of the Apollo 11 landing. It teaches itself in a few minutes.</span>
           </a>
         </nav>
         <p className="note">
@@ -51,11 +51,13 @@ export default function Home() {
             </li>
             <li>
               <b>Connect your agents.</b> Add <code>http://localhost:4141/mcp</code> to their MCP settings. MCP is the standard way AI agents use tools. Your agents
-              then check in: they ask what to work on and save each step as they finish it.
+              then check in: they ask what to work on and save each step as they finish it. With the Kiro Crew app, skip this step: its agents are
+              already connected.
             </li>
             <li>
               <b>Add work and watch.</b> Your agents add tasks, or you do from a terminal: <code>pnpm -s hamilton add &quot;Fix the login bug&quot; --priority
-              critical</code>. Open the job board to see who is doing what. <code>pnpm -s hamilton status</code> shows the same in the terminal.
+              critical</code>. Open the job board to see who is doing what. <code>pnpm -s hamilton status</code> shows the same in the terminal. With the Kiro Crew app, the{" "}
+              <a href="https://github.com/tmoody1973/hamilton-crew-app#readme">app&rsquo;s README</a> shows how to add a task.
             </li>
           </ol>
           <p>Step-by-step instructions, with every command, are on the <a href="#/use">Use it</a> page.</p>

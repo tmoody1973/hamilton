@@ -2,7 +2,7 @@
 
 > Whatever the load and wherever the crash, the critical job finishes and saved progress is never lost.
 
-**It's 2 a.m. You left three AI agents working on your app. A security fix comes in, and every agent is busy.** Without a scheduler, the fix waits behind thirty routine tasks, and if an agent crashes it starts over. With HAMILTON, the least important task is paused with its progress saved, the fix starts at once, and nothing is lost.
+**It's 2 a.m. You left three AI agents working on your app. A security fix comes in, and every agent is busy.** Without a scheduler, the fix waits behind thirty routine tasks, and if an agent crashes it starts over. With HAMILTON, the least important task is paused with its progress saved, the fix starts at the agent's next check-in, and nothing is lost.
 
 Margaret Hamilton's team solved this in 1969: minutes before Apollo 11 landed, its overloaded computer raised alarm 1202, dropped the less important jobs and kept steering. HAMILTON gives AI agent teams the same moves. It's a scheduling layer that agents check in with over MCP. It works with Kiro and Kiro Crew, and installs into Crew as an app.
 

@@ -32,7 +32,7 @@ export default function About() {
           <p className="about-big">
             It&rsquo;s 2 a.m. You left three AI agents working on your app. A security fix comes in, and every agent is busy. Without a scheduler, the fix waits behind
             thirty routine tasks, and if an agent crashes it starts over. <b>With HAMILTON, the least important task is paused with its progress saved, the fix starts
-            at once, and nothing is lost.</b>
+            at the agent&rsquo;s next check-in, and nothing is lost.</b>
           </p>
           <p>
             In our recorded demo run (scripted agents), the fix arrives with 30 tasks ahead of it. With HAMILTON it is done in 200 seconds; without, it takes 640, and the
@@ -132,8 +132,8 @@ export default function About() {
             />
           </div>
           <p>
-            <b>Our connection:</b> the Referee runs the real Apollo 11 lunar module program, the same 36,864 words, in an emulator. It times the program with the
-            computer&rsquo;s real 11.72-microsecond memory cycle, overloads it until it raises a real 1202, and checks HAMILTON&rsquo;s decisions against it.{" "}
+            <b>Our connection:</b> for the Referee we ran the real Apollo 11 lunar module program, the same 36,864 words, in an emulator timed to the
+            computer&rsquo;s real 11.72-microsecond memory cycle, overloaded it until it raised a real 1202, and recorded it. The Referee checks HAMILTON&rsquo;s decisions against that recording.{" "}
             <a href="#/referee">See the Referee</a>.
           </p>
           <p className="note">

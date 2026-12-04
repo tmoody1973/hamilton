@@ -42,7 +42,25 @@ export const FORCE_REPLAY = params.has("replay");
 const START_FRAME = params.has("frame") ? Math.max(0, Number(params.get("frame")) || 0) : null;
 const START_RUN: "on" | "off" = params.get("run") === "off" ? "off" : "on";
 
+/**
+ * Whether the board should look for a live HAMILTON at all. A page on the public site must not reach
+ * into the visitor's own computer (Chrome asks for "local network access", and an https page can't
+ * read a plain-http service anyway), so it only looks for a local HAMILTON when the page itself is local.
+ */
+export function shouldProbe(pageUrl: string, api: string): boolean {
+  try {
+    const page = new URL(pageUrl);
+    const target = new URL(api);
+    if (page.protocol === "https:" && target.protocol === "http:") return false;
+    if (!isRemote(api) && isRemote(page.href)) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function probe(timeoutMs = 1500): Promise<boolean> {
+  if (typeof location !== "undefined" && !shouldProbe(location.href, API)) return false;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {

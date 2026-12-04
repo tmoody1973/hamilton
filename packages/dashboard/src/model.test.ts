@@ -116,7 +116,7 @@ describe("formatClock", () => {
   });
 });
 
-import { extractToken, isRemote, showSimSup } from "./api.js";
+import { extractToken, isRemote, shouldProbe, showSimSup } from "./api.js";
 
 describe("hosted demo access", () => {
   it("reads the write token from the URL fragment only", () => {
@@ -139,5 +139,22 @@ describe("hosted demo access", () => {
     expect(showSimSup(false, null)).toBe(true);
     expect(showSimSup(true, null)).toBe(false);
     expect(showSimSup(true, "abc")).toBe(true);
+  });
+});
+
+describe("looking for a live HAMILTON", () => {
+  it("never reaches into the visitor's computer from the public site", () => {
+    expect(shouldProbe("https://hamilton-green-five.vercel.app/board/", "http://127.0.0.1:4141")).toBe(false);
+    expect(shouldProbe("http://example.com/board/", "http://localhost:4141")).toBe(false);
+  });
+  it("looks for a local HAMILTON when the page is local", () => {
+    expect(shouldProbe("http://127.0.0.1:8765/board/", "http://127.0.0.1:4141")).toBe(true);
+    expect(shouldProbe("http://localhost:5173/", "http://localhost:4141")).toBe(true);
+  });
+  it("looks for a hosted HAMILTON over https", () => {
+    expect(shouldProbe("https://hamilton-green-five.vercel.app/board/", "https://hamilton.moodyco.dev")).toBe(true);
+  });
+  it("does not look when the address is broken", () => {
+    expect(shouldProbe("https://hamilton-green-five.vercel.app/board/", "not a url")).toBe(false);
   });
 });

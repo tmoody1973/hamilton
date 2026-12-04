@@ -47,3 +47,11 @@
 .ref-guide h3 { font-size: 17px; margin: 10px 0 4px; }
 .ref-guide p { margin: 0; }
 .ref-guide ol { list-style: decimal; margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 4px; }
+/* Phones: keep the page inside the screen; wide tables and the 1969 display scroll inside their own boxes. */
+.ref { width: 100%; box-sizing: border-box; }
+.ref-cols > * { min-width: 0; }
+@media (max-width: 860px) {
+  .ref table { display: block; overflow-x: auto; }
+  .ref-fail { font-size: 1.4rem; letter-spacing: .08em; overflow-wrap: anywhere; }
+  .ref-dsky, .ref-apollo, .ref-ham, .ref-score { overflow-x: auto; }
+}

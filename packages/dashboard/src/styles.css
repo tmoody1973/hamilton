@@ -110,3 +110,8 @@ footer { text-align: center; }
 
 .board td:nth-child(4) { white-space: nowrap; }
 .compare-title { font-size: 24px; }
+/* Phones: the grid's cards may shrink below their content; the task table scrolls inside its card. */
+.grid > * { min-width: 0; }
+@media (max-width: 700px) {
+  .card:has(> table.board), .card:has(table.board) { overflow-x: auto; }
+}
