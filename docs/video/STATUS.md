@@ -1,4 +1,15 @@
-# Video: where it stands (Dec 4, 2026, 07:10 CT)
+# Video: where it stands (Dec 4, 2026, 09:30 CT)
+
+## Finished (Tarik approved draft 2)
+
+- **The file:** `~/Desktop/hamilton-video/hamilton-final-draft2.mp4`, 3:03 (183.0 s), 1920x1080, 4:3 picture with black side bars, about -14 LUFS. Made from `hyperframes/hamilton-news/` (not in git): `renders/clean.mp4` from `npx --yes hyperframes@0.8.173 render`, then `sh tools/crt-final.sh renders/clean.mp4 renders/hamilton-final.mp4 "3.4-21.5,24-43.3,85-89.6,94-139.4"` (full CRT look on cards, film and photos; a lighter one on the product screens so the text stays readable).
+- **What it says and shows:** [`script-v2.md`](script-v2.md). It replaces the order and timing in `SPEC.md` and `production-plan.md`.
+- **Fixed in draft 2:** overlapping voices around 0:45 (two narration lines and the NASA 1202 radio) and at the end (the Eagle clip under the sign-off). A timeline check shows no voice or NASA clips overlap now.
+- **Labels for YouTube and Devpost:** "Narration: AI voice (Gemini TTS). Music: AI-generated (Google Lyria)." NASA film, audio and photos are public domain; credits are in `hyperframes/hamilton-news/CREDITS.md`.
+- **To re-render:** run the render with stdin from /dev/null (`nohup sh -c 'CI=1 npx --yes hyperframes@0.8.173 render --output renders/clean.mp4' < /dev/null > /tmp/render.log 2>&1 &`). Without that, a background render freezes when it tries to write to the terminal. Render about 5 min, CRT pass about 3 min.
+
+## Earlier notes (kept for history)
+
 
 Read this first if you're picking up the video in a new chat. The plan is [`SPEC.md`](SPEC.md) (shots and timing) and [`production-plan.md`](production-plan.md) (steps and honesty rules). Deadline: Devpost, **Dec 4, 2:00 pm PT = 4:00 pm CT** (this Mac runs on Central time, and times in these notes are Central). Target: finished file by 12:00 noon CT, submit by about 2:00 pm CT.
 

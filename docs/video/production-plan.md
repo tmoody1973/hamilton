@@ -1,5 +1,8 @@
 # HAMILTON video: production plan
 
+> **Dec 4 update:** the video was finished to a later order (v2). What the final video says and shows is in [`script-v2.md`](script-v2.md), and where it stands is in [`STATUS.md`](STATUS.md). Where this file disagrees with those two, they win.
+
+
 How the video gets made by agents, in order, and what stays real. The shot-by-shot brief is in [`SPEC.md`](SPEC.md). The words are in [`script.md`](script.md).
 
 **Deadline:** Devpost, Thursday Dec 4, 2026, 2:00 pm PT. Target: final file by **12:00 noon CT (10:00 am PT)**, so there is time to watch it, upload it and submit by about 2:00 pm CT.

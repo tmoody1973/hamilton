@@ -1,5 +1,8 @@
 # HAMILTON video: SPEC (the brief the agents build from)
 
+> **Dec 4 update:** the video was finished to a later order (v2). What the final video says and shows is in [`script-v2.md`](script-v2.md), and where it stands is in [`STATUS.md`](STATUS.md). Where this file disagrees with those two, they win.
+
+
 Format: HyperFrames' `SPEC.md`, with a number wherever there would be an adjective. How it gets made: [`production-plan.md`](production-plan.md). This replaces the timing in [`script.md`](script.md); `script.md` keeps the recording notes, assets and "things not to say".
 
 ```text
