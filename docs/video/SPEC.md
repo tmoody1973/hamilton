@@ -174,8 +174,9 @@ The last image of the film. No narration.
 
 - **Picture:** the 2016 Medal of Freedom photo (`stills/hamilton-medal-of-freedom.jpg`), President Obama placing the medal on her. A slow push from 1.0× to 1.1× toward her face over the whole shot. Full CRT look.
 - **Words** (Righteous, cream on a 70 % ink band across the lower fifth, appearing at 1.0 s and holding):
-  - "MARGARET HAMILTON · 1936–2026"
-  - "Thank you."
+  - "MARGARET HAMILTON · 1936–2026" (Righteous, 44 px)
+  - "The mother of software engineering." (Shrikhand, 64 px, mustard; an honorific, as on a news sign-off)
+  - "She gave the field its name. Thank you." (Righteous, 34 px; the sourced fact: she coined the term "software engineering", Wikipedia, read Dec 4)
 - **Sound:** the real NASA "…Tranquility Base here. The Eagle has landed." (7.2 s), from the start of the shot.
 - **Credit** (small, bottom right): "Photo: The White House, 2016. Public domain."
 - **End:** a 24-frame iris-out to black on the last second.
@@ -212,5 +213,5 @@ About 330 words, 155.9 s of voice after shortening pauses and an 8% speed-up (pi
 | 4300 | The stat card: 15, 24, 9, 22 |
 | 4700 | All three commands readable |
 | 2:50 | The promise, word for word |
-| 2:57 | The tribute: the Medal of Freedom photo, her name, dates and "Thank you." readable |
+| 2:57 | The tribute: the Medal of Freedom photo, her name and dates, "The mother of software engineering." and "Thank you." readable |
 | every product shot | Light CRT only; text sharp at 1080p |
