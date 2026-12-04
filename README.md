@@ -285,7 +285,7 @@ Everything in this repo was written from December 2, 2026, inside the Kiroween s
 - **Apollo 11 flight software** (`reference/apollo-11`): the 1969 Luminary 099 and Comanche 055 source, public domain, included unedited as a git submodule of [chrislgarry/apollo-11](https://github.com/chrislgarry/apollo-11). HAMILTON reads it and cites it but does not run it.
 - **The emulator** used for the Referee recordings: yaAGC (Virtual AGC project) through webAGC, GPL-2.0-or-later. It is *not* in this repo. `spikes/emulator-test/setup.sh` downloads it into an ignored folder. Only the recordings it produced are committed (`apps/apollo/referee/emulator-runs.json`).
 - **Open-source packages** installed through npm and listed in each `package.json`: the official MCP TypeScript SDK, React, Vite, Vitest, fast-check and esbuild, among others. The Crew App's `backend/hamilton-server.mjs` bundles the SDK and its dependencies (MIT).
-- **The planning pack**: `HANDOFF.md`, `docs/brief.md`, `docs/kiro-prompts.md`, `docs/video-plan.md` and the mockups in `docs/mockups/`. These were written before coding started and are in the first commit (December 2, 2026). They are plans and pictures, not code.
+- **The planning pack**: `HANDOFF.md`, `docs/brief.md`, `docs/video-plan.md` and the mockups in `docs/mockups/`. These were written before coding started and are in the first commit (December 2, 2026). They are plans and pictures, not code.
 
 ## Credits
 
