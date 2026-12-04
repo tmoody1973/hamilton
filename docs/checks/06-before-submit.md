@@ -3,18 +3,17 @@
 **Deadline: Thursday, December 4, 2026, 2:00 pm Pacific = 4:00 pm Central.** Aim to submit by about 2:00 pm Central, because Devpost can be slow near the deadline.
 
 ## The video
-
-- [ ] Under 3:00.
-- [ ] Uploaded to YouTube and set to **Public** (not Unlisted or Private).
+- [ ] The file is `~/Desktop/hamilton-video/hamilton-final-draft3.mp4` (2:59.4, under the 3-minute limit; judges don't have to watch past 3:00).
+- [ ] Uploaded to YouTube and set to **Public** (not Unlisted or Private). Thumbnail: `~/Desktop/hamilton-video/youtube-thumbnail.jpg`.
 - [ ] Open the YouTube link in a private browser window to make sure it plays without signing in.
-- [ ] The description credits the NASA material. Copy the credits from the Assets table in `docs/video/script.md`.
-- [ ] No music, and no NASA logo.
+- [ ] The description says: "Narration: AI voice (Gemini TTS). Music: AI-generated (Google Lyria)." and credits the NASA film, audio and photos. The credits are in `hyperframes/hamilton-news/CREDITS.md` and `assets/stills/CREDITS.md`.
+- [ ] No NASA logo, no third-party music (the music is AI-generated for this video).
 
 ## The Devpost form
 
 Copy the text from `docs/devpost-submission.md`, section by section.
 
-- [ ] **Project name and tagline** filled in.
+- [ ] **Project name and tagline** filled in. Thumbnail: `~/Desktop/hamilton-video/devpost-thumbnail.jpg` (3:2).
 - [ ] **Category:** Resurrection. **Bonus prize:** Best Kiro Crew App.
 - [ ] **Links:** the site, the GitHub repo and the Crew app repo:
   - https://hamilton-green-five.vercel.app
