@@ -112,7 +112,7 @@ Sunburst card, brown rays rotating 40° over the shot. "HAMILTON" in Shrikhand a
 
 Cut to keep the film under 3:00 once the real voice lengths were known. It was the weakest proof (scripted agents); the real Crew switch already shows nothing lost. The 200 s vs 640 s numbers stay on the site and on Devpost.
 
-### 6. SPECIAL REPORT: MARGARET HAMILTON (1:17–1:41, frames 2310–3030)
+### 6. SPECIAL REPORT: MARGARET HAMILTON (0:59.5–1:39.0, 39.5 s)
 
 | Frames | Picture | Words on screen | Sound |
 | --- | --- | --- | --- |
@@ -192,7 +192,7 @@ About 330 words, 155.9 s of voice after shortening pauses and an 8% speed-up (pi
 | 1050 | "Task 13 is still waiting…" readable, and the "scripted agents" caption |
 | 1700 | The agent back on its old task; "sped up 3×" caption |
 | 2450 | Margaret Hamilton's photo, her name and dates readable |
-| 2100+ | The NASA DSKY photo with its credit, then the diagram with the PROG light ringed |
+| 1:07–1:12 and 1:18–1:23 | The NASA DSKY photo with its credit, then the diagram with the PROG light ringed |
 | 2700 | The descent film with the 01202 bug, and the NASA credit caption |
 | 3400 | The Referee scoreboard readable |
 | 3650 | The `CCS NEWJOB` line readable |
