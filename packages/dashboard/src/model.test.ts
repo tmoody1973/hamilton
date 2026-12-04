@@ -110,6 +110,10 @@ describe("formatClock", () => {
     expect(formatClock(0)).toBe("0:00");
     expect(formatClock(125_000)).toBe("2:05");
   });
+  it("shows a real service's clock time as the time of day", () => {
+    const t = new Date(2026, 11, 4, 6, 55, 34).getTime();
+    expect(formatClock(t)).toBe("06:55:34");
+  });
 });
 
 import { extractToken, isRemote, showSimSup } from "./api.js";

@@ -164,7 +164,14 @@ export function headline(v: View): string {
   return `All quiet. ${c.running} running, ${c.waiting} waiting, ${c.paused} paused, ${c.done} done.`;
 }
 
+/** A real service's time is a clock time; show it as the time of day. Below this it's a demo's time from zero. */
+const CLOCK_TIME_FROM = Date.UTC(2001, 0, 1);
+
 export function formatClock(ms: number): string {
+  if (ms >= CLOCK_TIME_FROM) {
+    const d = new Date(ms);
+    return [d.getHours(), d.getMinutes(), d.getSeconds()].map((n) => String(n).padStart(2, "0")).join(":");
+  }
   const s = Math.floor(ms / 1000);
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }

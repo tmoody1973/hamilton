@@ -1,4 +1,4 @@
-# Video: where it stands (Dec 3, 2026, 17:45 PT)
+# Video: where it stands (Dec 4, 2026, 07:10 PT)
 
 Read this first if you're picking up the video in a new chat. The plan is [`SPEC.md`](SPEC.md) (shots and timing) and [`production-plan.md`](production-plan.md) (steps and honesty rules). Deadline: Devpost, **Dec 4, 2:00 pm PT**; target a finished file by 10:00 am.
 
@@ -13,7 +13,14 @@ Read this first if you're picking up the video in a new chat. The plan is [`SPEC
 - **Real terminal output** for the `hamilton add` / `hamilton status` card: `assets/captures/c4-terminal-take2.txt` (or take 1). Real output, word for word.
 - The crash scene was dropped (Tarik chose it), and the Mission Desk scene too. The video is 2:58.
 
-## In progress: the real Kiro Crew switch (C5)
+## Done Dec 4 after the restart
+
+- **The real Crew switch is filmed: take 7**, `assets/captures/c5-live-board-take7.mp4` (55.7 s). The live job board, served from this Mac (`dist/site` on http://127.0.0.1:8765, because the https site can't read Crew's plain-http HAMILTON), shows: Agent A starts the release notes (07:02:18), the fix is filed (07:02:21), 1202, Agent A pauses the notes with progress saved and takes the fix (07:02:26), fix done (07:02:28), picks the notes back up from saved progress (07:02:32), finishes. Files written once each: notes/1-5.txt and fix.txt. About 5 Crew credits per take. Take 6 made the same switch but filmed the recorded demo by mistake (the https block).
+- Real terminal output for that take: `assets/captures/c4-terminal-take7.txt`.
+- **DSKY shot** `assets/captures/c9-dsky.mp4`: PROG light, V05 N09 ENTR, 01202. Goes in the special report over the last 3 s of the NASA 1202 audio (Tarik agreed).
+- Fixed in the product: the job board showed a real service's times as "29939815:47"; it now shows the time of day (test added).
+
+## History: the Crew switch takes (C5)
 
 Script: `sh hyperframes/hamilton-news/tools/take-switch.sh <take-number>`. It stages Crew's HAMILTON (one slot, a five-note release-notes task), films the live board, starts the real Crew agent `hamilton-agent-a` headless (15-credit cap), files the urgent fix with `hamilton add` once the agent starts, and stops when it finishes.
 
@@ -29,7 +36,7 @@ What happened so far:
 
 HAMILTON behaved correctly in every take. The problem is staging and machine load.
 
-**Next, after the restart:**
+**(Done: steps below were how take 6-7 were run.)**
 
 1. Start the Crew gateway: `nohup ~/.local/bin/kirocrew gateway > /tmp/crew-gateway.log 2>&1 &`, then wait until `curl -s http://127.0.0.1:5476/` answers and `curl -s http://127.0.0.1:9141/health` says `{"ok":true}`.
 2. Check the machine is calm: `uptime` load average under about 8.
