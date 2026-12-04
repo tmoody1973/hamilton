@@ -1,6 +1,6 @@
 # HAMILTON video: final script, as recorded (v2, approved by Tarik Dec 4)
 
-This is what the finished video says and shows: `hamilton-final-draft2.mp4`, 3:03, approved by Tarik on Dec 4. The project lives in `hyperframes/hamilton-news/` (not in git because of its large media; `index.html` is the composition). The recorded line texts are in `hyperframes/hamilton-news/audio/lines-v2.json` (lines 1 to 9) and `audio/lines.json` (Try it and sign-off).
+This is what the finished video says and shows: `hamilton-final-draft3.mp4`, 2:59.4 (draft 2, approved by Tarik on Dec 4, with pauses shortened to get under the 3-minute limit; times below are from draft 2 and run up to 3.6 s earlier in draft 3). The project lives in `hyperframes/hamilton-news/` (not in git because of its large media; `index.html` is the composition). The recorded line texts are in `hyperframes/hamilton-news/audio/lines-v2.json` (lines 1 to 9) and `audio/lines.json` (Try it and sign-off).
 
 Written like a 1970s network report: short plain sentences, one question to open, then the story. The voice files spell Kiro as "Keero"; the screen says Kiro. Narration is an AI voice (Gemini TTS); music is AI-generated (Google Lyria), used only under the bumper, title, special-report card and sign-off. The NASA radio plays with nothing under it.
 

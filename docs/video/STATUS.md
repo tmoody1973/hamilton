@@ -1,8 +1,8 @@
 # Video: where it stands (Dec 4, 2026, 09:30 CT)
 
-## Finished (Tarik approved draft 2)
+## Finished (Tarik approved draft 2; draft 3 is the same video trimmed to 2:59.4)
 
-- **The file:** `~/Desktop/hamilton-video/hamilton-final-draft2.mp4`, 3:03 (183.0 s), 1920x1080, 4:3 picture with black side bars, about -14 LUFS. Made from `hyperframes/hamilton-news/` (not in git): `renders/clean.mp4` from `npx --yes hyperframes@0.8.173 render`, then `sh tools/crt-final.sh renders/clean.mp4 renders/hamilton-final.mp4 "3.4-21.5,24-43.3,85-89.6,94-139.4"` (full CRT look on cards, film and photos; a lighter one on the product screens so the text stays readable).
+- **The file:** `~/Desktop/hamilton-video/hamilton-final-draft3.mp4`, 2:59.4 (179.4 s; draft 2 was 3:03, and the rules say under 3 minutes, so pauses between lines were shortened, no words cut), 1920x1080, 4:3 picture with black side bars, about -14 LUFS. Made from `hyperframes/hamilton-news/` (not in git): `renders/clean.mp4` from `npx --yes hyperframes@0.8.173 render`, then `sh tools/crt-final.sh renders/clean.mp4 renders/hamilton-final.mp4 "3.4-21.3,23.35-42.65,83.7-88.3,92.7-136.4"` (full CRT look on cards, film and photos; a lighter one on the product screens so the text stays readable).
 - **What it says and shows:** [`script-v2.md`](script-v2.md). It replaces the order and timing in `SPEC.md` and `production-plan.md`.
 - **Fixed in draft 2:** overlapping voices around 0:45 (two narration lines and the NASA 1202 radio) and at the end (the Eagle clip under the sign-off). A timeline check shows no voice or NASA clips overlap now.
 - **Labels for YouTube and Devpost:** "Narration: AI voice (Gemini TTS). Music: AI-generated (Google Lyria)." NASA film, audio and photos are public domain; credits are in `hyperframes/hamilton-news/CREDITS.md`.
